@@ -94,10 +94,10 @@ APPLESCRIPT
     if ! mv "$staged_app" "$install_dir"; then
         if ! mv "$previous_app" "$install_dir"; then
             trap - EXIT HUP INT TERM
-            printf '%s\n' "Could not activate the update or restore the previous Filee app. Your previous app remains at $previous_app" >&2
+            printf '%s\n' "Could not activate the update or restore the previous RSS Project app. Your previous app remains at $previous_app" >&2
             exit 1
         fi
-        printf '%s\n' "Could not activate the update; the previous Filee app was restored." >&2
+        printf '%s\n' "Could not activate the update; the previous RSS Project app was restored." >&2
         exit 1
     fi
     /usr/bin/xattr -dr com.apple.quarantine "$install_dir" 2>/dev/null || true
@@ -126,7 +126,7 @@ if [ "$stale_link" = false ] && { [ -e "$bin_dir/filee" ] || [ -L "$bin_dir/file
 fi
 mkdir -p "$HOME/Applications" "$bin_dir"
 /usr/bin/ditto "$source_dir/Filee.app" "$install_dir"
-# ditto keeps the download's quarantine flag: macOS would then start Filee from a translocated copy and could stop
+# ditto keeps the download's quarantine flag: macOS would then start RSS Project from a translocated copy and could stop
 # the filee command without a word (#316).
 /usr/bin/xattr -dr com.apple.quarantine "$install_dir" 2>/dev/null || true
 if [ "$stale_link" = true ]; then
