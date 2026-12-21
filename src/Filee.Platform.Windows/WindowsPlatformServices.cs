@@ -15,7 +15,7 @@ public sealed class WindowsPlatformServices : IPlatformServices
     private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
     private const string ContextMenuKey = @"Software\Classes\*\shell\Filee";
     private const string CleanMenuKey = PortableIntegration.CleanVerbKey;
-    private const string AppName = "Filee";
+    private const string AppName = "RSS Project";
 
     /// <summary>Window classes that belong to Explorer windows and the desktop.</summary>
     private static readonly HashSet<string> FileManagerClasses = new(StringComparer.Ordinal)
@@ -273,6 +273,8 @@ public sealed class WindowsPlatformServices : IPlatformServices
     public void SetStartWithSystem(bool enabled, string executablePath)
     {
         using var key = Registry.CurrentUser.CreateSubKey(RunKey);
+        // Remove the previous display-name entry when migrating an existing installation.
+        key.DeleteValue("Filee", throwOnMissingValue: false);
         if (!enabled)
         {
             key.DeleteValue(AppName, throwOnMissingValue: false);
@@ -296,7 +298,7 @@ public sealed class WindowsPlatformServices : IPlatformServices
     }
 
     /// <summary>
-    /// Registers a per-user "Convert with Filee" verb for all files (no admin rights needed) and a Send To shortcut.
+    /// Registers a per-user "Convert with RSS Project" verb for all files (no admin rights needed) and a Send To shortcut.
     /// On Windows 11 the classic verb appears under "Show more options"; the top-level entry is the packaged
     /// IExplorerCommand (<see cref="ExplorerMenuRegistration"/>), which this switches on and off through its title file.
     /// When that package is registered the classic verb is removed, because Windows also lists the packaged command
@@ -307,6 +309,7 @@ public sealed class WindowsPlatformServices : IPlatformServices
         if (ExplorerMenuRegistration.IsSupportedOs)
             ExplorerMenuRegistration.SetTitle(enabled ? label : null);
 
+        TryDelete(LegacySendToShortcutPath);
         if (!enabled)
         {
             RemoveClassicVerb();
@@ -380,8 +383,8 @@ public sealed class WindowsPlatformServices : IPlatformServices
     }
 
     /// <summary>
-    /// "Clean with Filee": a classic per-user verb for every file (no admin rights), next to "Convert with Filee"; on
-    /// Windows 11 it is under "Show more options". Filee opens Clean for the pictures and PDFs among the files.
+    /// "Clean with RSS Project": a classic per-user verb for every file (no admin rights), next to "Convert with RSS Project"; on
+    /// Windows 11 it is under "Show more options". RSS Project opens Clean for the pictures and PDFs among the files.
     /// </summary>
     public void SetCleanContextMenu(bool enabled, string executablePath, string label)
     {
@@ -394,7 +397,7 @@ public sealed class WindowsPlatformServices : IPlatformServices
         verb.SetValue("MUIVerb", label);
         verb.SetValue("Icon", $"\"{executablePath}\",0");
         verb.SetValue("MultiSelectModel", "Player");
-        // Only for the kinds of files Clean opens: every picture format Filee knows (also those Windows has no codec for:
+        // Only for the kinds of files Clean opens: every picture format RSS Project supports (also those Windows has no codec for:
         // HEIC, AVIF, PSD, camera RAW), and PDFs.
         verb.SetValue("AppliesTo", CleanAppliesTo());
         using var command = verb.CreateSubKey("command");
@@ -402,7 +405,7 @@ public sealed class WindowsPlatformServices : IPlatformServices
     }
 
     /// <summary>
-    /// The Advanced Query Syntax for the files "Clean with Filee" is offered on: each extension of every picture format
+    /// The Advanced Query Syntax for the files "Clean with RSS Project" is offered on: each extension of every picture format
     /// in the format registry, and .pdf.
     /// </summary>
     internal static string CleanAppliesTo() => string.Join(" OR ",
@@ -460,6 +463,9 @@ public sealed class WindowsPlatformServices : IPlatformServices
     }
 
     private static string SendToShortcutPath =>
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.SendTo), "RSS Project.lnk");
+
+    private static string LegacySendToShortcutPath =>
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.SendTo), "Filee.lnk");
 
     private static nint RootWindowAt(int x, int y)
