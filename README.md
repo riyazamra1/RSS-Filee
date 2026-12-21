@@ -27,6 +27,10 @@ The current codebase includes a broad conversion engine and desktop integrations
 
 Some formats depend on optional conversion engines. Actual availability depends on the installed engines and the operating system.
 
+## Release security
+
+Official RSS Project builds keep in-app updates disabled until the RSS ECDSA update-verification public key is configured. Download releases manually from the official GitHub Releases page and verify the accompanying SHA-256 checksums. Windows releases must be signed with an RSS-owned Authenticode certificate before public distribution.
+
 ## License and attribution
 
 This repository is based on the upstream Filee project and retains its MIT license and required upstream copyright/permission notice. RSS Project is the rebranded distribution; inherited code is not claimed as originally authored by Razeen Smart Solution.
