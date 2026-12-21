@@ -1,13 +1,13 @@
 # RSS Project
 
-**RSS Project** is a desktop file-conversion application developed and maintained by **Razeen Secure Solution**.
+**RSS Project** is a desktop file-conversion application developed and maintained by **Razeen Smart Solution**.
 
 The application is designed to make file conversion fast and accessible through a desktop workflow. Select or drag files, choose an available output format, and let the application process the conversion locally.
 
 ## Product
 
 - **Product name:** RSS Project
-- **Publisher:** Razeen Secure Solution
+- **Publisher:** Razeen Smart Solution
 - **Website:** https://www.rsscctvsolution.eu.cc
 - **Support:** rsscctvsolution@gmail.com
 - **Repository:** https://github.com/riyazamra1/RSS-Filee
