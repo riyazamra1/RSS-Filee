@@ -277,7 +277,7 @@ public sealed partial class UpdateService : ObservableObject
     /// </summary>
     internal Func<string, bool, AuthenticodeSigner?> SignerOf { get; init; } = Authenticode.TrustedSigner;
 
-    /// <summary>This copy of Filee, whose publisher must have signed the installer too (tests set it).</summary>
+    /// <summary>This copy of RSS Project, whose publisher must have signed the installer too (tests set it).</summary>
     internal string? OwnProgram { get; init; } = Environment.ProcessPath;
 
     /// <summary>
@@ -785,11 +785,11 @@ public sealed partial class UpdateService : ObservableObject
             throw new UpdateVerificationException($"The release has no {name}");
         }
         if (!UpdateSignature.Verify(sums, Encoding.ASCII.GetString(signature), publicKey))
-            throw new UpdateVerificationException($"{name} is not a valid signature of {checksums.Name} by Filee's update key");
+            throw new UpdateVerificationException($"{name} is not a valid signature of {checksums.Name} by RSS Project's update key");
         var version = VersionInName().Match(installer.Name);
         if (!version.Success || !IsNewer(version.Groups[1].Value, CurrentVersion))
             throw new UpdateVerificationException($"{installer.Name} is not a newer version than {CurrentVersion}");
-        _log.LogInformation("{Name} is signed with Filee's update key", checksums.Name);
+        _log.LogInformation("{Name} is signed with RSS Project's update key", checksums.Name);
     }
 
     /// <summary>"Filee-2.4.0-win-Setup.exe" → 2.4.0.</summary>
@@ -820,7 +820,7 @@ public sealed partial class UpdateService : ObservableObject
         }
         else
         {
-            _log.LogInformation("This copy of Filee is not signed: the installer is checked by its SHA-256 only");
+            _log.LogInformation("This copy of RSS Project is not signed: the installer is checked by its SHA-256 only");
             return;
         }
         var signer = SignerOf(installer, true);
@@ -1152,7 +1152,7 @@ public sealed partial class UpdateService : ObservableObject
         var payloadDir = ValidateExtractedUnixPayload(destinationDirectory, Path.Combine("Filee.app", "Contents", "MacOS", "Filee"), null);
         var bundleId = ReadBundleIdentifier(Path.Combine(payloadDir, "Filee.app", "Contents", "Info.plist"));
         if (bundleId != "com.filee.app")
-            throw new InvalidDataException("Archive Filee.app does not have the com.filee.app bundle identifier.");
+            throw new InvalidDataException("Archive app bundle does not have the com.filee.app bundle identifier.");
         return payloadDir;
     }
 
@@ -1375,7 +1375,7 @@ public sealed partial class UpdateService : ObservableObject
             }
             else
             {
-                throw new InvalidDataException("Archive does not contain a single valid Filee payload with install.sh");
+                throw new InvalidDataException("Archive does not contain a single valid RSS Project payload with install.sh");
             }
         }
 
@@ -1383,7 +1383,7 @@ public sealed partial class UpdateService : ObservableObject
         var fileeExe = Path.Combine(payloadDir, executablePath);
         if (!File.Exists(installSh) || !File.Exists(fileeExe))
         {
-            throw new InvalidDataException("Archive is missing install.sh or Filee executable in the payload directory.");
+            throw new InvalidDataException("Archive is missing install.sh or RSS Project executable in the payload directory.");
         }
 
         if (!OperatingSystem.IsWindows())
