@@ -283,7 +283,7 @@ public sealed class WindowsPlatformServices : IPlatformServices
         var command = $"\"{executablePath}\" --background";
         key.SetValue(AppName, command);
         // Security software can take the entry away as soon as it is written (#450): read it back, so the switch
-        // says so instead of looking on while Filee doesn't start.
+        // says so instead of looking on while RSS Project doesn't start.
         CheckStartupEntry(command, key.GetValue(AppName));
     }
 
