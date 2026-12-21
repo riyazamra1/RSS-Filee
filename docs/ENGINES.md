@@ -167,7 +167,7 @@ the runtime next to every program that needs it and does not ship it (`Infrastru
 | Binary | Runtime |
 |---|---|
 | `engines/rhwp/rhwp.exe` (bundled) | `vcruntime` component copied next to it by `fetch-engines.ps1` (#248) |
-| `unhwp.dll` (NuGet, loaded into RSS Project.exe and filee-cli.exe) | `vcruntime` component copied next to `RSS Project.exe` (`build-installer.ps1` → `fetch-engines.ps1 -RuntimeTo`) |
+| `unhwp.dll` (NuGet, loaded into RSS Project.exe and filee-cli.exe) | `vcruntime` component copied next to `Filee.exe` (`build-installer.ps1` → `fetch-engines.ps1 -RuntimeTo`) |
 | Ghostscript (download) | `vcruntime` component copied next to `gswin64c.exe` (`EngineInstaller`, `fetch-engines.ps1`) |
 | LibreOffice (download) | its own copy, which the administrative install leaves in `System64`, copied into `program/` (`EngineInstaller`, `fetch-engines.ps1`; `LibreOfficeConverter` also repairs a copy installed by an earlier RSS Project) |
 | calibre, Java (downloads) | ship their own next to their programs (`app/bin`, `bin`) |
@@ -184,9 +184,7 @@ cannot be loaded. To check binaries after an engine update, list the DLLs each `
 table, e.g. `dumpbin /dependents`) and look for `MSVCP140*.dll`, `VCRUNTIME140*.dll` or `CONCRT140.dll`.
 
 To bump a version, change `url`, `sha256` and `size` in engines.json together, run
-`pwsh build/fetch-engines.ps1`, test, and update `THIRD-PARTY-NOTICES.md`. Then run `pwsh build/mirror-engines.ps1` so RSS Project's mirror has the
-new file: when a pinned URL stops working, the app and `fetch-engines.ps1` take the file from
-`https://dl.filee.sh/engines/<sha256>/<file name>` (Cloudflare R2, bucket `filee-downloads`) and check the same SHA-256. For rhwp, also update `RHWP_VERSION`,
+`pwsh build/fetch-engines.ps1`, test, and update `THIRD-PARTY-NOTICES.md`. Do not publish to the inherited upstream mirror. RSS Project currently downloads from the pinned vendor URLs only; its optional engine mirror remains disabled until an RSS-owned storage endpoint is configured. For rhwp, also update `RHWP_VERSION`,
 `RHWP_COMMIT` and `RUST_TOOLCHAIN` in `build/build-native.py` (see below); CI fails until they match. The Windows
 ARM64 builds of rhwp and Unhwp need a new build and pin too (see [Windows on ARM64](#windows-on-arm64)).
 LibreOffice is pinned to its permanent archive, `downloadarchive.documentfoundation.org/libreoffice/old/<build>/`, where
@@ -223,7 +221,7 @@ macOS 14; Windows has the newer one.
 
 ## Windows on ARM64
 
-`build/build-installer.ps1 -Runtime win-arm64` builds `RSS Project-<version>-win-arm64-Setup.exe` (and `-Portable.zip`): the
+`build/build-installer.ps1 -Runtime win-arm64` builds `Filee-<version>-win-arm64-Setup.exe` (and `-Portable.zip`): the
 app, the command line and Setup for win-arm64, the Explorer menu DLL for ARM64 (`build-explorer-menu.ps1
 -Architecture arm64`, packaged as `arm64`), and ARM64 builds of the bundled engines (`fetch-engines.ps1 -Runtime
 win-arm64`). The engines the app downloads stay x64: on Windows 11 on ARM, which runs them under emulation, the app
@@ -236,8 +234,7 @@ that signs the release): the x64 downloads, without the packages the ARM64 app h
 - **rhwp** and **Unhwp's library** have no ARM64 release. `.github/workflows/windows-arm64-native.yml` (run it from the
   Actions tab once per version) builds them on a Windows ARM64 runner with `build/build-native.py`, from the same
   pinned commits as above, with the C runtime linked statically (`+crt-static`): they import no Visual C++ runtime DLL,
-  so the ARM64 build ships none. Its artifact is hosted on dl.filee.sh and pinned by SHA-256 in `$arm64Pins` of
-  `build/fetch-engines.ps1`; until a pin is filled in, a win-arm64 build stops and says so. `unhwp.dll` goes next to
+  so the ARM64 build ships none. The workflow publishes a GitHub Actions artifact with `SHA256SUMS.txt`; `build/fetch-engines.ps1` downloads and verifies it for the same commit. `unhwp.dll` goes next to
   `RSS Project.exe` through the build (`-p:UnhwpNativeLibrary`).
 
 `UnhwpConverter` reports Unhwp as available where its library loads, so a build without it shows the engine as not
@@ -246,7 +243,7 @@ in it also builds the package (artifact `windows-arm64-package`). Releases ship 
 workflow's `windows-arm64` job builds and tests it the same way and keeps it unsigned for `build/sign-release.ps1`
 (see [Releasing](../CONTRIBUTING.md#releasing-maintainers)), and the in-app updater of an ARM64 build takes
 `-win-arm64-Setup.exe` (an x64 build keeps to the x64 Setup, also on Windows on ARM). Both are in the one Windows
-`RSS Project-<version>-SHA256SUMS.txt`: RSS Project 2.4.0 and older take the last Windows-looking SHA256SUMS file of a release,
+`Filee-<version>-SHA256SUMS.txt`: Filee 2.4.0 and older take the last Windows-looking SHA256SUMS file of a release,
 so a separate ARM64 one would break their updates.
 
 ## Images and vector graphics
@@ -1819,7 +1816,7 @@ CAD donut (PDF, PNG, SVG, DXF, DWG) and in the CAD field.
 
 `RSS Project.Engines/Gcode` reads the G-code a slicer (PrusaSlicer, Cura, OrcaSlicer, Bambu Studio, SuperSlicer …) writes for
 a 3D printer, or a CAM program for a CNC machine, and draws its toolpath. Extensions: `.gcode`, `.gco` and `.ngc`
-(LinuxCNC). Left out: `.nc`, also NetCDF ([#562](https://github.com/KnifeLemon/RSS Project/issues/562)); `.tap`, also a
+(LinuxCNC). Left out: `.nc`, also NetCDF ([#562](https://github.com/KnifeLemon/Filee/issues/562)); `.tap`, also a
 cassette image of old home computers; `.g`, also ANTLR grammars and GAP (RepRapFirmware's macros seldom have a toolpath
 to draw). G-code is a read-only CAD format (fields: 3D models and CAD).
 
