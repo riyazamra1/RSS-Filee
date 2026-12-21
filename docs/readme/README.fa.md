@@ -9,7 +9,7 @@
 
 <p align="center" dir="rtl">
   <a href="https://github.com/riyazamra1/RSS-Filee"><b>وب‌سایت</b></a> ·
-  <a href="https://github.com/KnifeLemon/RSS Project/releases/latest"><b>دانلود</b></a> ·
+  <a href="https://github.com/KnifeLemon/Filee/releases/latest"><b>دانلود</b></a> ·
   <a href="https://www.linkedin.com/company/filee-sh/"><b>لینکدین</b></a> ·
   <a href="https://www.instagram.com/github.com/riyazamra1/RSS-Filee/"><b>اینستاگرام</b></a> ·
   <a href="https://www.youtube.com/@filee-sh"><b>یوتیوب</b></a> ·
@@ -19,9 +19,9 @@
 </p>
 
 <p align="center" dir="ltr">
-  <a href="https://github.com/KnifeLemon/RSS Project/actions/workflows/ci.yml"><img src="https://github.com/KnifeLemon/RSS Project/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/KnifeLemon/RSS Project/releases/latest"><img src="https://img.shields.io/github/v/release/KnifeLemon/RSS Project?color=7F77DD&label=release" alt="آخرین نسخه"></a>
-  <a href="https://github.com/KnifeLemon/RSS Project/releases"><img src="https://img.shields.io/github/downloads/KnifeLemon/RSS Project/total?color=1D9E75" alt="تعداد دانلود"></a>
+  <a href="https://github.com/KnifeLemon/Filee/actions/workflows/ci.yml"><img src="https://github.com/KnifeLemon/Filee/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/KnifeLemon/Filee/releases/latest"><img src="https://img.shields.io/github/v/release/KnifeLemon/Filee?color=7F77DD&label=release" alt="آخرین نسخه"></a>
+  <a href="https://github.com/KnifeLemon/Filee/releases"><img src="https://img.shields.io/github/downloads/KnifeLemon/Filee/total?color=1D9E75" alt="تعداد دانلود"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-3C3489" alt="Windows 10 | 11">
   <img src="https://img.shields.io/badge/Linux-x64%20%7C%20ARM64-3C3489" alt="Linux x64 | ARM64">
   <img src="https://img.shields.io/badge/macOS-preview-534AB7" alt="macOS پیش‌نمایش">
@@ -31,7 +31,7 @@
 <p align="center" dir="ltr">
   <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/weekly?language=C%23&v=2" alt="RSS Project: مخزن برتر هفته سی‌شارپ در Trendshift" width="250" height="55"></a>
   <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/daily?language=C%23&v=2" alt="RSS Project: مخزن برتر روز سی‌شارپ در Trendshift" width="250" height="55"></a>
-  <a href="https://hellogithub.com/repository/KnifeLemon/RSS Project" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=0847caedd5bd4077a70b90f83afdf83c&claim_uid=jAlIvVMhn0kcEsU" alt="Featured｜HelloGitHub" width="250" height="54" /></a>
+  <a href="https://hellogithub.com/repository/KnifeLemon/Filee" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=0847caedd5bd4077a70b90f83afdf83c&claim_uid=jAlIvVMhn0kcEsU" alt="Featured｜HelloGitHub" width="250" height="54" /></a>
 </p>
 
 <p align="center" dir="ltr">
@@ -86,7 +86,7 @@
 
 ## نصب
 
-از بخش [Releases](https://github.com/KnifeLemon/RSS Project/releases/latest) دانلود کنید.
+از بخش [Releases](https://github.com/KnifeLemon/Filee/releases/latest) دانلود کنید.
 
 <a href="https://apps.microsoft.com/detail/XPDCN05L89WS0C?referrer=appbadge&cid=github&mode=full"><img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Microsoft Store" width="200"></a>
 
@@ -96,7 +96,7 @@
 winget install KnifeLemon.RSS Project
 ```
 
-- **ویندوز ۱۰ و ۱۱**: فایل `RSS Project-<version>-win-Setup.exe` را اجرا کنید، یا نسخه پرتابل `win-Portable.zip` را از حالت فشرده خارج کرده و `RSS Project.exe` را اجرا نمایید.
+- **ویندوز ۱۰ و ۱۱**: فایل `Filee-<version>-win-Setup.exe` را اجرا کنید، یا نسخه پرتابل `win-Portable.zip` را از حالت فشرده خارج کرده و `Filee.exe` را اجرا نمایید.
   - روی رایانه‌های Windows on ARM (در Settings → System → About عبارت «ARM-based processor» دیده می‌شود)، به‌جای آن `win-arm64-Setup.exe` یا `win-arm64-Portable.zip` را بگیرید: به‌صورت بومی اجرا می‌شود، نه با شبیه‌سازی x64.
   - نصاب RSS Project نرم‌افزار اختصاصی خود آن است، به زبان‌های مختلف برنامه ارائه می‌شود و به برنامه دیگری نیاز ندارد.
   - می‌تواند منوی راست‌کلیک Explorer، اجرا در هنگام ورود به سیستم، دستور `filee` و موتورهای اختیاری را اضافه کند.
@@ -120,11 +120,11 @@ RSS Project نسخه‌های جدید را در منوی خود اطلاع می
   این دستورات را در PowerShell با دسترسی Administrator اجرا کنید:
 
 ```powershell
-Set-ProcessMitigation -Name RSS Project.exe -Disable UserShadowStack
+Set-ProcessMitigation -Name Filee.exe -Disable UserShadowStack
 Set-ProcessMitigation -Name filee-cli.exe -Disable UserShadowStack
 ```
 
-همین کار را با نام فایل نصاب نیز انجام دهید (مانند `RSS Project-<version>-win-Setup.exe`)، یا از نسخه پرتابل استفاده کنید که فقط به این دو سطر نیاز دارد.
+همین کار را با نام فایل نصاب نیز انجام دهید (مانند `Filee-<version>-win-Setup.exe`)، یا از نسخه پرتابل استفاده کنید که فقط به این دو سطر نیاز دارد.
 برای بازگردانی، این ورودی‌ها را در Windows Security → App & browser control → Exploit protection settings → Program settings حذف کنید.
 
 ## قابلیت‌ها
@@ -208,7 +208,7 @@ filee watch D:\Inbox --to pdf --move-originals
 با .NET 10 SDK روی ویندوز، مک یا لینوکس بیلد بگیرید:
 
 ```bash
-git clone https://github.com/KnifeLemon/RSS Project.git
+git clone https://github.com/KnifeLemon/Filee.git
 cd RSS Project
 pwsh build/fetch-engines.ps1 -Only rhwp,pandoc   # موتورهای اختیاری
 dotnet run --project src/RSS Project.App
@@ -267,7 +267,7 @@ RSS Project رایگان است و رایگان خواهد ماند.
 بخش‌های شخص ثالث همراه دارای مجوزهای مختص خود هستند که در [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md) فهرست شده‌اند.
 
 <p align="center">
-  <a href="https://star-history.com/#KnifeLemon/RSS Project&Date"><img src="https://api.star-history.com/svg?repos=KnifeLemon/RSS Project&type=Date" alt="Star history" width="600"></a>
+  <a href="https://star-history.com/#KnifeLemon/Filee&Date"><img src="https://api.star-history.com/svg?repos=KnifeLemon/Filee&type=Date" alt="Star history" width="600"></a>
 </p>
 
 </div>
