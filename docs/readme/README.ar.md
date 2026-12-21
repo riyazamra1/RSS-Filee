@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://filee.sh"><img src="../../docs/media/banner-en.jpg" alt="Filee: اسحب. أفلت. تم التحويل." width="100%"></a>
+  <a href="https://github.com/riyazamra1/RSS-Filee"><img src="../../docs/media/banner-en.jpg" alt="RSS Project: اسحب. أفلت. تم التحويل." width="100%"></a>
 </p>
 
 <p align="center" dir="rtl">
@@ -8,10 +8,10 @@
 </p>
 
 <p align="center" dir="rtl">
-  <a href="https://filee.sh"><b>الموقع</b></a> ·
-  <a href="https://github.com/KnifeLemon/Filee/releases/latest"><b>تنزيل</b></a> ·
+  <a href="https://github.com/riyazamra1/RSS-Filee"><b>الموقع</b></a> ·
+  <a href="https://github.com/KnifeLemon/RSS Project/releases/latest"><b>تنزيل</b></a> ·
   <a href="https://www.linkedin.com/company/filee-sh/"><b>LinkedIn</b></a> ·
-  <a href="https://www.instagram.com/filee.sh/"><b>Instagram</b></a> ·
+  <a href="https://www.instagram.com/github.com/riyazamra1/RSS-Filee/"><b>Instagram</b></a> ·
   <a href="https://www.youtube.com/@filee-sh"><b>YouTube</b></a> ·
   <a href="#التثبيت">التثبيت</a> ·
   <a href="#سطر-الأوامر">سطر الأوامر</a> ·
@@ -19,9 +19,9 @@
 </p>
 
 <p align="center" dir="ltr">
-  <a href="https://github.com/KnifeLemon/Filee/actions/workflows/ci.yml"><img src="https://github.com/KnifeLemon/Filee/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/KnifeLemon/Filee/releases/latest"><img src="https://img.shields.io/github/v/release/KnifeLemon/Filee?color=7F77DD&label=release" alt="أحدث إصدار"></a>
-  <a href="https://github.com/KnifeLemon/Filee/releases"><img src="https://img.shields.io/github/downloads/KnifeLemon/Filee/total?color=1D9E75" alt="عدد التنزيلات"></a>
+  <a href="https://github.com/KnifeLemon/RSS Project/actions/workflows/ci.yml"><img src="https://github.com/KnifeLemon/RSS Project/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/KnifeLemon/RSS Project/releases/latest"><img src="https://img.shields.io/github/v/release/KnifeLemon/RSS Project?color=7F77DD&label=release" alt="أحدث إصدار"></a>
+  <a href="https://github.com/KnifeLemon/RSS Project/releases"><img src="https://img.shields.io/github/downloads/KnifeLemon/RSS Project/total?color=1D9E75" alt="عدد التنزيلات"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-3C3489" alt="Windows 10 | 11">
   <img src="https://img.shields.io/badge/Linux-x64%20%7C%20ARM64-3C3489" alt="Linux x64 | ARM64">
   <img src="https://img.shields.io/badge/macOS-preview-534AB7" alt="macOS (إصدار تجريبي)">
@@ -29,9 +29,9 @@
 </p>
 
 <p align="center" dir="ltr">
-  <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/weekly?language=C%23&v=2" alt="Filee: #1 C# repository of the week on Trendshift" width="250" height="55"></a>
-  <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/daily?language=C%23&v=2" alt="Filee: #1 C# repository of the day on Trendshift" width="250" height="55"></a>
-  <a href="https://hellogithub.com/repository/KnifeLemon/Filee" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=0847caedd5bd4077a70b90f83afdf83c&claim_uid=jAlIvVMhn0kcEsU" alt="Featured｜HelloGitHub" width="250" height="54" /></a>
+  <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/weekly?language=C%23&v=2" alt="RSS Project: #1 C# repository of the week on Trendshift" width="250" height="55"></a>
+  <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/daily?language=C%23&v=2" alt="RSS Project: #1 C# repository of the day on Trendshift" width="250" height="55"></a>
+  <a href="https://hellogithub.com/repository/KnifeLemon/RSS Project" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=0847caedd5bd4077a70b90f83afdf83c&claim_uid=jAlIvVMhn0kcEsU" alt="Featured｜HelloGitHub" width="250" height="54" /></a>
 </p>
 
 <p align="center" dir="ltr">
@@ -72,7 +72,7 @@
     <td width="33%" valign="top">
       <b>يبقى على جهازك</b><br>
       لا يُرفع أي شيء.
-      يعمل Filee دون اتصال بالإنترنت ويحفظ النتيجة بجانب الملف الأصلي.
+      يعمل RSS Project دون اتصال بالإنترنت ويحفظ النتيجة بجانب الملف الأصلي.
     </td>
   </tr>
 </table>
@@ -80,55 +80,55 @@
 ## شاهده وهو يعمل
 
 <p align="center">
-  <a href="https://filee.sh"><img src="../../docs/media/demo-en.webp" alt="سحب trip.jpg مع الضغط على Ctrl: تظهر عند المؤشر قائمة دائرية بالصيغ، ويُفلَت الملف على PNG، فتكتمل حلقة التقدم ويظهر trip.png" width="820"></a><br>
-  <sub>شاهد الفيديو (27 ثانية) وجرّب العرض التفاعلي على <a href="https://filee.sh">filee.sh</a></sub>
+  <a href="https://github.com/riyazamra1/RSS-Filee"><img src="../../docs/media/demo-en.webp" alt="سحب trip.jpg مع الضغط على Ctrl: تظهر عند المؤشر قائمة دائرية بالصيغ، ويُفلَت الملف على PNG، فتكتمل حلقة التقدم ويظهر trip.png" width="820"></a><br>
+  <sub>شاهد الفيديو (27 ثانية) وجرّب العرض التفاعلي على <a href="https://github.com/riyazamra1/RSS-Filee">github.com/riyazamra1/RSS-Filee</a></sub>
 </p>
 
 ## التثبيت
 
-نزّله من صفحة [الإصدارات](https://github.com/KnifeLemon/Filee/releases/latest).
+نزّله من صفحة [الإصدارات](https://github.com/KnifeLemon/RSS Project/releases/latest).
 
 <a href="https://apps.microsoft.com/detail/XPDCN05L89WS0C?referrer=appbadge&cid=github&mode=full"><img src="https://get.microsoft.com/images/ar%20dark.svg" alt="Microsoft Store" width="200"></a>
 
 أو عبر WinGet:
 
 ```powershell
-winget install KnifeLemon.Filee
+winget install KnifeLemon.RSS Project
 ```
 
-- **Windows 10/11**: شغّل `Filee-<version>-win-Setup.exe`، أو فكّ ضغط `win-Portable.zip` وشغّل `Filee.exe`.
+- **Windows 10/11**: شغّل `RSS Project-<version>-win-Setup.exe`، أو فكّ ضغط `win-Portable.zip` وشغّل `RSS Project.exe`.
   - على حاسوب Windows on ARM (تظهر عبارة «معالج يستند إلى ARM» في الإعدادات ← النظام ← حول)، استخدم `win-arm64-Setup.exe` أو `win-arm64-Portable.zip` بدلًا من ذلك: فهو يعمل أصليًا، لا عبر محاكاة x64.
-  - برنامج الإعداد خاص بـ Filee، ويعمل بلغات Filee، ولا يحتاج إلى أي شيء آخر على الكمبيوتر.
+  - برنامج الإعداد خاص بـ RSS Project، ويعمل بلغات RSS Project، ولا يحتاج إلى أي شيء آخر على الكمبيوتر.
   - يمكنه إضافة قائمة مستكشف الملفات، والتشغيل عند تسجيل الدخول، والأمر `filee`، والمحركات الاختيارية.
   - وتقبل عمليات التثبيت الصامت مفاتيح Inno Setup نفسها (`/VERYSILENT /SUPPRESSMSGBOXES`).
 - **macOS 13 أو أحدث** (إصدار تجريبي): فكّ ضغط حزمة `osx-arm64` أو `osx-x64` وشغّل `./install.sh`.
-  - أو افتح ملف `.dmg` واسحب Filee إلى مجلد التطبيقات (يضيف `install.sh` وحده الأمر `filee`).
+  - أو افتح ملف `.dmg` واسحب RSS Project إلى مجلد التطبيقات (يضيف `install.sh` وحده الأمر `filee`).
   - لم تُوثّق Apple هذا الإصدار بعد (notarization)، لذا اسمح بالتشغيل الأول من إعدادات النظام ← الخصوصية والأمن ← **فتح على أي حال**.
 - **Linux x64/ARM64** (Ubuntu 22.04 أو أحدث): فكّ ضغط الحزمة وشغّل `./install.sh` (لا يحتاج إلى root، ويحتاج إلى Python 3).
   - تعمل إيماءات السحب على X11.
     أما على Wayland فاستخدم منطقة الإفلات وقائمة النقر بالزر الأيمن في مدير الملفات.
 
-يعرض Filee الإصدارات الجديدة في قائمته ويحدّث نفسه، مع الإبقاء على إعداداتك ومحركاتك.
+يعرض RSS Project الإصدارات الجديدة في قائمته ويحدّث نفسه، مع الإبقاء على إعداداتك ومحركاتك.
 وبعد التحديث تعرض بضع شرائح ما الجديد فيه.
 
-**لا يعمل Filee على Windows (لا نافذة ولا رسالة خطأ)؟**
+**لا يعمل RSS Project على Windows (لا نافذة ولا رسالة خطأ)؟**
 يحدث هذا على Windows 10 لم يُحدَّث منذ مدة طويلة، في جهاز يدعم معالجه حماية المكدس المفروضة بالأجهزة (CET).
-يشغّل Windows هذه الحماية لكنه يفتقد جزءًا يحتاجه ‎.NET، فيتوقف Filee وبرنامج الإعداد فورًا.
+يشغّل Windows هذه الحماية لكنه يفتقد جزءًا يحتاجه ‎.NET، فيتوقف RSS Project وبرنامج الإعداد فورًا.
 
 - **المستحسن:** ثبّت تحديثات Windows المتاحة (أحدث تحديث تراكمي).
-- **إن تعذّر التحديث:** فإيقاف الحماية لـ Filee وحده يفي بالغرض عادةً.
+- **إن تعذّر التحديث:** فإيقاف الحماية لـ RSS Project وحده يفي بالغرض عادةً.
   شغّل ما يلي في PowerShell بصلاحيات المسؤول:
 
 </div>
 
 ```powershell
-Set-ProcessMitigation -Name Filee.exe -Disable UserShadowStack
+Set-ProcessMitigation -Name RSS Project.exe -Disable UserShadowStack
 Set-ProcessMitigation -Name filee-cli.exe -Disable UserShadowStack
 ```
 
 <div dir="rtl">
 
-افعل الشيء نفسه مع اسم ملف برنامج الإعداد (مثل `Filee-<version>-win-Setup.exe`)، أو استخدم ملف ZIP المحمول الذي يكفيه هذان السطران.
+افعل الشيء نفسه مع اسم ملف برنامج الإعداد (مثل `RSS Project-<version>-win-Setup.exe`)، أو استخدم ملف ZIP المحمول الذي يكفيه هذان السطران.
 وللتراجع، احذف هذه الإدخالات من أمن Windows ← التحكم في التطبيقات والمستعرض ← إعدادات الحماية من الاستغلال ← إعدادات البرنامج.
 
 ## الميزات
@@ -136,7 +136,7 @@ Set-ProcessMitigation -Name filee-cli.exe -Disable UserShadowStack
 - **قائمة دائرية عند المؤشر**: اضغط باستمرار على مفتاح، واسحب الملفات وأفلتها على صيغة.
   لا تظهر إلا الصيغ التي تناسب الملفات.
 - **مباشرةً من المتصفح**: اسحب بالطريقة نفسها صورة أو رابط ملف أو تنزيلًا من Chrome أو Edge أو Firefox أو Safari.
-  - يحفظه Filee في مجلد التنزيلات (أو يحتفظ بالملف المحوّل وحده) ثم يحوّله.
+  - يحفظه RSS Project في مجلد التنزيلات (أو يحتفظ بالملف المحوّل وحده) ثم يحوّله.
   - تُنزَّل الروابط دون استخدام تسجيل الدخول في متصفحك.
 - **شريط أدوات دائري لكل نوع ملف**، ترتّبه بالسحب والإفلات، مع إعدادات مسبقة لما يلي:
   - الجودة والحجم والدقة (DPI)
@@ -147,7 +147,7 @@ Set-ProcessMitigation -Name filee-cli.exe -Disable UserShadowStack
 - **الاقتصاص قبل التحويل**: يفتح خيار «اقتصاص» الصور واحدةً تلو الأخرى.
   اسحب الإطار واختر نسبة الأبعاد، فلا يُحفظ إلا ذلك الجزء.
 - **ملفات كثيرة دفعةً واحدة**، بالتوازي.
-  ويعثر Filee تلقائيًا على مسارات التحويل متعددة الخطوات (HWP → HWPX → DOCX).
+  ويعثر RSS Project تلقائيًا على مسارات التحويل متعددة الخطوات (HWP → HWPX → DOCX).
 - **مراقبة المجلدات**: يُحوَّل كل ملف يصل إلى المجلد المراقَب.
 - **التحويلات الأخيرة** في الصفحة الرئيسية، لكل نتيجة صورة مصغّرة: افتح الملف، أو افتحه باستخدام تطبيق آخر.
 - **طرق أخرى**: قائمة النقر بالزر الأيمن، واختصار لوحة المفاتيح، ومنطقة الإفلات، و[الأمر `filee`](#سطر-الأوامر).
@@ -206,7 +206,7 @@ filee watch D:\Inbox --to pdf --move-originals
 
 <div dir="rtl">
 
-جميع الأوامر والخيارات: [filee.sh/cli](https://filee.sh/cli/) أو `filee help`.
+جميع الأوامر والخيارات: [github.com/riyazamra1/RSS-Filee/cli](https://github.com/riyazamra1/RSS-Filee/cli/) أو `filee help`.
 
 ## التطوير
 
@@ -215,10 +215,10 @@ filee watch D:\Inbox --to pdf --move-originals
 </div>
 
 ```bash
-git clone https://github.com/KnifeLemon/Filee.git
-cd Filee
+git clone https://github.com/KnifeLemon/RSS Project.git
+cd RSS Project
 pwsh build/fetch-engines.ps1 -Only rhwp,pandoc   # optional engines
-dotnet run --project src/Filee.App
+dotnet run --project src/RSS Project.App
 dotnet test
 ```
 
@@ -227,30 +227,30 @@ dotnet test
 [البنية](../../docs/ARCHITECTURE.md) · [المحركات](../../docs/ENGINES.md) · [إضافة محوّل](../../docs/ADDING-A-CONVERTER.md) · [إضافة لغة](../../docs/ADDING-A-LANGUAGE.md) · [المساهمة](../../CONTRIBUTING.md)
 
 طلبات الدمج (pull requests) مرحّب بها.
-وإذا وفّر عليك Filee بعض النقرات، فنجمة ⭐ تساعد الآخرين على العثور عليه.
+وإذا وفّر عليك RSS Project بعض النقرات، فنجمة ⭐ تساعد الآخرين على العثور عليه.
 
 ## سياسة توقيع الشيفرة
 
-يطوّر Filee وينشره **Myeonggu Kim** ([KnifeLemon](https://github.com/KnifeLemon)).
+يطوّر RSS Project وينشره **Myeonggu Kim** ([KnifeLemon](https://github.com/KnifeLemon)).
 
 - تُوقَّع إصدارات Windows بشهادة توقيع شيفرة للمشاريع مفتوحة المصدر من [Certum](https://www.certum.eu/) صادرة باسم Myeonggu Kim.
   - الإصدارات حتى 2.0.0 غير موقَّعة.
 
 السياسة الكاملة وسياسة الخصوصية في [README الإنجليزي](../../README.md#code-signing-policy).
-لا يرفع Filee ملفاتك ولا يرسل أي بيانات استخدام.
+لا يرفع RSS Project ملفاتك ولا يرسل أي بيانات استخدام.
 
 ## ادعم المشروع
 
-Filee مجاني وسيبقى مجانيًا.
+RSS Project مجاني وسيبقى مجانيًا.
 إذا أردت دعمه، فاختر الطريقة التي تناسبك ([Fairy](https://fairy.hada.io/@filee) يقبل البطاقات الكورية وخدمات الدفع السريع).
 
 **اسمك أو شعارك هنا.**
-يُدرَج الداعمون الشهريون هنا بأسمائهم، ويحصل الرعاة على شعارهم هنا وفي صفحة «حول التطبيق» في Filee.
+يُدرَج الداعمون الشهريون هنا بأسمائهم، ويحصل الرعاة على شعارهم هنا وفي صفحة «حول التطبيق» في RSS Project.
 ويمكن لمن يدعم مرة واحدة أن يطلب إدراج اسمه أيضًا.
 
 </div>
 
-<!-- sponsors: src/Filee.App/Assets/Sponsors/sponsors.json -->
+<!-- sponsors: src/RSS Project.App/Assets/Sponsors/sponsors.json -->
 
 <p align="center" dir="ltr">
   <a href="https://github.com/sponsors/KnifeLemon"><img src="https://img.shields.io/badge/GitHub%20Sponsors-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="GitHub Sponsors"></a>
@@ -264,11 +264,11 @@ Filee مجاني وسيبقى مجانيًا.
 
 ## الترخيص
 
-MIT، © 2026 Myeonggu Kim (KnifeLemon) والمساهمون في Filee.
+MIT، © 2026 Myeonggu Kim (KnifeLemon) والمساهمون في RSS Project.
 تحتفظ مكونات الجهات الخارجية المضمّنة بتراخيصها الخاصة، وهي مدرجة في [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md).
 
 </div>
 
 <p align="center">
-  <a href="https://star-history.com/#KnifeLemon/Filee&Date"><img src="https://api.star-history.com/svg?repos=KnifeLemon/Filee&type=Date" alt="Star history" width="600"></a>
+  <a href="https://star-history.com/#KnifeLemon/RSS Project&Date"><img src="https://api.star-history.com/svg?repos=KnifeLemon/RSS Project&type=Date" alt="Star history" width="600"></a>
 </p>
