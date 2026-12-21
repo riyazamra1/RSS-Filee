@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://filee.sh"><img src="../../docs/media/banner-en.jpg" alt="Filee: Drag. Drop. Converted." width="100%"></a>
+  <a href="https://github.com/riyazamra1/RSS-Filee"><img src="../../docs/media/banner-en.jpg" alt="RSS Project: Drag. Drop. Converted." width="100%"></a>
 </p>
 
 <p align="center">
@@ -8,10 +8,10 @@
 </p>
 
 <p align="center">
-  <a href="https://filee.sh"><b>Situs Web</b></a> ·
-  <a href="https://github.com/KnifeLemon/Filee/releases/latest"><b>Unduh</b></a> ·
+  <a href="https://github.com/riyazamra1/RSS-Filee"><b>Situs Web</b></a> ·
+  <a href="https://github.com/KnifeLemon/RSS Project/releases/latest"><b>Unduh</b></a> ·
   <a href="https://www.linkedin.com/company/filee-sh/"><b>LinkedIn</b></a> ·
-  <a href="https://www.instagram.com/filee.sh/"><b>Instagram</b></a> ·
+  <a href="https://www.instagram.com/github.com/riyazamra1/RSS-Filee/"><b>Instagram</b></a> ·
   <a href="https://www.youtube.com/@filee-sh"><b>YouTube</b></a> ·
   <a href="#instalasi">Instalasi</a> ·
   <a href="#baris-perintah-cli">Baris Perintah</a> ·
@@ -19,9 +19,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/KnifeLemon/Filee/actions/workflows/ci.yml"><img src="https://github.com/KnifeLemon/Filee/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/KnifeLemon/Filee/releases/latest"><img src="https://img.shields.io/github/v/release/KnifeLemon/Filee?color=7F77DD&label=release" alt="Rilis terbaru"></a>
-  <a href="https://github.com/KnifeLemon/Filee/releases"><img src="https://img.shields.io/github/downloads/KnifeLemon/Filee/total?color=1D9E75" alt="Total unduhan"></a>
+  <a href="https://github.com/KnifeLemon/RSS Project/actions/workflows/ci.yml"><img src="https://github.com/KnifeLemon/RSS Project/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/KnifeLemon/RSS Project/releases/latest"><img src="https://img.shields.io/github/v/release/KnifeLemon/RSS Project?color=7F77DD&label=release" alt="Rilis terbaru"></a>
+  <a href="https://github.com/KnifeLemon/RSS Project/releases"><img src="https://img.shields.io/github/downloads/KnifeLemon/RSS Project/total?color=1D9E75" alt="Total unduhan"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-3C3489" alt="Windows 10 | 11">
   <img src="https://img.shields.io/badge/Linux-x64%20%7C%20ARM64-3C3489" alt="Linux x64 | ARM64">
   <img src="https://img.shields.io/badge/macOS-preview-534AB7" alt="macOS preview">
@@ -29,9 +29,9 @@
 </p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/weekly?language=C%23&v=2" alt="Filee: Repositori C# #1 minggu ini di Trendshift" width="250" height="55"></a>
-  <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/daily?language=C%23&v=2" alt="Filee: Repositori C# #1 hari ini di Trendshift" width="250" height="55"></a>
-  <a href="https://hellogithub.com/repository/KnifeLemon/Filee" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=0847caedd5bd4077a70b90f83afdf83c&claim_uid=jAlIvVMhn0kcEsU" alt="Featured｜HelloGitHub" width="250" height="54" /></a>
+  <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/weekly?language=C%23&v=2" alt="RSS Project: Repositori C# #1 minggu ini di Trendshift" width="250" height="55"></a>
+  <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/daily?language=C%23&v=2" alt="RSS Project: Repositori C# #1 hari ini di Trendshift" width="250" height="55"></a>
+  <a href="https://hellogithub.com/repository/KnifeLemon/RSS Project" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=0847caedd5bd4077a70b90f83afdf83c&claim_uid=jAlIvVMhn0kcEsU" alt="Featured｜HelloGitHub" width="250" height="54" /></a>
 </p>
 
 <p align="center">
@@ -68,7 +68,7 @@
     </td>
     <td width="33%" valign="top">
       <b>Tetap Aman di Komputer Anda</b><br>
-      Tidak ada file yang diunggah ke cloud. Filee bekerja sepenuhnya secara offline dan menyimpan hasil konversi tepat di samping file aslinya.
+      Tidak ada file yang diunggah ke cloud. RSS Project bekerja sepenuhnya secara offline dan menyimpan hasil konversi tepat di samping file aslinya.
     </td>
   </tr>
 </table>
@@ -76,56 +76,56 @@
 ## Lihat Cara Kerjanya
 
 <p align="center">
-  <a href="https://filee.sh"><img src="../../docs/media/demo-en.webp" alt="Menyeret trip.jpg sambil menahan tombol Ctrl: menu melingkar format terbuka di kursor, file dilepas ke opsi PNG, cincin progres berputar dan trip.png langsung muncul" width="820"></a><br>
-  <sub>Tonton video 27 detik dan coba demo interaktifnya langsung di <a href="https://filee.sh">filee.sh</a></sub>
+  <a href="https://github.com/riyazamra1/RSS-Filee"><img src="../../docs/media/demo-en.webp" alt="Menyeret trip.jpg sambil menahan tombol Ctrl: menu melingkar format terbuka di kursor, file dilepas ke opsi PNG, cincin progres berputar dan trip.png langsung muncul" width="820"></a><br>
+  <sub>Tonton video 27 detik dan coba demo interaktifnya langsung di <a href="https://github.com/riyazamra1/RSS-Filee">github.com/riyazamra1/RSS-Filee</a></sub>
 </p>
 
 ## Instalasi
 
-Unduh melalui halaman [Releases](https://github.com/KnifeLemon/Filee/releases/latest).
+Unduh melalui halaman [Releases](https://github.com/KnifeLemon/RSS Project/releases/latest).
 
 <a href="https://apps.microsoft.com/detail/XPDCN05L89WS0C?referrer=appbadge&cid=github&mode=full"><img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Microsoft Store" width="200"></a>
 
 Atau dengan WinGet:
 
 ```powershell
-winget install KnifeLemon.Filee
+winget install KnifeLemon.RSS Project
 ```
 
-- **Windows 10/11**: Jalankan `Filee-<version>-win-Setup.exe`, atau ekstrak `win-Portable.zip` lalu jalankan `Filee.exe`.
+- **Windows 10/11**: Jalankan `RSS Project-<version>-win-Setup.exe`, atau ekstrak `win-Portable.zip` lalu jalankan `RSS Project.exe`.
   - Di PC Windows on ARM (Settings → System → About menampilkan "ARM-based processor"), gunakan `win-arm64-Setup.exe` atau `win-arm64-Portable.zip`: berjalan secara native, bukan lewat emulasi x64.
-  - Installer bawaan Filee mendukung berbagai bahasa dan tidak memerlukan dependensi tambahan di PC.
+  - Installer bawaan RSS Project mendukung berbagai bahasa dan tidak memerlukan dependensi tambahan di PC.
   - Opsi instalasi mencakup: integrasi menu klik kanan Explorer, jalan otomatis saat login (*start at sign-in*), perintah CLI `filee`, serta engine opsional.
   - Untuk instalasi senyap (*silent install*), gunakan opsi bawaan Inno Setup (`/VERYSILENT /SUPPRESSMSGBOXES`).
 - **macOS 13+** (preview): Ekstrak paket `osx-arm64` atau `osx-x64` lalu jalankan `./install.sh`.
-  - Atau buka file `.dmg` dan seret Filee ke folder Applications (perintah `filee` disertakan lewat `install.sh`).
+  - Atau buka file `.dmg` dan seret RSS Project ke folder Applications (perintah `filee` disertakan lewat `install.sh`).
   - Karena build belum dinotarisasi (*notarized*), izinkan pembukaan pertama melalui **System Settings → Privacy & Security → Open Anyway**.
 - **Linux x64/ARM64** (Ubuntu 22.04+): Ekstrak paket dan jalankan `./install.sh` (tidak membutuhkan akses root, memerlukan Python 3).
   - Gestur seret (*drag gesture*) membutuhkan sesi **X11**.
     Pada **Wayland**, gunakan area *drop zone* atau menu klik kanan file manager.
 
-Filee akan menampilkan notifikasi rilis baru di menunya dan dapat memperbarui dirinya sendiri tanpa menghapus setelan maupun engine yang telah diunduh. Setelah pembaruan, beberapa slide ringkas akan menampilkan fitur-fitur baru.
+RSS Project akan menampilkan notifikasi rilis baru di menunya dan dapat memperbarui dirinya sendiri tanpa menghapus setelan maupun engine yang telah diunduh. Setelah pembaruan, beberapa slide ringkas akan menampilkan fitur-fitur baru.
 
 > [!WARNING]
-> **Windows: Filee tidak mau berjalan (tanpa jendela, tanpa pesan error)?**  
-> Hal ini terjadi pada Windows 10 yang sudah lama tidak diperbarui, pada prosesor PC yang mendukung *Hardware-enforced Stack Protection* (CET). Windows mengaktifkan proteksi ini tetapi kekurangan pustaka yang dibutuhkan oleh .NET, sehingga Filee dan installer langsung berhenti.
+> **Windows: RSS Project tidak mau berjalan (tanpa jendela, tanpa pesan error)?**  
+> Hal ini terjadi pada Windows 10 yang sudah lama tidak diperbarui, pada prosesor PC yang mendukung *Hardware-enforced Stack Protection* (CET). Windows mengaktifkan proteksi ini tetapi kekurangan pustaka yang dibutuhkan oleh .NET, sehingga RSS Project dan installer langsung berhenti.
 > 
 > - **Disarankan:** Pasang pembaruan Windows yang tersedia (*latest cumulative update*).
-> - **Jika tidak memungkinkan update:** Menonaktifkan proteksi ini khusus untuk Filee biasanya menyelesaikan masalah. Jalankan perintah berikut di PowerShell sebagai Administrator:
+> - **Jika tidak memungkinkan update:** Menonaktifkan proteksi ini khusus untuk RSS Project biasanya menyelesaikan masalah. Jalankan perintah berikut di PowerShell sebagai Administrator:
 
 ```powershell
-Set-ProcessMitigation -Name Filee.exe -Disable UserShadowStack
+Set-ProcessMitigation -Name RSS Project.exe -Disable UserShadowStack
 Set-ProcessMitigation -Name filee-cli.exe -Disable UserShadowStack
 ```
 
-Lakukan hal yang sama untuk nama file installer (misal `Filee-<version>-win-Setup.exe`), atau gunakan versi Portable ZIP yang hanya memerlukan dua baris perintah di atas.  
+Lakukan hal yang sama untuk nama file installer (misal `RSS Project-<version>-win-Setup.exe`), atau gunakan versi Portable ZIP yang hanya memerlukan dua baris perintah di atas.  
 Untuk mengembalikannya ke awal, hapus entri tersebut melalui: **Windows Security → App & browser control → Exploit protection settings → Program settings**.
 
 ## Fitur
 
 - **Menu Donut di Posisi Kursor**: Tahan tombol, seret file, lalu lepas di format tujuan. Hanya format yang kompatibel yang akan ditampilkan.
 - **Langsung dari Browser**: Seret gambar, tautan file, atau file unduhan langsung dari Chrome, Edge, Firefox, atau Safari dengan cara yang sama.
-  - Filee akan menyimpannya ke folder *Downloads* (atau hanya menyimpan hasil konversinya) lalu mengonversinya.
+  - RSS Project akan menyimpannya ke folder *Downloads* (atau hanya menyimpan hasil konversinya) lalu mengonversinya.
   - Tautan file diunduh tanpa sesi login browser Anda.
 - **Satu Toolbar per Tipe File**, dapat diatur urutannya secara *drag-and-drop*, lengkap dengan preset untuk:
   - Kualitas gambar, resolusi dimensi, DPI
@@ -189,54 +189,54 @@ filee convert *.png --to webp --quality 80 -o converted
 filee watch D:\Inbox --to pdf --move-originals
 ```
 
-Dokumentasi lengkap setiap perintah dan opsi: kunjungi [filee.sh/cli](https://filee.sh/cli/) atau jalankan `filee help`.
+Dokumentasi lengkap setiap perintah dan opsi: kunjungi [github.com/riyazamra1/RSS-Filee/cli](https://github.com/riyazamra1/RSS-Filee/cli/) atau jalankan `filee help`.
 
 ## Pengembangan
 
 Bangun (*build*) proyek menggunakan .NET 10 SDK pada Windows, macOS, atau Linux:
 
 ```bash
-git clone https://github.com/KnifeLemon/Filee.git
-cd Filee
+git clone https://github.com/KnifeLemon/RSS Project.git
+cd RSS Project
 pwsh build/fetch-engines.ps1 -Only rhwp,pandoc   # mengunduh engine opsional
-dotnet run --project src/Filee.App
+dotnet run --project src/RSS Project.App
 dotnet test
 ```
 
 [Arsitektur](../../docs/ARCHITECTURE.md) · [Engine](../../docs/ENGINES.md) · [Menambahkan Konverter Baru](../../docs/ADDING-A-CONVERTER.md) · [Menambahkan Bahasa](../../docs/ADDING-A-LANGUAGE.md) · [Panduan Kontribusi](../../CONTRIBUTING.md)
 
 Kontribusi melalui *Pull Request* sangat terbuka.  
-Jika Filee mempermudah pekerjaan Anda, pemberian bintang ⭐ di GitHub akan sangat membantu orang lain menemukannya!
+Jika RSS Project mempermudah pekerjaan Anda, pemberian bintang ⭐ di GitHub akan sangat membantu orang lain menemukannya!
 
 ## Kebijakan Penandatanganan Kode (Code Signing)
 
-Filee dikembangkan dan dipublikasikan oleh **Myeonggu Kim** ([KnifeLemon](https://github.com/KnifeLemon)).
+RSS Project dikembangkan dan dipublikasikan oleh **Myeonggu Kim** ([KnifeLemon](https://github.com/KnifeLemon)).
 
 - Rilis Windows ditandatangani menggunakan sertifikat *open source code signing* dari [Certum](https://www.certum.eu/) atas nama Myeonggu Kim ("Open Source Developer MYEONGGU KIM").
   - Versi rilis terdahulu hingga versi 2.0.0 belum ditandatangani secara digital.
   - Windows SmartScreen mungkin masih menampilkan peringatan pada rilis baru sampai aplikasi mencapai batas reputasi unduhan tertentu ("More info" → "Run anyway").
 - Paket macOS ditandatangani secara *ad-hoc* dan belum dinotarisasi (*notarized*).
 - Hanya biner yang dihasilkan oleh workflow rilis GitHub Actions di repositori resmi ini yang ditandatangani, dan setiap rilis ditandatangani serta disetujui secara manual.
-  - Pustaka pihak ketiga yang sudah ditandatangani oleh pembuatnya (.NET, SkiaSharp, ImageMagick, Microsoft C++ Runtime, dll.) tetap mempertahankan tanda tangan aslinya; komponen tanpa tanda tangan bawaan (seperti rhwp, 7-Zip, dan pustaka pendukung lainnya) ditandatangani dengan sertifikat resmi Filee sebagai satu kesatuan paket.
+  - Pustaka pihak ketiga yang sudah ditandatangani oleh pembuatnya (.NET, SkiaSharp, ImageMagick, Microsoft C++ Runtime, dll.) tetap mempertahankan tanda tangan aslinya; komponen tanpa tanda tangan bawaan (seperti rhwp, 7-Zip, dan pustaka pendukung lainnya) ditandatangani dengan sertifikat resmi RSS Project sebagai satu kesatuan paket.
 
 ### Kebijakan Privasi
 
-Filee memproses konversi file secara lokal di komputer Anda dan tidak pernah mengunggahnya ke server mana pun. Aplikasi ini tidak mengumpulkan data penggunaan dan tidak mengirim telemetri. Koneksi internet hanya terjadi untuk:
+RSS Project memproses konversi file secara lokal di komputer Anda dan tidak pernah mengunggahnya ke server mana pun. Aplikasi ini tidak mengumpulkan data penggunaan dan tidak mengirim telemetri. Koneksi internet hanya terjadi untuk:
 
 - Memeriksa ke GitHub (`api.github.com`) apakah ada rilis terbaru, yang dijalankan sesaat setelah aplikasi dibuka dan diulang setiap beberapa jam.  
   Fitur ini bisa dinonaktifkan di: **Settings → About ("Check for updates automatically")**.
-- Mengunduh engine konversi yang Anda pilih untuk dipasang dari sumber resmi yang terdaftar di [`engines.json`](../../src/Filee.Engines/Infrastructure/engines.json), serta paket bahasa OCR yang terdaftar di [`ocr-languages.json`](../../src/Filee.Engines/Infrastructure/ocr-languages.json).
+- Mengunduh engine konversi yang Anda pilih untuk dipasang dari sumber resmi yang terdaftar di [`engines.json`](../../src/RSS Project.Engines/Infrastructure/engines.json), serta paket bahasa OCR yang terdaftar di [`ocr-languages.json`](../../src/RSS Project.Engines/Infrastructure/ocr-languages.json).
 - Membuka peramban web saat Anda mengeklik tautan eksternal.
 
 ## Sponsor
 
-Filee bersifat gratis dan akan selalu gratis.  
+RSS Project bersifat gratis dan akan selalu gratis.  
 Bagi yang ingin mendukung pengembangannya, silakan pilih platform yang sesuai bagi Anda ([Fairy](https://fairy.hada.io/@filee) menerima kartu kredit Korea dan pembayaran instan).
 
 **Nama atau logo Anda di sini.**  
-Donatur bulanan akan dicantumkan namanya di bagian ini, dan sponsor dapat menampilkan logo mereka di sini serta pada halaman *About* di dalam aplikasi Filee. Pendukung satu kali (*one-time support*) juga dapat meminta namanya dicantumkan.
+Donatur bulanan akan dicantumkan namanya di bagian ini, dan sponsor dapat menampilkan logo mereka di sini serta pada halaman *About* di dalam aplikasi RSS Project. Pendukung satu kali (*one-time support*) juga dapat meminta namanya dicantumkan.
 
-<!-- sponsors: src/Filee.App/Assets/Sponsors/sponsors.json -->
+<!-- sponsors: src/RSS Project.App/Assets/Sponsors/sponsors.json -->
 
 <p align="center">
   <a href="https://github.com/sponsors/KnifeLemon"><img src="https://img.shields.io/badge/GitHub%20Sponsors-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="GitHub Sponsors"></a>
@@ -248,9 +248,9 @@ Donatur bulanan akan dicantumkan namanya di bagian ini, dan sponsor dapat menamp
 
 ## Lisensi
 
-Didistribusikan di bawah lisensi MIT, © 2026 Myeonggu Kim (KnifeLemon) dan kontributor Filee.  
+Didistribusikan di bawah lisensi MIT, © 2026 Myeonggu Kim (KnifeLemon) dan kontributor RSS Project.  
 Komponen pihak ketiga yang disertakan memiliki lisensinya masing-masing yang dapat dilihat pada [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md).
 
 <p align="center">
-  <a href="https://star-history.com/#KnifeLemon/Filee&Date"><img src="https://api.star-history.com/svg?repos=KnifeLemon/Filee&type=Date" alt="Riwayat bintang GitHub" width="600"></a>
+  <a href="https://star-history.com/#KnifeLemon/RSS Project&Date"><img src="https://api.star-history.com/svg?repos=KnifeLemon/RSS Project&type=Date" alt="Riwayat bintang GitHub" width="600"></a>
 </p>
