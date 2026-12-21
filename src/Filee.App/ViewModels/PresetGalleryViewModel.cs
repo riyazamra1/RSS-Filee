@@ -55,7 +55,7 @@ public sealed partial class PresetGalleryViewModel : ObservableObject, IDisposab
     private readonly List<PresetGalleryCardViewModel> _all = [];
     private bool _refreshing;
 
-    /// <param name="appVersion">This Filee's version: presets that need a newer one are left out.</param>
+    /// <param name="appVersion">This RSS Project version: presets that need a newer one are left out.</param>
     /// <param name="open">Opens a page in the browser (the comments).</param>
     /// <param name="installed">Told after an install added presets, so the Presets page lists them.</param>
     public PresetGalleryViewModel(PresetGalleryClient client, UserDataStore store, ILocalizer loc, Version appVersion,
@@ -96,7 +96,7 @@ public sealed partial class PresetGalleryViewModel : ObservableObject, IDisposab
         _ = Detail?.LoadImagesAsync();
     }
 
-    /// <summary>This Filee's version, as the update check reads it (a pre-release counts as its release).</summary>
+    /// <summary>This RSS Project version, as the update check reads it (a pre-release counts as its release).</summary>
     public static Version CurrentVersion =>
         Version.TryParse(UpdateService.CurrentVersion.Split('-')[0], out var version) ? version : new Version(0, 0, 0);
 
@@ -387,7 +387,7 @@ public sealed partial class PresetGalleryCardViewModel : ObservableObject, IDisp
 }
 
 /// <summary>
-/// The title and description of a shared preset as someone using Filee in the app's language sees them: in that language
+/// The title and description of a shared preset as someone using RSS Project in the app's language sees them: in that language
 /// when the preset is written in it; otherwise the main ones, with a badge naming their language in itself ("English",
 /// "日本語") and that language's reading direction.
 /// </summary>
