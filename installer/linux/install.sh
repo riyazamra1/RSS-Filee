@@ -183,7 +183,7 @@ else
     # Tell running instance to save and exit cleanly before touching files.
     if [ -x "$install_dir/Filee" ]; then
         if ! "$install_dir/Filee" --quit; then
-            printf '%s\n' "Could not gracefully shut down the running RSS Project instance. Please exit Filee and try again." >&2
+            printf '%s\n' "Could not gracefully shut down the running RSS Project instance. Please exit RSS Project and try again." >&2
             exit 1
         fi
     fi
