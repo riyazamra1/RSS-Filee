@@ -72,7 +72,7 @@ jobs:
       - name: Build Unhwp
         run: python build/build-native.py unhwp --output "$env:RUNNER_TEMP/native/unhwp" --work "$env:RUNNER_TEMP/work"
 
-      # The file names build/fetch-engines.ps1 pins: rhwp in the layout of its release archives, Unhwp's library as is.
+      # The file names build/fetch-engines.ps1 consumes from this workflow artifact: rhwp in its release layout, Unhwp's library as is.
       - name: Package
         run: |
           $version = { param($name) (Select-String -Path build/build-native.py -Pattern "^$name = `"(.+)`"").Matches[0].Groups[1].Value }
@@ -86,8 +86,8 @@ jobs:
           Copy-Item "$env:RUNNER_TEMP/native/unhwp/SOURCE.txt" (Join-Path $out 'unhwp-SOURCE.txt')
           foreach ($file in $rhwp, $unhwp) {
             $name = Split-Path $file -Leaf
-            if (-not (Select-String -Path build/fetch-engines.ps1 -SimpleMatch -Pattern "/$name'")) {
-              Write-Host "::error::build/fetch-engines.ps1 doesn't pin ${name}: update the url in `$arm64Pins."
+            if (-not (Select-String -Path build/fetch-engines.ps1 -SimpleMatch -Pattern "ArtifactFile = '$name'")) {
+              Write-Host "::error::build/fetch-engines.ps1 doesn't pin ${name}: add the ArtifactFile entry to `$arm64Pins."
               exit 1
             }
           }
