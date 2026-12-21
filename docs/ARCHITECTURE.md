@@ -752,7 +752,7 @@ them, it never uploads.
   have, with its range, and the fields left out (folders of one's own, passwords, picture and sound paths, metadata
   naming people, places or owners), which may only be empty. A field added to `Preset` fails the check until it is
   listed there (`PresetGalleryCheckTests` compares the list with the model). Settings that touch the installer's files
-  pass with a warning (`SharedPresetWarnings`, codes shared with the gallery's repository and filee.sh); the window
+  pass with a warning (`SharedPresetWarnings`, codes shared with this repository's shared-presets folder); the window
   shows them and asks for a tick before installing a preset with a high one.
 - `SharedBundleCheck` checks a preset.json against it, as JSON first (unknown fields, types, ranges, links, personal
   paths) and then as presets (kinds, tools, targets, references), and derives what meta.json needs.
