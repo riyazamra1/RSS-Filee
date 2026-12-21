@@ -5,8 +5,8 @@
 // source, or a failed download opens a download page instead. The check works in every build.
 // An official build also carries the public half of RSS Project's update key: the SHA256SUMS file must then be signed with
 // it (UpdateSignature), on every platform, and a Windows installer must come from the publisher the build names.
-// The Windows files are also on Filee's download mirror (dl.filee.sh): a file GitHub doesn't hand out is taken from
-// there and checked the same way (#1593).
+// RSS Project uses GitHub Releases as its update source. The inherited upstream mirror is disabled until an RSS-owned
+// download service is deliberately configured.
 
 using System.ComponentModel;
 using System.Diagnostics;
@@ -70,11 +70,8 @@ public sealed partial class UpdateService : ObservableObject
     private bool _mirrorFirst;
 
     /// <summary>
-    /// Filee's copy of every Windows release file since 2.4.1 (Cloudflare R2), at &lt;version&gt;/&lt;file name&gt; with
-    /// GitHub's file names (build/sign-release.ps1 puts them there). GitHub's download links redirect to another
-    /// server, which some networks can't reach in time (#1593). Whatever comes from here is checked exactly like
-    /// GitHub's file: the signed SHA256SUMS, the installer's SHA-256 and its publisher. Linux and macOS files aren't
-    /// copied there.
+    /// Disabled inherited upstream Cloudflare R2 mirror. RSS Project downloads release files directly from GitHub
+    /// until an RSS-owned mirror has been configured and independently verified.
     /// </summary>
     internal const string MirrorRoot = "";
 
