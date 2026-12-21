@@ -1,4 +1,4 @@
---- Yazi plugin to convert selected or hovered files with Filee offline converter
+--- Yazi plugin to convert selected or hovered files with RSS Project offline converter
 
 local get_targets = ya.sync(function()
 	local tab = cx.active
@@ -58,7 +58,7 @@ function M:entry()
 	local targets = get_targets()
 	if #targets == 0 then
 		ya.notify({
-			title = "Filee",
+			title = "RSS Project",
 			content = "No file selected or hovered",
 			level = "warn",
 			timeout = 3,
@@ -81,7 +81,7 @@ function M:entry()
 			{ on = "z", desc = "ZIP Archive" },
 			{ on = "x", desc = "Extract Archive" },
 			{ on = "c", desc = "Custom Format..." },
-			{ on = "d", desc = "Open in Filee Donut (GUI)" },
+			{ on = "d", desc = "Open in RSS Project Donut (GUI)" },
 		},
 	})
 
@@ -126,10 +126,10 @@ function M:entry()
 		end
 		format = val:gsub("^%.", ""):gsub("%s+", "")
 	elseif idx == 14 then
-		-- Open in Filee GUI Donut
+		-- Open in RSS Project GUI Donut
 		local home = os.getenv("HOME") or ""
 		local xdg_data = os.getenv("XDG_DATA_HOME")
-		local app_bin = (xdg_data and xdg_data:sub(1, 1) == "/" and xdg_data or (home .. "/.local/share")) .. "/filee/application/Filee"
+		local app_bin = (xdg_data and xdg_data:sub(1, 1) == "/" and xdg_data or (home .. "/.local/share")) .. "/filee/application/RSS Project"
 
 		local cmd = Command(app_bin)
 		cmd:arg("--convert")
@@ -139,16 +139,16 @@ function M:entry()
 		local child, err = cmd:spawn()
 		if not child then
 			ya.notify({
-				title = "Filee Error",
-				content = "Could not launch Filee Donut (is Filee installed in " .. app_bin .. "?)",
+				title = "RSS Project Error",
+				content = "Could not launch RSS Project Donut (is RSS Project installed in " .. app_bin .. "?)",
 				level = "error",
 				timeout = 5,
 			})
 			return
 		end
 		ya.notify({
-			title = "Filee",
-			content = ("Opened %d file(s) in Filee Donut"):format(#targets),
+			title = "RSS Project",
+			content = ("Opened %d file(s) in RSS Project Donut"):format(#targets),
 			timeout = 3,
 		})
 		return
@@ -156,7 +156,7 @@ function M:entry()
 
 	local label = (format or preset):upper()
 	ya.notify({
-		title = "Filee",
+		title = "RSS Project",
 		content = ("Converting %d file(s) to %s..."):format(#targets, label),
 		timeout = 3,
 	})
@@ -177,7 +177,7 @@ function M:entry()
 
 	if output and is_successful(output.status) then
 		local msg = ("Converted %d file(s) to %s"):format(#targets, label)
-		notify("Filee", msg, "info")
+		notify("RSS Project", msg, "info")
 	else
 		local err_msg = "Conversion failed"
 		if output and output.stderr and #output.stderr > 0 then
@@ -185,7 +185,7 @@ function M:entry()
 		elseif err then
 			err_msg = tostring(err)
 		end
-		notify("Filee Error", err_msg:sub(1, 120), "error")
+		notify("RSS Project Error", err_msg:sub(1, 120), "error")
 	end
 end
 
