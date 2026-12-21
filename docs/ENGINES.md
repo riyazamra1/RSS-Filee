@@ -167,7 +167,7 @@ the runtime next to every program that needs it and does not ship it (`Infrastru
 | Binary | Runtime |
 |---|---|
 | `engines/rhwp/rhwp.exe` (bundled) | `vcruntime` component copied next to it by `fetch-engines.ps1` (#248) |
-| `unhwp.dll` (NuGet, loaded into RSS Project.exe and filee-cli.exe) | `vcruntime` component copied next to `Filee.exe` (`build-installer.ps1` → `fetch-engines.ps1 -RuntimeTo`) |
+| `unhwp.dll` (NuGet, loaded into Filee.exe and filee-cli.exe) | `vcruntime` component copied next to `Filee.exe` (`build-installer.ps1` → `fetch-engines.ps1 -RuntimeTo`) |
 | Ghostscript (download) | `vcruntime` component copied next to `gswin64c.exe` (`EngineInstaller`, `fetch-engines.ps1`) |
 | LibreOffice (download) | its own copy, which the administrative install leaves in `System64`, copied into `program/` (`EngineInstaller`, `fetch-engines.ps1`; `LibreOfficeConverter` also repairs a copy installed by an earlier RSS Project) |
 | calibre, Java (downloads) | ship their own next to their programs (`app/bin`, `bin`) |
@@ -235,7 +235,7 @@ that signs the release): the x64 downloads, without the packages the ARM64 app h
   Actions tab once per version) builds them on a Windows ARM64 runner with `build/build-native.py`, from the same
   pinned commits as above, with the C runtime linked statically (`+crt-static`): they import no Visual C++ runtime DLL,
   so the ARM64 build ships none. The workflow publishes a GitHub Actions artifact with `SHA256SUMS.txt`; `build/fetch-engines.ps1` downloads and verifies it for the same commit. `unhwp.dll` goes next to
-  `RSS Project.exe` through the build (`-p:UnhwpNativeLibrary`).
+  `Filee.exe` through the build (`-p:UnhwpNativeLibrary`).
 
 `UnhwpConverter` reports Unhwp as available where its library loads, so a build without it shows the engine as not
 available on this platform. CI's `windows / build (win-arm64)` job builds and tests on Windows 11 ARM64; once both pins are filled
