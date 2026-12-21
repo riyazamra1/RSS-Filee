@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://filee.sh/ko/"><img src="../../docs/media/banner-ko.jpg" alt="Filee: 끌어서 놓으면, 변환 끝." width="100%"></a>
+  <a href="https://github.com/riyazamra1/RSS-Filee/ko/"><img src="../../docs/media/banner-ko.jpg" alt="RSS Project: 끌어서 놓으면, 변환 끝." width="100%"></a>
 </p>
 
 <p align="center">
@@ -9,10 +9,10 @@
 </p>
 
 <p align="center">
-  <a href="https://filee.sh/ko/"><b>웹사이트</b></a> ·
-  <a href="https://github.com/KnifeLemon/Filee/releases/latest"><b>다운로드</b></a> ·
+  <a href="https://github.com/riyazamra1/RSS-Filee/ko/"><b>웹사이트</b></a> ·
+  <a href="https://github.com/KnifeLemon/RSS Project/releases/latest"><b>다운로드</b></a> ·
   <a href="https://www.linkedin.com/company/filee-sh/"><b>LinkedIn</b></a> ·
-  <a href="https://www.instagram.com/filee.sh/"><b>Instagram</b></a> ·
+  <a href="https://www.instagram.com/github.com/riyazamra1/RSS-Filee/"><b>Instagram</b></a> ·
   <a href="https://www.youtube.com/@filee-sh"><b>YouTube</b></a> ·
   <a href="#설치">설치</a> ·
   <a href="#명령줄">명령줄</a> ·
@@ -20,9 +20,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/KnifeLemon/Filee/actions/workflows/ci.yml"><img src="https://github.com/KnifeLemon/Filee/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/KnifeLemon/Filee/releases/latest"><img src="https://img.shields.io/github/v/release/KnifeLemon/Filee?color=7F77DD&label=release" alt="최신 릴리스"></a>
-  <a href="https://github.com/KnifeLemon/Filee/releases"><img src="https://img.shields.io/github/downloads/KnifeLemon/Filee/total?color=1D9E75" alt="다운로드 수"></a>
+  <a href="https://github.com/KnifeLemon/RSS Project/actions/workflows/ci.yml"><img src="https://github.com/KnifeLemon/RSS Project/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/KnifeLemon/RSS Project/releases/latest"><img src="https://img.shields.io/github/v/release/KnifeLemon/RSS Project?color=7F77DD&label=release" alt="최신 릴리스"></a>
+  <a href="https://github.com/KnifeLemon/RSS Project/releases"><img src="https://img.shields.io/github/downloads/KnifeLemon/RSS Project/total?color=1D9E75" alt="다운로드 수"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-3C3489" alt="Windows 10 | 11">
   <img src="https://img.shields.io/badge/Linux-x64%20%7C%20ARM64-3C3489" alt="Linux x64 | ARM64">
   <img src="https://img.shields.io/badge/macOS-preview-534AB7" alt="macOS 미리보기">
@@ -30,9 +30,9 @@
 </p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/weekly?language=C%23&v=2" alt="Filee: #1 C# repository of the week on Trendshift" width="250" height="55"></a>
-  <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/daily?language=C%23&v=2" alt="Filee: #1 C# repository of the day on Trendshift" width="250" height="55"></a>
-  <a href="https://hellogithub.com/repository/KnifeLemon/Filee" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=0847caedd5bd4077a70b90f83afdf83c&claim_uid=jAlIvVMhn0kcEsU" alt="Featured｜HelloGitHub" width="250" height="54" /></a>
+  <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/weekly?language=C%23&v=2" alt="RSS Project: #1 C# repository of the week on Trendshift" width="250" height="55"></a>
+  <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/daily?language=C%23&v=2" alt="RSS Project: #1 C# repository of the day on Trendshift" width="250" height="55"></a>
+  <a href="https://hellogithub.com/repository/KnifeLemon/RSS Project" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=0847caedd5bd4077a70b90f83afdf83c&claim_uid=jAlIvVMhn0kcEsU" alt="Featured｜HelloGitHub" width="250" height="54" /></a>
 </p>
 
 <p align="center">
@@ -79,29 +79,29 @@
 ## 이렇게 동작해요
 
 <p align="center">
-  <a href="https://filee.sh/ko/"><img src="../../docs/media/demo-ko.webp" alt="Ctrl을 누른 채 여행사진.jpg를 끌면 커서 위치에 형식 도넛이 열리고, PNG에 놓으면 진행률 링이 차오른 뒤 여행사진.png가 생깁니다" width="820"></a><br>
-  <sub>27초 영상과 직접 해보는 데모는 <a href="https://filee.sh/ko/">filee.sh</a>에서</sub>
+  <a href="https://github.com/riyazamra1/RSS-Filee/ko/"><img src="../../docs/media/demo-ko.webp" alt="Ctrl을 누른 채 여행사진.jpg를 끌면 커서 위치에 형식 도넛이 열리고, PNG에 놓으면 진행률 링이 차오른 뒤 여행사진.png가 생깁니다" width="820"></a><br>
+  <sub>27초 영상과 직접 해보는 데모는 <a href="https://github.com/riyazamra1/RSS-Filee/ko/">github.com/riyazamra1/RSS-Filee</a>에서</sub>
 </p>
 
 ## 설치
 
-[릴리스](https://github.com/KnifeLemon/Filee/releases/latest)에서 내려받으세요.
+[릴리스](https://github.com/KnifeLemon/RSS Project/releases/latest)에서 내려받으세요.
 
 <a href="https://apps.microsoft.com/detail/XPDCN05L89WS0C?referrer=appbadge&cid=github&mode=full"><img src="https://get.microsoft.com/images/ko%20dark.svg" alt="Microsoft Store" width="200"></a>
 
 또는 WinGet으로:
 
 ```powershell
-winget install KnifeLemon.Filee
+winget install KnifeLemon.RSS Project
 ```
 
-- **Windows 10/11**: `Filee-<version>-win-Setup.exe`를 실행하거나, `win-Portable.zip`을 풀고 `Filee.exe`를 실행해요.
+- **Windows 10/11**: `RSS Project-<version>-win-Setup.exe`를 실행하거나, `win-Portable.zip`을 풀고 `RSS Project.exe`를 실행해요.
   - Windows on ARM PC(설정 → 시스템 → 정보에 "ARM 기반 프로세서"로 표시)에서는 대신 `win-arm64-Setup.exe`나 `win-arm64-Portable.zip`을 받으세요. x64 에뮬레이션 없이 네이티브로 실행돼요.
-  - 설치 프로그램은 Filee가 직접 만든 것이라 Filee와 같은 언어로 안내하고, PC에 따로 설치할 것이 없어요.
+  - 설치 프로그램은 RSS Project가 직접 만든 것이라 RSS Project와 같은 언어로 안내하고, PC에 따로 설치할 것이 없어요.
   - 설치할 때 탐색기 메뉴, 로그인 시 자동 실행, `filee` 명령, 추가 엔진을 고를 수 있어요.
   - 무인 설치에는 Inno Setup의 스위치(`/VERYSILENT /SUPPRESSMSGBOXES`)를 그대로 쓸 수 있어요.
 - **macOS 13 이상** (미리보기): `osx-arm64` 또는 `osx-x64` 패키지를 풀고 `./install.sh`를 실행해요.
-  - 또는 `.dmg`를 열고 Filee를 응용 프로그램(Applications) 폴더로 끌어 놓아도 돼요(`filee` 명령은 `install.sh`로만 추가돼요).
+  - 또는 `.dmg`를 열고 RSS Project를 응용 프로그램(Applications) 폴더로 끌어 놓아도 돼요(`filee` 명령은 `install.sh`로만 추가돼요).
   - 아직 공증 전이라, 처음 실행할 때 시스템 설정 → 개인정보 보호 및 보안 → **그래도 열기**로 허용해 주세요.
 - **Linux x64·ARM64** (Ubuntu 22.04 이상): 패키지를 풀고 `./install.sh`를 실행해요(root 불필요, Python 3 필요).
   - 드래그 제스처는 X11에서 돼요.
@@ -110,20 +110,20 @@ winget install KnifeLemon.Filee
 새 버전이 나오면 메뉴에 표시되고, 설정과 엔진은 그대로 둔 채 업데이트돼요.
 업데이트한 뒤에는 새 기능을 슬라이드 몇 장으로 보여 줘요.
 
-**Windows: Filee가 실행되지 않나요(창도 오류도 없음)?**
+**Windows: RSS Project가 실행되지 않나요(창도 오류도 없음)?**
 오랫동안 업데이트하지 않은 Windows 10을 하드웨어 적용 스택 보호(CET)를 지원하는 프로세서의 PC에서 쓰면 생기는 문제예요.
-Windows가 이 보호 기능을 켜지만 .NET에 필요한 기능이 빠져 있어서 Filee와 설치 프로그램이 바로 종료돼요.
+Windows가 이 보호 기능을 켜지만 .NET에 필요한 기능이 빠져 있어서 RSS Project와 설치 프로그램이 바로 종료돼요.
 
 - **권장:** Windows 업데이트에서 받을 수 있는 업데이트(최신 누적 업데이트)를 설치하세요.
-- **업데이트할 수 없다면:** Filee에만 이 보호 기능을 끄면 대개 실행돼요.
+- **업데이트할 수 없다면:** RSS Project에만 이 보호 기능을 끄면 대개 실행돼요.
   관리자 권한 PowerShell에서 실행하세요.
 
 ```powershell
-Set-ProcessMitigation -Name Filee.exe -Disable UserShadowStack
+Set-ProcessMitigation -Name RSS Project.exe -Disable UserShadowStack
 Set-ProcessMitigation -Name filee-cli.exe -Disable UserShadowStack
 ```
 
-설치 프로그램은 파일 이름(예: `Filee-<version>-win-Setup.exe`)으로 같은 명령을 실행하거나, 위 두 줄만 있으면 되는 포터블 ZIP을 쓰세요.
+설치 프로그램은 파일 이름(예: `RSS Project-<version>-win-Setup.exe`)으로 같은 명령을 실행하거나, 위 두 줄만 있으면 되는 포터블 ZIP을 쓰세요.
 되돌리려면 Windows 보안 → 앱 및 브라우저 컨트롤 → Exploit Protection 설정 → 프로그램 설정에서 해당 항목을 지우세요.
 
 ## 기능
@@ -197,46 +197,46 @@ filee convert *.png --to webp --quality 80 -o converted
 filee watch D:\Inbox --to pdf --move-originals
 ```
 
-모든 명령과 옵션은 [filee.sh/ko/cli](https://filee.sh/ko/cli/)나 `filee help`에서 볼 수 있어요.
+모든 명령과 옵션은 [github.com/riyazamra1/RSS-Filee/ko/cli](https://github.com/riyazamra1/RSS-Filee/ko/cli/)나 `filee help`에서 볼 수 있어요.
 
 ## 개발
 
 Windows, macOS, Linux에서 .NET 10 SDK로 빌드해요.
 
 ```bash
-git clone https://github.com/KnifeLemon/Filee.git
-cd Filee
+git clone https://github.com/KnifeLemon/RSS Project.git
+cd RSS Project
 pwsh build/fetch-engines.ps1 -Only rhwp,pandoc   # optional engines
-dotnet run --project src/Filee.App
+dotnet run --project src/RSS Project.App
 dotnet test
 ```
 
 [구조](../../docs/ARCHITECTURE.md) · [엔진](../../docs/ENGINES.md) · [변환기 추가](../../docs/ADDING-A-CONVERTER.md) · [언어 추가](../../docs/ADDING-A-LANGUAGE.md) · [기여 안내](../../CONTRIBUTING.md)
 
 PR 환영해요.
-Filee가 쓸만하다면 ⭐ 하나가 다른 사람들이 Filee를 찾는 데 도움이 돼요.
+RSS Project가 쓸만하다면 ⭐ 하나가 다른 사람들이 RSS Project를 찾는 데 도움이 돼요.
 
 ## 코드 서명 정책
 
-Filee는 **Myeonggu Kim**([KnifeLemon](https://github.com/KnifeLemon))이 개발하고 배포해요.
+RSS Project는 **Myeonggu Kim**([KnifeLemon](https://github.com/KnifeLemon))이 개발하고 배포해요.
 
 - Windows 릴리스는 Myeonggu Kim 명의의 [Certum](https://www.certum.eu/) 오픈소스 코드 서명 인증서로 서명해요.
   - 2.0.0까지의 릴리스는 서명되지 않았어요.
 
 자세한 정책과 개인정보 처리 방침은 [영문 README](../../README.md#code-signing-policy)에 있어요.
-Filee는 파일을 업로드하지 않고, 사용 기록도 보내지 않아요.
+RSS Project는 파일을 업로드하지 않고, 사용 기록도 보내지 않아요.
 
 ## 후원하기
 
-Filee는 앞으로도 무료예요.
+RSS Project는 앞으로도 무료예요.
 개발을 응원하고 싶다면 편한 방법으로 후원해 주세요.
 국내 카드·간편결제는 [Fairy](https://fairy.hada.io/@filee)에서 할 수 있어요.
 
 **여기에 이름이나 로고를 올려 보세요.**
-매월 후원하시면 이곳에 이름을, 로고 티어는 이곳과 Filee 정보 페이지에 로고를 올려 드려요.
+매월 후원하시면 이곳에 이름을, 로고 티어는 이곳과 RSS Project 정보 페이지에 로고를 올려 드려요.
 한 번 후원하신 분도 원하시면 이름을 올려 드려요.
 
-<!-- sponsors: src/Filee.App/Assets/Sponsors/sponsors.json -->
+<!-- sponsors: src/RSS Project.App/Assets/Sponsors/sponsors.json -->
 
 <p align="center">
   <a href="https://github.com/sponsors/KnifeLemon"><img src="https://img.shields.io/badge/GitHub%20Sponsors-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="GitHub Sponsors"></a>
@@ -248,9 +248,9 @@ Filee는 앞으로도 무료예요.
 
 ## 라이선스
 
-MIT, © 2026 Myeonggu Kim (KnifeLemon), Filee 기여자.
+MIT, © 2026 Myeonggu Kim (KnifeLemon), RSS Project 기여자.
 포함된 서드파티 구성요소는 각자의 라이선스를 따르고, [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)에 정리되어 있어요.
 
 <p align="center">
-  <a href="https://star-history.com/#KnifeLemon/Filee&Date"><img src="https://api.star-history.com/svg?repos=KnifeLemon/Filee&type=Date" alt="Star history" width="600"></a>
+  <a href="https://star-history.com/#KnifeLemon/RSS Project&Date"><img src="https://api.star-history.com/svg?repos=KnifeLemon/RSS Project&type=Date" alt="Star history" width="600"></a>
 </p>
