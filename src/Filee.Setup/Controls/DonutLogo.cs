@@ -29,7 +29,7 @@ public sealed class DonutLogo : Control
         _progress = SetupMotion.Enabled ? 0 : 1;
         _loop = new FrameLoop(this, elapsed =>
         {
-            _progress = Math.Min(1, elapsed / Duration);
+            _progress = Math.Min(1, elapsed.TotalMilliseconds / Duration.TotalMilliseconds);
             InvalidateVisual();
             return _progress < 1;
         });
