@@ -723,6 +723,11 @@ public sealed partial class UpdateService : ObservableObject
     {
         var installer = _installer ?? throw new InvalidOperationException("No installer in the latest release");
         var checksums = _checksums ?? throw new InvalidOperationException("No checksum file in the latest release");
+        // Official RSS Project releases must be signed by an RSS-owned update key. Never silently fall back to
+        // checksum-only verification while the new publisher's signing key is not configured.
+        if (IsReleaseBuild && string.IsNullOrWhiteSpace(UpdatePublicKey))
+            throw new UpdateVerificationException(
+                "This RSS Project build has no RSS update-verification key configured. Download updates manually until signing is configured.");
         _mirrorFirst = false;
 
         var sums = await FetchAsync(checksums, file => GetBytesAsync(file.Url, cancellationToken), cancellationToken);
