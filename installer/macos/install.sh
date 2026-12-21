@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-# Filee's macOS standalone installer. A normal install owns ~/Applications; --upgrade replaces only the Filee bundle
+# RSS Project macOS standalone installer. A normal install owns ~/Applications; --upgrade replaces only the Filee bundle
 # the running app identified, so an app dragged to /Applications can update after the administrator approves macOS's prompt.
 
 source_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
@@ -45,18 +45,18 @@ has_valid_signature() {
 }
 
 if ! is_filee_bundle "$source_dir/Filee.app"; then
-    printf '%s\n' "Payload validation failed: $source_dir/Filee.app is not a Filee application bundle." >&2
+    printf '%s\n' "Payload validation failed: $source_dir/Filee.app is not an RSS Project application bundle." >&2
     exit 1
 fi
 
 if [ "$upgrade" = true ]; then
-    # Do not let a downloaded archive replace an arbitrary app: Filee only supports its two documented locations.
+    # Do not let a downloaded archive replace an arbitrary app: RSS Project only supports its two documented locations.
     if [ "$install_dir" != "$HOME/Applications/Filee.app" ] && [ "$install_dir" != '/Applications/Filee.app' ]; then
         printf '%s\n' "Cannot upgrade an app outside the supported Applications folders: $install_dir" >&2
         exit 1
     fi
     if ! is_filee_bundle "$install_dir"; then
-        printf '%s\n' "No existing Filee application bundle was found at $install_dir." >&2
+        printf '%s\n' "No existing RSS Project application bundle was found at $install_dir." >&2
         exit 1
     fi
 
@@ -66,7 +66,7 @@ if [ "$upgrade" = true ]; then
     if [ ! -w "$parent_dir" ] || [ ! -O "$install_dir" ]; then
         exec /usr/bin/osascript - "$source_dir" "$install_dir" <<'APPLESCRIPT'
 on run argv
-  set rootCommand to "set -eu; work_dir=$(/usr/bin/mktemp -d /private/tmp/filee-update.XXXXXX); cleanup() { /bin/rm -rf -- \"$work_dir\"; }; trap cleanup EXIT HUP INT TERM; /usr/bin/ditto \"$1\" \"$work_dir/payload\"; source_app=\"$work_dir/payload/Filee.app\"; staged_app=\"$work_dir/staged.app\"; previous_app=\"$work_dir/previous.app\"; source_id=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' \"$source_app/Contents/Info.plist\" 2>/dev/null || true); target_id=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' \"$2/Contents/Info.plist\" 2>/dev/null || true); [ -d \"$source_app\" ] && [ ! -L \"$source_app\" ] && [ -x \"$source_app/Contents/MacOS/Filee\" ] && [ \"$source_id\" = com.filee.app ] && [ -d \"$2\" ] && [ ! -L \"$2\" ] && [ -x \"$2/Contents/MacOS/Filee\" ] && [ \"$target_id\" = com.filee.app ] && /usr/bin/codesign --verify --deep --strict \"$source_app\" || exit 1; owner=$(/usr/bin/stat -f '%u:%g' \"$2\"); /usr/bin/ditto \"$source_app\" \"$staged_app\"; /usr/sbin/chown -R \"$owner\" \"$staged_app\"; /usr/bin/codesign --verify --deep --strict \"$staged_app\"; /bin/mv \"$2\" \"$previous_app\"; if ! /bin/mv \"$staged_app\" \"$2\"; then if ! /bin/mv \"$previous_app\" \"$2\"; then trap - EXIT HUP INT TERM; printf '%s\n' \"Could not activate the update or restore the previous Filee app. Your previous app remains at $previous_app\" >&2; exit 1; fi; exit 1; fi; /usr/bin/xattr -dr com.apple.quarantine \"$2\" 2>/dev/null || true; printf '%s\n' \"Updated $2\""
+  set rootCommand to "set -eu; work_dir=$(/usr/bin/mktemp -d /private/tmp/filee-update.XXXXXX); cleanup() { /bin/rm -rf -- \"$work_dir\"; }; trap cleanup EXIT HUP INT TERM; /usr/bin/ditto \"$1\" \"$work_dir/payload\"; source_app=\"$work_dir/payload/Filee.app\"; staged_app=\"$work_dir/staged.app\"; previous_app=\"$work_dir/previous.app\"; source_id=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' \"$source_app/Contents/Info.plist\" 2>/dev/null || true); target_id=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' \"$2/Contents/Info.plist\" 2>/dev/null || true); [ -d \"$source_app\" ] && [ ! -L \"$source_app\" ] && [ -x \"$source_app/Contents/MacOS/Filee\" ] && [ \"$source_id\" = com.filee.app ] && [ -d \"$2\" ] && [ ! -L \"$2\" ] && [ -x \"$2/Contents/MacOS/Filee\" ] && [ \"$target_id\" = com.filee.app ] && /usr/bin/codesign --verify --deep --strict \"$source_app\" || exit 1; owner=$(/usr/bin/stat -f '%u:%g' \"$2\"); /usr/bin/ditto \"$source_app\" \"$staged_app\"; /usr/sbin/chown -R \"$owner\" \"$staged_app\"; /usr/bin/codesign --verify --deep --strict \"$staged_app\"; /bin/mv \"$2\" \"$previous_app\"; if ! /bin/mv \"$staged_app\" \"$2\"; then if ! /bin/mv \"$previous_app\" \"$2\"; then trap - EXIT HUP INT TERM; printf '%s\n' \"Could not activate the update or restore the previous RSS Project app. Your previous app remains at $previous_app\" >&2; exit 1; fi; exit 1; fi; /usr/bin/xattr -dr com.apple.quarantine \"$2\" 2>/dev/null || true; printf '%s\n' \"Updated $2\""
   do shell script "/bin/sh -c " & quoted form of rootCommand & " filee-root-update " & (quoted form of item 1 of argv) & " " & (quoted form of item 2 of argv) with administrator privileges
 end run
 APPLESCRIPT
@@ -84,7 +84,7 @@ APPLESCRIPT
         exit 1
     fi
     if ! has_valid_signature "$staged_app"; then
-        printf '%s\n' 'Staged payload signature verification failed; the existing Filee app was not changed.' >&2
+        printf '%s\n' 'Staged payload signature verification failed; the existing RSS Project app was not changed.' >&2
         exit 1
     fi
     if ! mv "$install_dir" "$previous_app"; then
@@ -121,7 +121,7 @@ if [ -L "$bin_dir/filee" ] && [ ! -e "$bin_dir/filee" ]; then
     esac
 fi
 if [ "$stale_link" = false ] && { [ -e "$bin_dir/filee" ] || [ -L "$bin_dir/filee" ]; }; then
-    printf '%s\n' "$bin_dir/filee already exists. Remove or rename it before installing Filee."
+    printf '%s\n' "$bin_dir/filee already exists. Remove or rename it before installing RSS Project."
     exit 1
 fi
 mkdir -p "$HOME/Applications" "$bin_dir"
@@ -135,5 +135,5 @@ if [ "$stale_link" = true ]; then
 fi
 ln -s "$install_dir/Contents/MacOS/filee-cli" "$bin_dir/filee"
 printf '%s\n' "Installed $install_dir" "CLI: $bin_dir/filee (add $bin_dir to PATH if needed)."
-printf '%s\n' 'Open Filee from Applications. Grant Accessibility and Finder Automation access when requested.'
-printf '%s\n' 'If Filee is already listed and switched on under Accessibility, remove it with the - button and add it again with +.'
+printf '%s\n' 'Open RSS Project from Applications. Grant Accessibility and Finder Automation access when requested.'
+printf '%s\n' 'If RSS Project is already listed and switched on under Accessibility, remove it with the - button and add it again with +.'
