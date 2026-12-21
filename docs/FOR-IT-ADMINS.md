@@ -95,5 +95,4 @@ Get-ChildItem "D:\filee-engines" -Directory |
 
 ## Support RSS Project
 
-If your organisation relies on RSS Project, please consider
-[sponsoring it on GitHub](https://github.com/sponsors/KnifeLemon). Sponsoring helps keep RSS Project free for everyone.
+For product support, contact [rsscctvsolution@gmail.com](mailto:rsscctvsolution@gmail.com) or visit [Razeen Smart Solution](https://www.rsscctvsolution.eu.cc).
