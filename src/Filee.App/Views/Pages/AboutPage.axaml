@@ -128,7 +128,7 @@
         </StackPanel>
       </Border>
     </Grid>
-    <!-- The sponsors right below Filee itself and the updates, while there are any -->
+    <!-- The sponsors right below RSS Project and the updates, while there are any -->
     <Border Classes="card" IsVisible="{Binding #Supporters.IsVisible}">
       <StackPanel Spacing="12">
         <TextBlock Classes="h2" Text="{DynamicResource sponsor.thanks}" />
