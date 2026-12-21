@@ -46,7 +46,7 @@ python3 -m pip install -r installer/macos/dmg/requirements.txt
 
 `build-portable.ps1` checks for it with `python3 -c 'import dmgbuild'`, so a pipx install isn't found.
 Magick.NET has no ImageMagick library for Intel Macs: there,
-put Filee's own next to each build after building, e.g.
+put RSS Project's own next to each build after building, e.g.
 `pwsh build/fetch-magick-native.ps1 -Runtime osx-x64 -Destination src/Filee.App/bin/Debug/net10.0`. Packaging runs on Linux/macOS so archives retain
 executable permissions. Each archive contains the app, CLI, rhwp, 7-Zip, installation instructions and per-user
 install/uninstall scripts. `Filee-<version>-<rid>-SHA256SUMS.txt` verifies the archive. macOS bundles use
@@ -69,7 +69,7 @@ local package without it needs the glibc of the machine that built it. Check a p
   as an opt-in via `FILEE_USE_WAYLAND=1`. See `installer/linux/INSTALL.txt`.
   On GNOME Wayland, the bundled Shell extension supplies pointer state through a private Unix socket; no input
   group is required. See [docs/GNOME-WAYLAND.md](docs/GNOME-WAYLAND.md) for setup, limits and troubleshooting.
-- **macOS:** grant Filee Accessibility permission for gestures and Finder Automation permission for selection.
+- **macOS:** grant RSS Project Accessibility permission for gestures and Finder Automation permission for selection.
   Keep the development `.app` at a stable path while testing these permissions. Finder integration is a Quick
   Action under Services; auto-start uses a per-user LaunchAgent.
 - **Engines:** packages are selected by OS and architecture. Linux LibreOffice/Ghostscript and macOS
@@ -196,6 +196,6 @@ engines, the C++ runtime and the Zig toolchain for the Explorer menu into `build
 first). `pwsh build/build-installer.ps1 -CheckOnly` builds Setup around a stub app and installs, updates and
 uninstalls it in a sandbox. To run the real Setup without touching your PC, give it a scratch folder:
 `Filee-X.Y.Z-win-Setup.exe /SANDBOX=D:\scratch` (registry, Program Files, Start menu, desktop, PATH and `%APPDATA%`
-all go into that folder; no administrator rights are asked for and Filee is not started). Setup's texts are the
+all go into that folder; no administrator rights are asked for and RSS Project is not started). Setup's texts are the
 `installer.*` keys of the app's translation files; its engine page uses the app's engine names. See
 [Architecture](docs/ARCHITECTURE.md#windows-installer).
