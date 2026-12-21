@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Signs a release's Windows files and adds them to its draft on GitHub: run on a PC signed in to SimplySign Desktop
+  Signs a release's Windows files and adds them to its draft on GitHub: run on a PC signed in to a Windows certificate store containing the RSS-owned Authenticode certificate
   once the release workflow of the tag has finished.
 
 .DESCRIPTION
@@ -13,14 +13,14 @@
      signs the unsigned programs and the Setup program, packs Setup.exe, signs it, zips the portable copy and writes
      the SHA-256 sums (x64: Filee-<version>-win-Setup.exe and -win-Portable.zip; ARM64:
      Filee-<version>-win-arm64-Setup.exe and -win-arm64-Portable.zip). The ARM64 sums are added to
-     Filee-<version>-SHA256SUMS.txt, the one Windows checksum file: Filee 2.4.0 and older take the last Windows-looking
+     Filee-<version>-SHA256SUMS.txt, the one Windows checksum file: legacy 2.4.0 and older take the last Windows-looking
      SHA256SUMS file of a release, and a separate ARM64 one would leave them without their Setup's hash;
   3. installs the signed Setup into a sandbox (nothing on the PC is touched) and checks that Filee.exe and
      uninstall.exe come out signed, then uninstalls it. An x64 PC can't run the ARM64 Setup: there it checks the
      signatures of the ARM64 Setup.exe and of the signed files that went into it instead (the release workflow ran
      the ARM64 Setup program in a sandbox on Windows on ARM, around a stub app);
   4. signs every SHA256SUMS file of the release (the Windows one, and the Linux and macOS ones from the draft) with
-     Filee's update key (build/sign-checksums.ps1, -UpdateKey), which writes a .sig file next to each;
+     RSS Project's update key (build/sign-checksums.ps1, -UpdateKey), which writes a .sig file next to each;
   5. uploads the Windows files and the .sig files to the draft;
   6. with -Publish, publishes the release on GitHub. RSS Project does not use the inherited upstream Cloudflare mirror.
 
@@ -192,7 +192,7 @@ if ($publicKey) {
 $extraSums = @((gh release view $tag --json assets | ConvertFrom-Json).assets.name | Where-Object { $_ -like 'Filee-*-win-*SHA256SUMS.txt*' })
 if ($extraSums.Count) { throw "Remove from the draft of ${tag}: $($extraSums -join ', '). The Windows hashes all go in Filee-$Version-SHA256SUMS.txt." }
 if ($Publish) {
-    # A test version ("3.0.0-beta.1") goes out as a pre-release and never as Latest: Filee's update check reads
+    # A test version ("3.0.0-beta.1") goes out as a pre-release and never as Latest: RSS Project's update check reads
     # /releases/latest, so a Beta marked Latest would hide the stable release from it (the app refuses suffixed tags).
     if (($Version -split '\+')[0] -match '-') {
         Invoke-Checked 'gh release edit' { gh release edit $tag --draft=false --prerelease --latest=false }
