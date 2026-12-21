@@ -1,6 +1,6 @@
 ### True portable mode
 
-Portable release archives include an empty `filee.portable` beside `Filee.exe` (or the `RSS Project` executable on Linux).
+Portable release archives include an empty `filee.portable` beside `Filee.exe` (or the `Filee` executable on Linux).
 For other copies, create this marker before starting RSS Project to enable portable mode.
 On macOS, put the marker beside `Filee.app`, outside the bundle. Settings, downloaded engines and logs then live
 in a `data` folder beside the marker. Both the app and CLI use it. Login startup and file-manager integration
