@@ -130,7 +130,7 @@ Write the PR title and description in English so reviewers and future contributo
 Bump `<Version>` in `Directory.Build.props`, merge, then push a tag `vX.Y.Z`. `.github/workflows/release.yml` runs the
 tests and `build/build-installer.ps1 -Portable`: it publishes the app (`-p:FileeRelease=true`, which lets it register
 Explorer and startup entries), adds the Explorer menu extension and the bundled rhwp and 7-Zip, compiles
-`src/Filee.Setup` (Filee's own installer) and appends the app to it, for x64 and, on a Windows 11 ARM64 runner, for
+`src/Filee.Setup` (RSS Project's installer) and appends the app to it, for x64 and, on a Windows 11 ARM64 runner, for
 Windows on ARM64 (`-Runtime win-arm64`). It keeps both tested Windows builds unsigned (the artifacts
 `windows-unsigned` and `windows-arm64-unsigned`) and then drafts the release with the Linux and macOS packages and
 release notes generated from the merged pull requests.
