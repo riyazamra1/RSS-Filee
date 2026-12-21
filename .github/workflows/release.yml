@@ -151,7 +151,7 @@ jobs:
           retention-days: 30
 
   # Windows on ARM64, built and tested natively like CI's build (win-arm64) job: the app, Setup, the Explorer menu DLL,
-  # 7-Zip, rhwp and Unhwp's library are ARM64 builds (rhwp and Unhwp from the pins in build/fetch-engines.ps1).
+  # 7-Zip, rhwp and Unhwp's library are ARM64 builds (rhwp and Unhwp from the same-commit GitHub Actions artifact).
   windows-arm64:
     needs: portable
     runs-on: windows-11-arm
