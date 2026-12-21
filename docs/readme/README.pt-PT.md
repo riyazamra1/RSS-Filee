@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://github.com/riyazamra1/RSS-Filee"><b>Site</b></a> ·
-  <a href="https://github.com/KnifeLemon/RSS Project/releases/latest"><b>Descarregar</b></a> ·
+  <a href="https://github.com/KnifeLemon/Filee/releases/latest"><b>Descarregar</b></a> ·
   <a href="https://www.linkedin.com/company/filee-sh/"><b>LinkedIn</b></a> ·
   <a href="https://www.instagram.com/github.com/riyazamra1/RSS-Filee/"><b>Instagram</b></a> ·
   <a href="https://www.youtube.com/@filee-sh"><b>YouTube</b></a> ·
@@ -19,9 +19,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/KnifeLemon/RSS Project/actions/workflows/ci.yml"><img src="https://github.com/KnifeLemon/RSS Project/actions/workflows/ci.yml/badge.svg" alt="Integração contínua"></a>
-  <a href="https://github.com/KnifeLemon/RSS Project/releases/latest"><img src="https://img.shields.io/github/v/release/KnifeLemon/RSS Project?color=7F77DD&label=release" alt="Versão mais recente"></a>
-  <a href="https://github.com/KnifeLemon/RSS Project/releases"><img src="https://img.shields.io/github/downloads/KnifeLemon/RSS Project/total?color=1D9E75" alt="Descargas"></a>
+  <a href="https://github.com/KnifeLemon/Filee/actions/workflows/ci.yml"><img src="https://github.com/KnifeLemon/Filee/actions/workflows/ci.yml/badge.svg" alt="Integração contínua"></a>
+  <a href="https://github.com/KnifeLemon/Filee/releases/latest"><img src="https://img.shields.io/github/v/release/KnifeLemon/Filee?color=7F77DD&label=release" alt="Versão mais recente"></a>
+  <a href="https://github.com/KnifeLemon/Filee/releases"><img src="https://img.shields.io/github/downloads/KnifeLemon/Filee/total?color=1D9E75" alt="Descargas"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-3C3489" alt="Windows 10 | 11">
   <img src="https://img.shields.io/badge/Linux-x64%20%7C%20ARM64-3C3489" alt="Linux x64 | ARM64">
   <img src="https://img.shields.io/badge/macOS-preview-534AB7" alt="macOS: versão de pré-visualização">
@@ -31,7 +31,7 @@
 <p align="center">
   <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/weekly?language=C%23&v=2" alt="RSS Project: repositório C# da semana em primeiro lugar no Trendshift" width="250" height="55"></a>
   <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/daily?language=C%23&v=2" alt="RSS Project: repositório C# do dia em primeiro lugar no Trendshift" width="250" height="55"></a>
-  <a href="https://hellogithub.com/repository/KnifeLemon/RSS Project" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=0847caedd5bd4077a70b90f83afdf83c&claim_uid=jAlIvVMhn0kcEsU" alt="Featured｜HelloGitHub" width="250" height="54" /></a>
+  <a href="https://hellogithub.com/repository/KnifeLemon/Filee" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=0847caedd5bd4077a70b90f83afdf83c&claim_uid=jAlIvVMhn0kcEsU" alt="Featured｜HelloGitHub" width="250" height="54" /></a>
 </p>
 
 <p align="center">
@@ -84,7 +84,7 @@
 
 ## Instalação
 
-Descarrega o RSS Project da [página de versões](https://github.com/KnifeLemon/RSS Project/releases/latest).
+Descarrega o RSS Project da [página de versões](https://github.com/KnifeLemon/Filee/releases/latest).
 
 <a href="https://apps.microsoft.com/detail/XPDCN05L89WS0C?referrer=appbadge&cid=github&mode=full"><img src="https://get.microsoft.com/images/pt-pt%20dark.svg" alt="Microsoft Store" width="200"></a>
 
@@ -94,7 +94,7 @@ Ou pelo WinGet:
 winget install KnifeLemon.RSS Project
 ```
 
-- **Windows 10/11**: executa `RSS Project-<version>-win-Setup.exe` ou extrai o `win-Portable.zip` e executa `RSS Project.exe`.
+- **Windows 10/11**: executa `Filee-<version>-win-Setup.exe` ou extrai o `win-Portable.zip` e executa `Filee.exe`.
   - Num PC com Windows on ARM (Definições → Sistema → Acerca de indica "processador baseado em ARM"), usa `win-arm64-Setup.exe` ou `win-arm64-Portable.zip`: corre de forma nativa, sem emulação x64.
   - O RSS Project tem um instalador próprio, disponível nos idiomas da aplicação, que não precisa de mais nada no computador.
   - Permite adicionar o menu do Explorador, o arranque ao iniciar sessão, o comando `filee` e motores opcionais.
@@ -118,11 +118,11 @@ O Windows ativa essa proteção, mas falta-lhe um componente de que o .NET preci
   Executa estes comandos no PowerShell como administrador:
 
 ```powershell
-Set-ProcessMitigation -Name RSS Project.exe -Disable UserShadowStack
+Set-ProcessMitigation -Name Filee.exe -Disable UserShadowStack
 Set-ProcessMitigation -Name filee-cli.exe -Disable UserShadowStack
 ```
 
-Faz o mesmo para o nome do ficheiro do instalador (por exemplo, `RSS Project-<version>-win-Setup.exe`) ou usa o ZIP portátil, que precisa apenas destas duas linhas.
+Faz o mesmo para o nome do ficheiro do instalador (por exemplo, `Filee-<version>-win-Setup.exe`) ou usa o ZIP portátil, que precisa apenas destas duas linhas.
 Para reverter a alteração, remove as entradas em Segurança do Windows → Controlo de aplicações e browser → Definições de proteção contra exploits → Definições do programa.
 
 ## Funcionalidades
@@ -203,7 +203,7 @@ Todos os comandos e opções: [github.com/riyazamra1/RSS-Filee/cli](https://gith
 Compila com o SDK do .NET 10 em Windows, macOS ou Linux:
 
 ```bash
-git clone https://github.com/KnifeLemon/RSS Project.git
+git clone https://github.com/KnifeLemon/Filee.git
 cd RSS Project
 pwsh build/fetch-engines.ps1 -Only rhwp,pandoc   # motores opcionais
 dotnet run --project src/RSS Project.App
@@ -262,5 +262,5 @@ MIT, © 2026 Myeonggu Kim (KnifeLemon) e colaboradores do RSS Project.
 Os componentes de terceiros incluídos mantêm as suas licenças, indicadas em [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md).
 
 <p align="center">
-  <a href="https://star-history.com/#KnifeLemon/RSS Project&Date"><img src="https://api.star-history.com/svg?repos=KnifeLemon/RSS Project&type=Date" alt="Histórico de estrelas" width="600"></a>
+  <a href="https://star-history.com/#KnifeLemon/Filee&Date"><img src="https://api.star-history.com/svg?repos=KnifeLemon/Filee&type=Date" alt="Histórico de estrelas" width="600"></a>
 </p>
