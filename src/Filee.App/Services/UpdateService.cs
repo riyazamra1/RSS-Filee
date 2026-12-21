@@ -3,7 +3,7 @@
 // publisher who signed this copy signed it too (Authenticode), and runs it;
 // Setup closes Filee, updates it in place (settings are kept) and starts it again. A portable copy, a copy run from
 // source, or a failed download opens a download page instead. The check works in every build.
-// An official build also carries the public half of Filee's update key: the SHA256SUMS file must then be signed with
+// An official build also carries the public half of RSS Project's update key: the SHA256SUMS file must then be signed with
 // it (UpdateSignature), on every platform, and a Windows installer must come from the publisher the build names.
 // The Windows files are also on Filee's download mirror (dl.filee.sh): a file GitHub doesn't hand out is taken from
 // there and checked the same way (#1593).
@@ -76,7 +76,7 @@ public sealed partial class UpdateService : ObservableObject
     /// GitHub's file: the signed SHA256SUMS, the installer's SHA-256 and its publisher. Linux and macOS files aren't
     /// copied there.
     /// </summary>
-    internal const string MirrorRoot = "https://dl.filee.sh/";
+    internal const string MirrorRoot = "";
 
     public UpdateService(ILogger<UpdateService> log) : this(log, new HttpClientHandler())
     {
@@ -90,7 +90,7 @@ public sealed partial class UpdateService : ObservableObject
         // the small files (SHA256SUMS and its signature, a few hundred bytes). Waiting longer for those doesn't help: one
         // that hasn't come in 20 s is stuck, and the mirror is tried instead (FetchAsync).
         _http = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(20) };
-        _http.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("Filee", CurrentVersion));
+        _http.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("RSSProject", CurrentVersion));
         _http.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
     }
 
@@ -853,19 +853,19 @@ public sealed partial class UpdateService : ObservableObject
     }
 
     /// <summary>
-    /// The mirror's address of a Windows release file (<see cref="MirrorRoot"/>&lt;version&gt;/&lt;name&gt;, the version
+    /// The optional mirror address of a Windows release file (<see cref="MirrorRoot"/>&lt;version&gt;/&lt;name&gt;, the version
     /// from the name), or null for another platform's file or a name without a version.
     /// </summary>
     internal string? MirrorUrl(string name)
     {
-        if (!IsWindowsTarget(TargetPlatform))
+        if (!IsWindowsTarget(TargetPlatform) || string.IsNullOrWhiteSpace(MirrorRoot))
             return null;
         var version = VersionInName().Match(name);
         return version.Success ? MirrorRoot + version.Groups[1].Value + "/" + Uri.EscapeDataString(name) : null;
     }
 
     /// <summary>
-    /// Runs <paramref name="fetch"/> for the release's file and, when that fails on the way (an HTTP error, a timeout, a
+    /// Runs <paramref name="fetch"/> for the release's file and, when configured, its mirror copy; when that fails on the way (an HTTP error, a
     /// cut connection), for the mirror's copy of it; after a failure on GitHub, the update's later files try the mirror
     /// first. Only the transport changes: the caller checks what comes back the same way whichever answered. When both
     /// fail, GitHub's error is thrown.
