@@ -147,13 +147,13 @@ function Get-Engine([string]$name, [switch]$X64) {
         Write-Host "ok   $name (cached)"
         return $file
     }
-    # Filee's own copy (EngineDownloads.MirrorUrl), for when the pinned URL is gone, e.g. a retired LibreOffice (#1474).
+    # RSS Project's optional copy (EngineDownloads.MirrorUrl), for when the pinned URL is gone, e.g. a retired LibreOffice (#1474).
     $mirror = 'https://dl.filee.sh/engines/' + $info.Sha256.ToLowerInvariant() + '/' + [Uri]::EscapeDataString([Uri]::UnescapeDataString(($info.Url -split '/')[-1]))
     foreach ($url in @($info.Url, $mirror)) {
         Write-Host "get  $name  $url"
         try {
             # GitHub's release downloads answer 504 for minutes at a time, which stopped whole CI runs: try again a few times.
-            Invoke-WebRequest -Uri $url -OutFile $file -UseBasicParsing -UserAgent 'Filee-build' -MaximumRetryCount 5 -RetryIntervalSec 20
+            Invoke-WebRequest -Uri $url -OutFile $file -UseBasicParsing -UserAgent 'RSSProject-build' -MaximumRetryCount 5 -RetryIntervalSec 20
         }
         catch {
             Write-Warning "$name could not be downloaded from $url ($($_.Exception.Message))"
