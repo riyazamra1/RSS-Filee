@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://github.com/riyazamra1/RSS-Filee"><b>官網</b></a> ·
-  <a href="https://github.com/KnifeLemon/RSS Project/releases/latest"><b>下載</b></a> ·
+  <a href="https://github.com/KnifeLemon/Filee/releases/latest"><b>下載</b></a> ·
   <a href="https://www.linkedin.com/company/filee-sh/"><b>LinkedIn</b></a> ·
   <a href="https://www.instagram.com/github.com/riyazamra1/RSS-Filee/"><b>Instagram</b></a> ·
   <a href="https://www.youtube.com/@filee-sh"><b>YouTube</b></a> ·
@@ -19,9 +19,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/KnifeLemon/RSS Project/actions/workflows/ci.yml"><img src="https://github.com/KnifeLemon/RSS Project/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/KnifeLemon/RSS Project/releases/latest"><img src="https://img.shields.io/github/v/release/KnifeLemon/RSS Project?color=7F77DD&label=release" alt="最新版本"></a>
-  <a href="https://github.com/KnifeLemon/RSS Project/releases"><img src="https://img.shields.io/github/downloads/KnifeLemon/RSS Project/total?color=1D9E75" alt="下載次數"></a>
+  <a href="https://github.com/KnifeLemon/Filee/actions/workflows/ci.yml"><img src="https://github.com/KnifeLemon/Filee/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/KnifeLemon/Filee/releases/latest"><img src="https://img.shields.io/github/v/release/KnifeLemon/Filee?color=7F77DD&label=release" alt="最新版本"></a>
+  <a href="https://github.com/KnifeLemon/Filee/releases"><img src="https://img.shields.io/github/downloads/KnifeLemon/Filee/total?color=1D9E75" alt="下載次數"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-3C3489" alt="Windows 10 | 11">
   <img src="https://img.shields.io/badge/Linux-x64%20%7C%20ARM64-3C3489" alt="Linux x64 | ARM64">
   <img src="https://img.shields.io/badge/macOS-preview-534AB7" alt="macOS 預覽版">
@@ -31,7 +31,7 @@
 <p align="center">
   <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/weekly?language=C%23&v=2" alt="RSS Project: #1 C# repository of the week on Trendshift" width="250" height="55"></a>
   <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/daily?language=C%23&v=2" alt="RSS Project: #1 C# repository of the day on Trendshift" width="250" height="55"></a>
-  <a href="https://hellogithub.com/repository/KnifeLemon/RSS Project" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=0847caedd5bd4077a70b90f83afdf83c&claim_uid=jAlIvVMhn0kcEsU" alt="Featured｜HelloGitHub" width="250" height="54" /></a>
+  <a href="https://hellogithub.com/repository/KnifeLemon/Filee" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=0847caedd5bd4077a70b90f83afdf83c&claim_uid=jAlIvVMhn0kcEsU" alt="Featured｜HelloGitHub" width="250" height="54" /></a>
 </p>
 
 <p align="center">
@@ -84,7 +84,7 @@
 
 ## 安裝
 
-從 [Releases](https://github.com/KnifeLemon/RSS Project/releases/latest) 下載。
+從 [Releases](https://github.com/KnifeLemon/Filee/releases/latest) 下載。
 
 <a href="https://apps.microsoft.com/detail/XPDCN05L89WS0C?referrer=appbadge&cid=github&mode=full"><img src="https://get.microsoft.com/images/zh-tw%20dark.svg" alt="Microsoft Store" width="200"></a>
 
@@ -94,7 +94,7 @@
 winget install KnifeLemon.RSS Project
 ```
 
-- **Windows 10/11** 執行 `RSS Project-<version>-win-Setup.exe`，或解壓縮 `win-Portable.zip` 後執行 `RSS Project.exe`。
+- **Windows 10/11** 執行 `Filee-<version>-win-Setup.exe`，或解壓縮 `win-Portable.zip` 後執行 `Filee.exe`。
   - Windows on ARM 電腦（設定 → 系統 → 關於中顯示「ARM 型處理器」）請改用 `win-arm64-Setup.exe` 或 `win-arm64-Portable.zip`，它以原生方式執行，不經過 x64 模擬。
   - 安裝程式是 RSS Project 自己的，使用與 RSS Project 相同的語言，電腦上無需另外安裝任何元件。
   - 安裝時可以新增檔案總管選單、登入時啟動、`filee` 命令和可選引擎。
@@ -117,11 +117,11 @@ Windows 會開啟這項保護，卻缺少 .NET 需要的一項功能，因此 RS
   以系統管理員身分開啟 PowerShell 並執行：
 
 ```powershell
-Set-ProcessMitigation -Name RSS Project.exe -Disable UserShadowStack
+Set-ProcessMitigation -Name Filee.exe -Disable UserShadowStack
 Set-ProcessMitigation -Name filee-cli.exe -Disable UserShadowStack
 ```
 
-安裝程式也執行同樣的命令，換成它的檔名（例如 `RSS Project-<version>-win-Setup.exe`）；使用可攜版 ZIP 則只需上面兩行。
+安裝程式也執行同樣的命令，換成它的檔名（例如 `Filee-<version>-win-Setup.exe`）；使用可攜版 ZIP 則只需上面兩行。
 要復原，請到「Windows 安全性 → 應用程式與瀏覽器控制 → 惡意探索保護設定 → 程式設定」刪除這些項目。
 
 ## 功能
@@ -203,7 +203,7 @@ filee watch D:\Inbox --to pdf --move-originals
 在 Windows、macOS 或 Linux 上使用 .NET 10 SDK 建置。
 
 ```bash
-git clone https://github.com/KnifeLemon/RSS Project.git
+git clone https://github.com/KnifeLemon/Filee.git
 cd RSS Project
 pwsh build/fetch-engines.ps1 -Only rhwp,pandoc   # optional engines
 dotnet run --project src/RSS Project.App
@@ -251,5 +251,5 @@ MIT，© 2026 Myeonggu Kim (KnifeLemon) 和 RSS Project 貢獻者。
 隨附的第三方元件遵循各自的授權條款，詳見 [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)。
 
 <p align="center">
-  <a href="https://star-history.com/#KnifeLemon/RSS Project&Date"><img src="https://api.star-history.com/svg?repos=KnifeLemon/RSS Project&type=Date" alt="Star history" width="600"></a>
+  <a href="https://star-history.com/#KnifeLemon/Filee&Date"><img src="https://api.star-history.com/svg?repos=KnifeLemon/Filee&type=Date" alt="Star history" width="600"></a>
 </p>
