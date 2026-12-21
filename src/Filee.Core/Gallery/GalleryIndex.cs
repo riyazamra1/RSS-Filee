@@ -1,7 +1,7 @@
 // index.json of the preset gallery (#1530): the list of shared presets the app and the RSS Project shared-preset index show. It comes from the
 // network, so it is read field by field with limits: an entry that isn't as the contract says is left out, every text
 // is cut to a length, and the files it names are paths relative to index.json that end in the preset's own folder
-// (the RSS Project shared-preset index's index has files/presets/<id>/…, the repository's presets/<id>/…), never a URL or "..".
+// (the RSS Project index stores preset files under shared-presets/<id>/…), never a URL or "..".
 
 using System.Globalization;
 using System.Text.Json;
@@ -263,11 +263,10 @@ public sealed partial record GalleryIndex(int Version, DateTimeOffset Generated,
         SharedPresetFolderCheck.Languages.Any(l => l == code || l.Split('-')[0] == code);
 
     /// <summary>
-    /// An install link of the preset's: <c>https://the RSS Project shared-preset index/presets/download/&lt;id&gt;</c> or relative to index.json
-    /// (<c>download/&lt;id&gt;</c>). The app also checks that it stays on the host index.json came from.
+    /// An optional install link relative to index.json (<c>download/&lt;id&gt;</c>). External hosts are not accepted.
     /// </summary>
     private static bool IsDownload(string link, string id) =>
-        link == "https://the RSS Project shared-preset index/presets/download/" + id || DownloadPath().Match(link) is { Success: true } m && m.Groups["id"].Value == id;
+        DownloadPath().Match(link) is { Success: true } m && m.Groups["id"].Value == id;
 
     [GeneratedRegex(@"^(?:[a-z0-9][a-z0-9_\-]*/){0,3}download/(?<id>[a-z0-9\-]{3,48})$", RegexOptions.CultureInvariant)]
     private static partial Regex DownloadPath();
