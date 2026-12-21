@@ -7,7 +7,7 @@ description: Convert files offline with the RSS Project command-line tool (image
 
 RSS Project converts files offline. The `filee` command shares formats, presets and engines with the RSS Project app.
 
-The command is `filee` on every OS. If the shell can't find it, RSS Project may be installed but not on PATH. On Linux and macOS the installer links it as `$HOME/.local/bin/filee`, so that folder has to be on PATH. On Windows, run `cli\filee.cmd` (or `filee-cli.exe`) from the RSS Project folder by its full path.
+The command is `filee` on every OS. If the shell can't find it, RSS Project may be installed but not on PATH. On Linux and macOS the installer links it as `$HOME/.local/bin/filee`, so that folder has to be on PATH. On Windows, run `cli\filee.cmd` (or `filee-cli.exe`) from the Filee folder by its full path.
 
 ## 1. Check that RSS Project is installed
 
