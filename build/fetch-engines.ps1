@@ -36,7 +36,7 @@
   Windows on ARM64 (-Runtime win-arm64): rhwp and 7-Zip are ARM64 builds, and "unhwp" is Unhwp's ARM64 library
   (unhwp\unhwp.dll; the build passes it to dotnet with -p:UnhwpNativeLibrary, see build-installer.ps1). rhwp and Unhwp
   have no ARM64 release: .github/workflows/windows-arm64-native.yml builds them from the pinned sources
-  (build/build-native.py), the files are hosted on dl.filee.sh and pinned below ($arm64Pins). Both link the C runtime
+  (build/build-native.py), the workflow publishes a GitHub Actions artifact that this script downloads directly. Both link the C runtime
   statically, so nothing gets the Microsoft C++ runtime DLLs. Every other engine is the x64 download, which Windows 11
   on ARM runs under emulation.
 
@@ -88,20 +88,61 @@ foreach ($component in $manifest.components.PSObject.Properties) {
 $arm64Pins = [ordered]@{
     rhwp = @{
         Version = '0.8.7'
-        Url = 'https://dl.filee.sh/engines/rhwp/0.8.7/rhwp-v0.8.7-windows-aarch64.zip'
-        Sha256 = 'EAC4F747115AA061208FB20E2727E67C8A8AE6AAA60D74F139A9DD6BCBA83172'
+        ArtifactFile = 'rhwp-v0.8.7-windows-aarch64.zip'
     }
     unhwp = @{
         Version = '0.24.2'
-        Url = 'https://dl.filee.sh/engines/unhwp/0.24.2/unhwp-0.24.2-win-arm64.dll'
-        Sha256 = '9DE9E78D28BF84A4CC4D531C91B516EE82A6C2C3888402752C1D74A7C1A0B495'
+        ArtifactFile = 'unhwp-0.24.2-win-arm64.dll'
     }
-    # The official ARM64 installer, a 7z self-extracting archive; it is unpacked, never run.
+    # Official ARM64 7-Zip self-extracting archive; it is unpacked, never run.
     '7zip' = @{
         Version = '26.06'
         Url = 'https://github.com/ip7z/7zip/releases/download/26.06/7z2606-arm64.exe'
         Sha256 = '036A00D478EF81F4B4B85FB37B0F934D558341F3F51AA7D36D2A26454740E625'
     }
+}
+
+$cache = Join-Path $PSScriptRoot '.cache'
+New-Item -ItemType Directory -Force -Path $cache, $Destination | Out-Null
+$Destination = (Resolve-Path $Destination).Path
+$script:NativeArm64ArtifactDir = $null
+
+function Get-NativeArm64Artifact {
+    if ($script:NativeArm64ArtifactDir -and (Test-Path $script:NativeArm64ArtifactDir)) {
+        return $script:NativeArm64ArtifactDir
+    }
+    $commit = $env:GITHUB_SHA
+    if (-not $commit) {
+        $commit = git -C (Join-Path $PSScriptRoot '..') rev-parse HEAD
+        if ($LASTEXITCODE -ne 0) { throw 'Could not determine the current Git commit for the ARM64 engine artifact.' }
+    }
+    $deadline = [DateTime]::UtcNow.AddMinutes(60)
+    $run = $null
+    while ([DateTime]::UtcNow -lt $deadline) {
+        $raw = gh run list --workflow windows-arm64-native.yml --commit $commit --limit 10 --json databaseId,status,conclusion
+        if ($LASTEXITCODE -ne 0) {
+            throw 'Could not query GitHub Actions. Sign in with gh auth login or provide GH_TOKEN with Actions read access.'
+        }
+        $runs = @($raw | ConvertFrom-Json)
+        $run = $runs | Sort-Object databaseId -Descending | Select-Object -First 1
+        if ($run -and $run.status -eq 'completed') {
+            if ($run.conclusion -ne 'success') {
+                throw "The Windows ARM64 native engine workflow failed for commit $commit ($($run.conclusion))."
+            }
+            break
+        }
+        Start-Sleep -Seconds 15
+    }
+    if (-not $run -or $run.status -ne 'completed' -or $run.conclusion -ne 'success') {
+        return $null
+    }
+    $folder = Join-Path $cache 'windows-arm64-native'
+    if (Test-Path $folder) { Remove-Item $folder -Recurse -Force }
+    New-Item -ItemType Directory -Force -Path $folder | Out-Null
+    gh run download $run.databaseId --name windows-arm64-native --dir $folder
+    if ($LASTEXITCODE -ne 0) { throw "Could not download the ARM64 engine artifact from run $($run.databaseId)." }
+    $script:NativeArm64ArtifactDir = $folder
+    return $folder
 }
 
 if ($Runtime -eq 'win-arm64') {
@@ -111,15 +152,14 @@ if ($Runtime -eq 'win-arm64') {
         unhwp = ([xml](Get-Content (Join-Path $PSScriptRoot '..\Directory.Packages.props') -Raw)).Project.ItemGroup.PackageVersion |
             Where-Object { $_.Include -eq 'Unhwp' } | ForEach-Object Version
     }
-    $missing = @($arm64Pins.Keys | Where-Object { $arm64Pins[$_].Sha256 -notmatch '^[0-9a-fA-F]{64}$' })
-    if ($MissingPins) {
-        $missing
-        return
-    }
     foreach ($name in $arm64Pins.Keys) {
         if ($arm64Pins[$name].Version -ne $x64Versions[$name]) {
             throw "build/fetch-engines.ps1 pins $name $($arm64Pins[$name].Version) for win-arm64, but the x64 build uses $($x64Versions[$name]). Pin the ARM64 build of $($x64Versions[$name])."
         }
+    }
+    if ($MissingPins) {
+        if (-not (Get-NativeArm64Artifact)) { @('rhwp', 'unhwp') }
+        return
     }
 }
 elseif ($MissingPins) {
@@ -129,44 +169,41 @@ if ($RuntimeTo -and $Runtime -ne 'win-x64') {
     throw "-RuntimeTo is for win-x64: the $Runtime builds of rhwp and Unhwp link the C runtime statically."
 }
 
-$cache = Join-Path $PSScriptRoot '.cache'
-New-Item -ItemType Directory -Force -Path $cache, $Destination | Out-Null
-$Destination = (Resolve-Path $Destination).Path
-
-# The download for this runtime: the ARM64 pin for -Runtime win-arm64 where there is one, else engines.json.
+# The download for this runtime: the native artifact for rhwp and Unhwp on win-arm64, else engines.json.
 function Get-Engine([string]$name, [switch]$X64) {
     $info = $engines[$name]
     if ($Runtime -eq 'win-arm64' -and -not $X64 -and $arm64Pins.Contains($name)) {
         $info = $arm64Pins[$name]
-        if ($info.Sha256 -notmatch '^[0-9a-fA-F]{64}$') {
-            throw "$name for win-arm64 is not pinned yet. Run the ""Windows ARM64 native"" workflow (.github/workflows/windows-arm64-native.yml), host its file at $($info.Url) and set its SHA-256 in build/fetch-engines.ps1 (`$arm64Pins)."
+        if ($info.ArtifactFile) {
+            $artifact = Get-NativeArm64Artifact
+            if (-not $artifact) { throw "$name has no RSS Project ARM64 engine artifact for this commit. Run the Windows ARM64 native workflow." }
+            $source = Join-Path $artifact $info.ArtifactFile
+            if (-not (Test-Path $source)) { throw "The ARM64 artifact is missing $($info.ArtifactFile)." }
+            $sumLine = Get-Content (Join-Path $artifact 'SHA256SUMS.txt') | Where-Object { $_ -match "\s$([regex]::Escape($info.ArtifactFile))$" } | Select-Object -First 1
+            if (-not $sumLine -or $sumLine -notmatch '^([0-9a-fA-F]{64})\s+') { throw "No valid SHA-256 entry for $($info.ArtifactFile) in the ARM64 artifact." }
+            $expected = $Matches[1].ToUpperInvariant()
+            $actual = (Get-FileHash $source -Algorithm SHA256).Hash
+            if ($actual -ne $expected) { throw "SHA-256 mismatch for $($info.ArtifactFile): expected $expected, got $actual." }
+            $file = Join-Path $cache $info.ArtifactFile
+            Copy-Item -LiteralPath $source -Destination $file -Force
+            Write-Host "ok   $name (RSS Project ARM64 workflow artifact)"
+            return $file
         }
     }
-    $file = Join-Path $cache ([Uri]::UnescapeDataString(($info.Url -split '/')[-1]))
+    $fileName = [Uri]::UnescapeDataString(($info.Url -split '/')[-1])
+    $file = Join-Path $cache $fileName
     if ((Test-Path $file) -and (Get-FileHash $file -Algorithm SHA256).Hash -eq $info.Sha256) {
         Write-Host "ok   $name (cached)"
         return $file
     }
-    # RSS Project's optional copy (EngineDownloads.MirrorUrl), for when the pinned URL is gone, e.g. a retired LibreOffice (#1474).
-    $mirror = 'https://dl.filee.sh/engines/' + $info.Sha256.ToLowerInvariant() + '/' + [Uri]::EscapeDataString([Uri]::UnescapeDataString(($info.Url -split '/')[-1]))
-    foreach ($url in @($info.Url, $mirror)) {
-        Write-Host "get  $name  $url"
-        try {
-            # GitHub's release downloads answer 504 for minutes at a time, which stopped whole CI runs: try again a few times.
-            Invoke-WebRequest -Uri $url -OutFile $file -UseBasicParsing -UserAgent 'RSSProject-build' -MaximumRetryCount 5 -RetryIntervalSec 20
-        }
-        catch {
-            Write-Warning "$name could not be downloaded from $url ($($_.Exception.Message))"
-            continue
-        }
-        $hash = (Get-FileHash $file -Algorithm SHA256).Hash
-        if ($hash -eq $info.Sha256) {
-            return $file
-        }
+    Write-Host "get  $name  $($info.Url)"
+    Invoke-WebRequest -Uri $info.Url -OutFile $file -UseBasicParsing -UserAgent 'RSSProject-build' -MaximumRetryCount 5 -RetryIntervalSec 20
+    $hash = (Get-FileHash $file -Algorithm SHA256).Hash
+    if ($hash -ne $info.Sha256) {
         Remove-Item $file
-        Write-Warning "Checksum mismatch for $name from $url. Expected $($info.Sha256), got $hash."
+        throw "Checksum mismatch for $name from $($info.Url). Expected $($info.Sha256), got $hash."
     }
-    throw "$name could not be downloaded with its pinned SHA-256 ($($info.Sha256)) from $($info.Url) or $mirror."
+    return $file
 }
 
 function Reset-Folder([string]$path) {
