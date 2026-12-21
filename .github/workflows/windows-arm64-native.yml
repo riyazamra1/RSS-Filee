@@ -22,7 +22,6 @@ on:
       - tests/**
   push:
     branches: [main]
-    tags: ['v*']
     paths:
       - .github/workflows/windows-arm64-native.yml
       - build/build-native.py
