@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://filee.sh"><img src="../../docs/media/banner-en.jpg" alt="Filee: Sürükle. Bırak. Dönüştür." width="100%"></a>
+  <a href="https://github.com/riyazamra1/RSS-Filee"><img src="../../docs/media/banner-en.jpg" alt="RSS Project: Sürükle. Bırak. Dönüştür." width="100%"></a>
 </p>
 
 <p align="center">
@@ -8,10 +8,10 @@
 </p>
 
 <p align="center">
-  <a href="https://filee.sh"><b>Web Sitesi</b></a> ·
-  <a href="https://github.com/KnifeLemon/Filee/releases/latest"><b>İndir</b></a> ·
+  <a href="https://github.com/riyazamra1/RSS-Filee"><b>Web Sitesi</b></a> ·
+  <a href="https://github.com/KnifeLemon/RSS Project/releases/latest"><b>İndir</b></a> ·
   <a href="https://www.linkedin.com/company/filee-sh/"><b>LinkedIn</b></a> ·
-  <a href="https://www.instagram.com/filee.sh/"><b>Instagram</b></a> ·
+  <a href="https://www.instagram.com/github.com/riyazamra1/RSS-Filee/"><b>Instagram</b></a> ·
   <a href="https://www.youtube.com/@filee-sh"><b>YouTube</b></a> ·
   <a href="#kurulum">Kurulum</a> ·
   <a href="#komut-satırı">Komut satırı</a> ·
@@ -19,9 +19,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/KnifeLemon/Filee/actions/workflows/ci.yml"><img src="https://github.com/KnifeLemon/Filee/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/KnifeLemon/Filee/releases/latest"><img src="https://img.shields.io/github/v/release/KnifeLemon/Filee?color=7F77DD&label=release" alt="Son sürüm"></a>
-  <a href="https://github.com/KnifeLemon/Filee/releases"><img src="https://img.shields.io/github/downloads/KnifeLemon/Filee/total?color=1D9E75" alt="İndirmeler"></a>
+  <a href="https://github.com/KnifeLemon/RSS Project/actions/workflows/ci.yml"><img src="https://github.com/KnifeLemon/RSS Project/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/KnifeLemon/RSS Project/releases/latest"><img src="https://img.shields.io/github/v/release/KnifeLemon/RSS Project?color=7F77DD&label=release" alt="Son sürüm"></a>
+  <a href="https://github.com/KnifeLemon/RSS Project/releases"><img src="https://img.shields.io/github/downloads/KnifeLemon/RSS Project/total?color=1D9E75" alt="İndirmeler"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-3C3489" alt="Windows 10 | 11">
   <img src="https://img.shields.io/badge/Linux-x64%20%7C%20ARM64-3C3489" alt="Linux x64 | ARM64">
   <img src="https://img.shields.io/badge/macOS-preview-534AB7" alt="macOS önizleme">
@@ -29,9 +29,9 @@
 </p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/weekly?language=C%23&v=2" alt="Filee: Trendshift'te haftanın #1 C# deposu" width="250" height="55"></a>
-  <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/daily?language=C%23&v=2" alt="Filee: Trendshift'te günün #1 C# deposu" width="250" height="55"></a>
-  <a href="https://hellogithub.com/repository/KnifeLemon/Filee" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=0847caedd5bd4077a70b90f83afdf83c&claim_uid=jAlIvVMhn0kcEsU" alt="Featured｜HelloGitHub" width="250" height="54" /></a>
+  <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/weekly?language=C%23&v=2" alt="RSS Project: Trendshift'te haftanın #1 C# deposu" width="250" height="55"></a>
+  <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/daily?language=C%23&v=2" alt="RSS Project: Trendshift'te günün #1 C# deposu" width="250" height="55"></a>
+  <a href="https://hellogithub.com/repository/KnifeLemon/RSS Project" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=0847caedd5bd4077a70b90f83afdf83c&claim_uid=jAlIvVMhn0kcEsU" alt="Featured｜HelloGitHub" width="250" height="54" /></a>
 </p>
 
 <p align="center">
@@ -70,7 +70,7 @@
     <td width="33%" valign="top">
       <b>Bilgisayarınızda kalır</b><br>
       Hiçbir şey sunuculara yüklenmez.
-      Filee tamamen çevrimdışı çalışır ve sonucu orijinal dosyanın yanına kaydeder.
+      RSS Project tamamen çevrimdışı çalışır ve sonucu orijinal dosyanın yanına kaydeder.
     </td>
   </tr>
 </table>
@@ -78,51 +78,51 @@
 ## Çalışırken görün
 
 <p align="center">
-  <a href="https://filee.sh"><img src="../../docs/media/demo-en.webp" alt="Ctrl basılıyken trip.jpg sürükleniyor: imleçte format halkası açılır, dosya PNG üzerine bırakılır, ilerleme halkası tamamlanır ve trip.png görünür" width="820"></a><br>
-  <sub>27 saniyelik videoyu izleyin ve <a href="https://filee.sh">filee.sh</a> adresindeki etkileşimli demoyu deneyin</sub>
+  <a href="https://github.com/riyazamra1/RSS-Filee"><img src="../../docs/media/demo-en.webp" alt="Ctrl basılıyken trip.jpg sürükleniyor: imleçte format halkası açılır, dosya PNG üzerine bırakılır, ilerleme halkası tamamlanır ve trip.png görünür" width="820"></a><br>
+  <sub>27 saniyelik videoyu izleyin ve <a href="https://github.com/riyazamra1/RSS-Filee">github.com/riyazamra1/RSS-Filee</a> adresindeki etkileşimli demoyu deneyin</sub>
 </p>
 
 ## Kurulum
 
-[Sürümler (Releases)](https://github.com/KnifeLemon/Filee/releases/latest) sayfasından indirin.
+[Sürümler (Releases)](https://github.com/KnifeLemon/RSS Project/releases/latest) sayfasından indirin.
 
 <a href="https://apps.microsoft.com/detail/XPDCN05L89WS0C?referrer=appbadge&cid=github&mode=full"><img src="https://get.microsoft.com/images/tr%20dark.svg" alt="Microsoft Store" width="200"></a>
 
 Ya da WinGet ile:
 
 ```powershell
-winget install KnifeLemon.Filee
+winget install KnifeLemon.RSS Project
 ```
 
-- **Windows 10/11**: `Filee-<sürüm>-win-Setup.exe` dosyasını çalıştırın veya `win-Portable.zip` arşivini açıp `Filee.exe` dosyasını başlatın.
+- **Windows 10/11**: `RSS Project-<sürüm>-win-Setup.exe` dosyasını çalıştırın veya `win-Portable.zip` arşivini açıp `RSS Project.exe` dosyasını başlatın.
   - Windows on ARM bilgisayarda (Ayarlar → Sistem → Hakkında bölümünde "ARM tabanlı işlemci" yazar) bunun yerine `win-arm64-Setup.exe` veya `win-arm64-Portable.zip` dosyasını alın: x64 öykünmesi olmadan yerel olarak çalışır.
-  - Kurulum sihirbazı, Filee'nin kendi dillerini içeren yerel yükleyicisidir ve bilgisayarda başka hiçbir şeye ihtiyaç duymaz.
+  - Kurulum sihirbazı, RSS Project'nin kendi dillerini içeren yerel yükleyicisidir ve bilgisayarda başka hiçbir şeye ihtiyaç duymaz.
   - Dosya Gezgini menüsünü, oturum açılışında başlatmayı, `filee` komutunu ve isteğe bağlı motorları ekleyebilir.
   - Sessiz kurulumlar Inno Setup anahtarlarını destekler (`/VERYSILENT /SUPPRESSMSGBOXES`).
 - **macOS 13+** (önizleme): `osx-arm64` veya `osx-x64` paketini açın ve `./install.sh` dosyasını çalıştırın.
-  - Veya `.dmg` dosyasını açıp Filee'yi Uygulamalar'a sürükleyin (`filee` komutu `install.sh` ile gelir).
+  - Veya `.dmg` dosyasını açıp RSS Project'yi Uygulamalar'a sürükleyin (`filee` komutu `install.sh` ile gelir).
   - Bu yapı henüz noter onaylı olmadığından, ilk başlatmaya Sistem Ayarları → Gizlilik ve Güvenlik → **Yine de Aç** bölümünden izin verin.
 - **Linux x64/ARM64** (Ubuntu 22.04+): Paketi açın ve `./install.sh` komutunu çalıştırın (root gerekmez, Python 3 gereklidir).
   - Sürükleme hareketleri X11 gerektirir.
     Wayland üzerinde bırakma alanını ve dosya yöneticisinin sağ tık menüsünü kullanın.
 
-Filee yeni sürümleri menüsünde gösterir; ayarlarınızı ve motorlarınızı koruyarak kendini otomatik olarak günceller.
+RSS Project yeni sürümleri menüsünde gösterir; ayarlarınızı ve motorlarınızı koruyarak kendini otomatik olarak günceller.
 Güncellemeden sonra birkaç slayt ile yenilikler gösterilir.
 
-**Windows: Filee başlamıyor mu (pencere yok, hata yok)?**
+**Windows: RSS Project başlamıyor mu (pencere yok, hata yok)?**
 Bu durum, uzun süredir güncellenmemiş bir Windows 10 üzerinde ve Donanım Zorlamalı Yığın Korumasını (CET) destekleyen bir işlemcide meydana gelebilir.
-Windows bu korumayı açar ancak .NET'in ihtiyaç duyduğu bir bileşen eksik olduğundan Filee ve Kurulum sihirbazı hemen durur.
+Windows bu korumayı açar ancak .NET'in ihtiyaç duyduğu bir bileşen eksik olduğundan RSS Project ve Kurulum sihirbazı hemen durur.
 
 - **Önerilen:** Mevcut Windows güncellemelerini (en son toplu güncellemeyi) yükleyin.
-- **Güncelleme mümkün değilse:** Korumayı yalnızca Filee için kapatmak genellikle sorunu çözer.
+- **Güncelleme mümkün değilse:** Korumayı yalnızca RSS Project için kapatmak genellikle sorunu çözer.
   PowerShell'i yönetici olarak çalıştırın ve şu komutları girin:
 
 ```powershell
-Set-ProcessMitigation -Name Filee.exe -Disable UserShadowStack
+Set-ProcessMitigation -Name RSS Project.exe -Disable UserShadowStack
 Set-ProcessMitigation -Name filee-cli.exe -Disable UserShadowStack
 ```
 
-Aynı işlemi Kurulum dosyasının adıyla da yapın (örn: `Filee-<sürüm>-win-Setup.exe`) veya yalnızca bu iki satıra ihtiyaç duyan taşınabilir (portable) ZIP sürümünü kullanın.
+Aynı işlemi Kurulum dosyasının adıyla da yapın (örn: `RSS Project-<sürüm>-win-Setup.exe`) veya yalnızca bu iki satıra ihtiyaç duyan taşınabilir (portable) ZIP sürümünü kullanın.
 Geri almak için Windows Güvenliği → Uygulama ve tarayıcı denetimi → Açık güvenlik koruması ayarları → Program ayarları bölümündeki girişleri kaldırın.
 
 ## Özellikler
@@ -130,7 +130,7 @@ Geri almak için Windows Güvenliği → Uygulama ve tarayıcı denetimi → Aç
 - **İmleçte açılan bir halka menü**: Bir tuşu basılı tutun, dosyaları sürükleyin ve bir formatın üzerine bırakın.
   Yalnızca dosyalara uygun formatlar görünür.
 - **Doğrudan tarayıcıdan**: Bir resmi, dosya bağlantısını veya indirmeyi Chrome, Edge, Firefox veya Safari'den aynı şekilde sürükleyip bırakın.
-  - Filee dosyayı İndirilenler klasörünüze kaydeder (veya yalnızca dönüştürülen dosyayı saklar) ve dönüştürür.
+  - RSS Project dosyayı İndirilenler klasörünüze kaydeder (veya yalnızca dönüştürülen dosyayı saklar) ve dönüştürür.
   - Bağlantılar tarayıcınızın oturum açma bilgisi olmadan indirilir.
 - **Her dosya türü için bir araç çubuğu**, sürükle-bırak ile düzenlenebilir ve şu ön ayarlara sahiptir:
   - kalite, boyut, DPI
@@ -196,57 +196,57 @@ filee convert *.png --to webp --quality 80 -o converted
 filee watch D:\Inbox --to pdf --move-originals
 ```
 
-Tüm komutlar ve seçenekler: [filee.sh/cli](https://filee.sh/cli/) veya `filee help`.
+Tüm komutlar ve seçenekler: [github.com/riyazamra1/RSS-Filee/cli](https://github.com/riyazamra1/RSS-Filee/cli/) veya `filee help`.
 
 ## Geliştirme
 
 Windows, macOS veya Linux üzerinde .NET 10 SDK ile derleyin:
 
 ```bash
-git clone https://github.com/KnifeLemon/Filee.git
-cd Filee
+git clone https://github.com/KnifeLemon/RSS Project.git
+cd RSS Project
 pwsh build/fetch-engines.ps1 -Only rhwp,pandoc   # isteğe bağlı motorlar
-dotnet run --project src/Filee.App
+dotnet run --project src/RSS Project.App
 dotnet test
 ```
 
 [Mimari](../../docs/ARCHITECTURE.md) · [Motorlar](../../docs/ENGINES.md) · [Dönüştürücü ekleme](../../docs/ADDING-A-CONVERTER.md) · [Dil ekleme](../../docs/ADDING-A-LANGUAGE.md) · [Katkıda bulunma](../../CONTRIBUTING.md)
 
 Katkılarınızı (Pull Request) memnuniyetle karşılıyoruz.
-Filee size birkaç tıklama kazandırdıysa, bir ⭐ vermek başkalarının da keşfetmesine yardımcı olur.
+RSS Project size birkaç tıklama kazandırdıysa, bir ⭐ vermek başkalarının da keşfetmesine yardımcı olur.
 
 ## Kod imzalama politikası
 
-Filee, **Myeonggu Kim** ([KnifeLemon](https://github.com/KnifeLemon)) tarafından geliştirilmekte ve yayımlanmaktadır.
+RSS Project, **Myeonggu Kim** ([KnifeLemon](https://github.com/KnifeLemon)) tarafından geliştirilmekte ve yayımlanmaktadır.
 
 - Windows sürümleri, Myeonggu Kim adına ("Open Source Developer MYEONGGU KIM") düzenlenmiş bir [Certum](https://www.certum.eu/) açık kaynak kod imzalama sertifikası ile imzalanmıştır.
   - Bundan önceki 2.0.0'a kadar olan sürümler imzalanmamıştır.
   - SmartScreen, yeterli sayıda indirilene kadar yeni bir sürüm hakkında yine de uyarı verebilir ("Ek bilgi" → "Yine de çalıştır").
 - macOS paketleri ad-hoc imzalıdır ve noter onaylı değildir.
 - Yalnızca bu deponun GitHub Actions sürüm iş akışı tarafından oluşturulan dosyalar imzalanır ve her sürüm elle imzalanıp onaylanır.
-  - Geliştiricileri tarafından imzalanmış kütüphaneler ve programlar (.NET, SkiaSharp, ImageMagick, Microsoft C++ çalışma zamanı…) kendi imzalarını korur; imzasız gelen paketlenmiş bileşenler (rhwp, 7-Zip ve çoğu kütüphane), Filee'nin bir parçası olarak Filee'nin sertifikasıyla imzalanır.
+  - Geliştiricileri tarafından imzalanmış kütüphaneler ve programlar (.NET, SkiaSharp, ImageMagick, Microsoft C++ çalışma zamanı…) kendi imzalarını korur; imzasız gelen paketlenmiş bileşenler (rhwp, 7-Zip ve çoğu kütüphane), RSS Project'nin bir parçası olarak RSS Project'nin sertifikasıyla imzalanır.
 
 ### Gizlilik politikası
 
-Filee, dosyaları kendi bilgisayarınızda dönüştürür ve asla bir sunucuya yüklemez.
+RSS Project, dosyaları kendi bilgisayarınızda dönüştürür ve asla bir sunucuya yüklemez.
 Hiçbir kullanım verisi toplamaz ve telemetri göndermez.
 Yalnızca şu durumlarda internete bağlanır:
 
 - Başlangıçtan kısa bir süre sonra ve ardından birkaç saatte bir daha yeni bir sürümün olup olmadığını GitHub'a (`api.github.com`) sormak için.
   Bunu Ayarlar → Hakkında bölümünden kapatabilirsiniz ("Güncellemeleri otomatik olarak denetle").
-- Kurmayı seçtiğiniz dönüştürme motorlarını [`engines.json`](../../src/Filee.Engines/Infrastructure/engines.json) içinde sabitlenmiş resmi konumlardan ve bir ön ayarın kullandığı metin tanıma (OCR) dillerini [`ocr-languages.json`](../../src/Filee.Engines/Infrastructure/ocr-languages.json) içinden indirmek için.
+- Kurmayı seçtiğiniz dönüştürme motorlarını [`engines.json`](../../src/RSS Project.Engines/Infrastructure/engines.json) içinde sabitlenmiş resmi konumlardan ve bir ön ayarın kullandığı metin tanıma (OCR) dillerini [`ocr-languages.json`](../../src/RSS Project.Engines/Infrastructure/ocr-languages.json) içinden indirmek için.
 - Bir bağlantıya tıkladığınızda web tarayıcınızı açmak için.
 
 ## Destek Olun
 
-Filee ücretsizdir ve ücretsiz kalacaktır.
+RSS Project ücretsizdir ve ücretsiz kalacaktır.
 Destek olmak isterseniz size en uygun yöntemi seçebilirsiniz ([Fairy](https://fairy.hada.io/@filee) Kore kartlarını ve kolay ödemeyi destekler).
 
 **Adınız veya logonuz burada yer alabilir.**
-Aylık destekçiler burada isimleriyle listelenir; sponsorlar logolarını hem burada hem de Filee'nin Hakkında sayfasında sergileyebilir.
+Aylık destekçiler burada isimleriyle listelenir; sponsorlar logolarını hem burada hem de RSS Project'nin Hakkında sayfasında sergileyebilir.
 Tek seferlik destekçiler de listelenmeyi talep edebilir.
 
-<!-- sponsors: src/Filee.App/Assets/Sponsors/sponsors.json -->
+<!-- sponsors: src/RSS Project.App/Assets/Sponsors/sponsors.json -->
 
 <p align="center">
   <a href="https://github.com/sponsors/KnifeLemon"><img src="https://img.shields.io/badge/GitHub%20Sponsors-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="GitHub Sponsors"></a>
@@ -258,9 +258,9 @@ Tek seferlik destekçiler de listelenmeyi talep edebilir.
 
 ## Lisans
 
-MIT, © 2026 Myeonggu Kim (KnifeLemon) ve Filee katkıda bulunanları.
+MIT, © 2026 Myeonggu Kim (KnifeLemon) ve RSS Project katkıda bulunanları.
 Paketlenen üçüncü taraf bileşenler, [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md) dosyasında listelenen kendi lisanslarını korur.
 
 <p align="center">
-  <a href="https://star-history.com/#KnifeLemon/Filee&Date"><img src="https://api.star-history.com/svg?repos=KnifeLemon/Filee&type=Date" alt="Star history" width="600"></a>
+  <a href="https://star-history.com/#KnifeLemon/RSS Project&Date"><img src="https://api.star-history.com/svg?repos=KnifeLemon/RSS Project&type=Date" alt="Star history" width="600"></a>
 </p>
