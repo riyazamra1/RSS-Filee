@@ -5,7 +5,7 @@ namespace Filee.Setup;
 /// <summary>Facts about this Setup program.</summary>
 public static class SetupInfo
 {
-    /// <summary>GitHub repository from Directory.Build.props (FileeRepositoryUrl).</summary>
+    /// <summary>GitHub repository from Directory.Build.props (repository URL metadata).</summary>
     public static string RepositoryUrl =>
         typeof(SetupInfo).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
             .FirstOrDefault(a => a.Key == "RepositoryUrl")?.Value ?? "https://github.com/riyazamra1/RSS-Filee";
