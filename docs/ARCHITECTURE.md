@@ -947,11 +947,10 @@ have no semibold) instead of the app's embedded Noto fonts.
   replacement to the staged `Filee.exe --update-swap` helper. The helper waits for the parent process to exit, moves
   aside only the top-level files and folders that the new payload also has into `.backup-<pid>` (leaving `data`,
   `filee.portable`, and any other files in place), copies the new files in, keeps `.backup-<pid>` until the new version
-  starts and cleans it up, and restarts Filee with `--background --whats-new` (or rolls back from `.backup-<pid>` on
-  failure). A file GitHub doesn't hand out (an HTTP error, a timeout, a cut connection) is taken from the download
-  mirror, `https://dl.filee.sh/<v>/<file name>` (`UpdateService.MirrorRoot`, filled by `build/sign-release.ps1`); after
-  one GitHub failure, the update's other files try the mirror first. The checks don't depend on the source. A file that
-  arrived and was refused is not fetched again from the other source. Linux and macOS files aren't on the mirror.
+  starts and cleans it up, and restarts RSS Project with `--background --whats-new` (or rolls back from `.backup-<pid>` on
+  failure). Official release builds without the RSS ECDSA update-verification public key deliberately disable in-app
+  updates. Once configured, the updater verifies the signed checksum manifest and installer hash before running Setup.
+  Release assets are fetched from GitHub Releases only; the inherited upstream Cloudflare mirror is disabled.
 - **Testing**: `Filee.Setup.Tests` runs installs, updates (also over a simulated 1.x installation) and uninstalls
   against `MemoryRegistry`, a fake `ISetupSystem` and scratch folders, and renders every page. `/SANDBOX=<folder>`
   runs the real Setup with a registry file and all folders inside `<folder>`; `build-installer.ps1 -CheckOnly` (CI)
@@ -1007,5 +1006,5 @@ the app in `/Applications/Filee.app` without the command. Both locations are man
   administrator prompt; the privileged operation copies the payload to a root-owned temporary directory, verifies both
   bundle IDs and the new code signature there, then swaps only the `/Applications/Filee.app` bundle. The update never
   replaces an app outside those two documented locations.
-- **Trust**: Official builds also verify the release checksum signature with Filee's update key. macOS packages remain
+- **Trust**: Official builds also verify the release checksum signature with RSS Project's update key. macOS packages remain
   a preview until Developer ID signing and notarization are available; the update path does not weaken that warning.
