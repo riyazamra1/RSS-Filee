@@ -7,7 +7,7 @@
 //    entries, no admin rights. Parts headless LibreOffice never uses (help, gallery, most dictionaries) are removed.
 //  * conda-forge packages (Ghostscript, the Microsoft C++ runtime) are zip files holding zstd-compressed tarballs;
 //    only their Windows binaries (Library/bin) are unpacked, with a managed decompressor (no 7-Zip, no installer).
-//  * NSIS installers (Tesseract) are unpacked with Filee's own 7-Zip, never run: files only, no registry entries.
+//  * NSIS installers (Tesseract) are unpacked with RSS Project's own 7-Zip, never run: files only, no registry entries.
 //  * A marker file with the component's hash records what is installed, so an engines.json update is detected.
 //  * Without internet the same files can come from a folder instead (#447): saved by Filee on another computer
 //    (SaveFilesAsync) or downloaded there by hand. They are copied and checked against the same SHA-256 first.
@@ -42,7 +42,7 @@ public readonly record struct EngineInstallProgress(EngineInstallStage Stage, st
 public enum EngineCopyStatus
 {
     NotInstalled,
-    /// <summary>Filee's download.</summary>
+    /// <summary>RSS Project's download.</summary>
     Installed,
     /// <summary>The user's own copy (Settings → Engines) or one found on the PC; nothing of Filee's is used.</summary>
     OwnCopy,
@@ -51,16 +51,16 @@ public enum EngineCopyStatus
 /// <summary>The copy of a package the engines use, as Settings → Engines and 'filee engines' show it.</summary>
 /// <param name="Folder">Folder of the copy in use while the status is <see cref="EngineCopyStatus.OwnCopy"/>.</param>
 /// <param name="FromSystem">That copy was found on the PC (PATH, Program Files), not chosen by the user.</param>
-/// <param name="Outdated">Filee's download is older than the version engines.json pins.</param>
+/// <param name="Outdated">RSS Project's download is older than the version engines.json pins.</param>
 /// <param name="OtherFolder">
-/// Folder of a copy on the PC that isn't used because Filee's download is installed (it comes first); null otherwise.
+/// Folder of a copy on the PC that isn't used because RSS Project's download is installed (it comes first); null otherwise.
 /// Settings → Engines offers it instead (#867).
 /// </param>
 public sealed record EngineCopy(EngineCopyStatus Status, string? Folder, bool FromSystem, bool Outdated, string? OtherFolder = null);
 
 /// <summary>Another Filee (the app, the CLI or a second copy) is installing or removing the same package.</summary>
 public sealed class EngineBusyException(string packageId)
-    : IOException($"{packageId} is being installed by another Filee. Try again when it has finished.")
+    : IOException($"{packageId} is being installed by another RSS Project. Try again when it has finished.")
 {
     public string PackageId { get; } = packageId;
 }
@@ -112,7 +112,7 @@ public sealed class EngineInstaller
     public static HttpClient CreateHttpClient(TimeSpan timeout)
     {
         var http = new HttpClient(new SocketsHttpHandler { AllowAutoRedirect = false }) { Timeout = timeout };
-        http.DefaultRequestHeaders.UserAgent.ParseAdd($"Filee/{typeof(EngineInstaller).Assembly.GetName().Version}");
+        http.DefaultRequestHeaders.UserAgent.ParseAdd($"RSSProject/{typeof(EngineInstaller).Assembly.GetName().Version}");
         return http;
     }
 
@@ -123,8 +123,8 @@ public sealed class EngineInstaller
     public IReadOnlyDictionary<string, EngineComponent> Components => _components;
 
     /// <summary>
-    /// The copy the engines use, in the order they look: the user's own copy, Filee's download, a copy on the PC. A
-    /// copy on the PC is also looked for while Filee's download is used, and reported as
+    /// The copy the engines use, in the order they look: the user's own copy, RSS Project's download, a copy on the PC. A
+    /// copy on the PC is also looked for while RSS Project's download is used, and reported as
     /// <see cref="EngineCopy.OtherFolder"/>; it is not used then.
     /// </summary>
     public EngineCopy StatusOf(EnginePackage package)
@@ -467,7 +467,7 @@ public sealed class EngineInstaller
                                    && _mirror(component) is { } mirror)
         {
             // The pinned URL is gone or broken (a retired version, a moved release, a cut or timed-out connection, a file
-            // that was replaced): Filee's own copy, checked against the same SHA-256. The first error is the one to report.
+            // that was replaced): RSS Project's own copy, checked against the same SHA-256. The first error is the one to report.
             _logger.LogWarning(ex, "Downloading {Component} from {Url} failed; trying {Mirror}", component.Id, component.Url, mirror);
             try
             {
@@ -711,7 +711,7 @@ public sealed class EngineInstaller
                     break;
                 case "nsis":
                     var sevenZip = Archives.SevenZip.Locate()
-                                   ?? throw new InvalidOperationException($"{component.Id} needs Filee's 7-Zip, which is missing.");
+                                   ?? throw new InvalidOperationException($"{component.Id} needs RSS Project's 7-Zip, which is missing.");
                     Directory.CreateDirectory(staging);
                     await sevenZip.ExtractAsync(file, staging, [], _root, cancellationToken);
                     TrimTesseract(staging);
