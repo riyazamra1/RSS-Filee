@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://github.com/riyazamra1/RSS-Filee"><b>Situs Web</b></a> ·
-  <a href="https://github.com/KnifeLemon/RSS Project/releases/latest"><b>Unduh</b></a> ·
+  <a href="https://github.com/KnifeLemon/Filee/releases/latest"><b>Unduh</b></a> ·
   <a href="https://www.linkedin.com/company/filee-sh/"><b>LinkedIn</b></a> ·
   <a href="https://www.instagram.com/github.com/riyazamra1/RSS-Filee/"><b>Instagram</b></a> ·
   <a href="https://www.youtube.com/@filee-sh"><b>YouTube</b></a> ·
@@ -19,9 +19,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/KnifeLemon/RSS Project/actions/workflows/ci.yml"><img src="https://github.com/KnifeLemon/RSS Project/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/KnifeLemon/RSS Project/releases/latest"><img src="https://img.shields.io/github/v/release/KnifeLemon/RSS Project?color=7F77DD&label=release" alt="Rilis terbaru"></a>
-  <a href="https://github.com/KnifeLemon/RSS Project/releases"><img src="https://img.shields.io/github/downloads/KnifeLemon/RSS Project/total?color=1D9E75" alt="Total unduhan"></a>
+  <a href="https://github.com/KnifeLemon/Filee/actions/workflows/ci.yml"><img src="https://github.com/KnifeLemon/Filee/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/KnifeLemon/Filee/releases/latest"><img src="https://img.shields.io/github/v/release/KnifeLemon/Filee?color=7F77DD&label=release" alt="Rilis terbaru"></a>
+  <a href="https://github.com/KnifeLemon/Filee/releases"><img src="https://img.shields.io/github/downloads/KnifeLemon/Filee/total?color=1D9E75" alt="Total unduhan"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-3C3489" alt="Windows 10 | 11">
   <img src="https://img.shields.io/badge/Linux-x64%20%7C%20ARM64-3C3489" alt="Linux x64 | ARM64">
   <img src="https://img.shields.io/badge/macOS-preview-534AB7" alt="macOS preview">
@@ -31,7 +31,7 @@
 <p align="center">
   <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/weekly?language=C%23&v=2" alt="RSS Project: Repositori C# #1 minggu ini di Trendshift" width="250" height="55"></a>
   <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/daily?language=C%23&v=2" alt="RSS Project: Repositori C# #1 hari ini di Trendshift" width="250" height="55"></a>
-  <a href="https://hellogithub.com/repository/KnifeLemon/RSS Project" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=0847caedd5bd4077a70b90f83afdf83c&claim_uid=jAlIvVMhn0kcEsU" alt="Featured｜HelloGitHub" width="250" height="54" /></a>
+  <a href="https://hellogithub.com/repository/KnifeLemon/Filee" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=0847caedd5bd4077a70b90f83afdf83c&claim_uid=jAlIvVMhn0kcEsU" alt="Featured｜HelloGitHub" width="250" height="54" /></a>
 </p>
 
 <p align="center">
@@ -82,7 +82,7 @@
 
 ## Instalasi
 
-Unduh melalui halaman [Releases](https://github.com/KnifeLemon/RSS Project/releases/latest).
+Unduh melalui halaman [Releases](https://github.com/KnifeLemon/Filee/releases/latest).
 
 <a href="https://apps.microsoft.com/detail/XPDCN05L89WS0C?referrer=appbadge&cid=github&mode=full"><img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Microsoft Store" width="200"></a>
 
@@ -92,7 +92,7 @@ Atau dengan WinGet:
 winget install KnifeLemon.RSS Project
 ```
 
-- **Windows 10/11**: Jalankan `RSS Project-<version>-win-Setup.exe`, atau ekstrak `win-Portable.zip` lalu jalankan `RSS Project.exe`.
+- **Windows 10/11**: Jalankan `Filee-<version>-win-Setup.exe`, atau ekstrak `win-Portable.zip` lalu jalankan `Filee.exe`.
   - Di PC Windows on ARM (Settings → System → About menampilkan "ARM-based processor"), gunakan `win-arm64-Setup.exe` atau `win-arm64-Portable.zip`: berjalan secara native, bukan lewat emulasi x64.
   - Installer bawaan RSS Project mendukung berbagai bahasa dan tidak memerlukan dependensi tambahan di PC.
   - Opsi instalasi mencakup: integrasi menu klik kanan Explorer, jalan otomatis saat login (*start at sign-in*), perintah CLI `filee`, serta engine opsional.
@@ -114,11 +114,11 @@ RSS Project akan menampilkan notifikasi rilis baru di menunya dan dapat memperba
 > - **Jika tidak memungkinkan update:** Menonaktifkan proteksi ini khusus untuk RSS Project biasanya menyelesaikan masalah. Jalankan perintah berikut di PowerShell sebagai Administrator:
 
 ```powershell
-Set-ProcessMitigation -Name RSS Project.exe -Disable UserShadowStack
+Set-ProcessMitigation -Name Filee.exe -Disable UserShadowStack
 Set-ProcessMitigation -Name filee-cli.exe -Disable UserShadowStack
 ```
 
-Lakukan hal yang sama untuk nama file installer (misal `RSS Project-<version>-win-Setup.exe`), atau gunakan versi Portable ZIP yang hanya memerlukan dua baris perintah di atas.  
+Lakukan hal yang sama untuk nama file installer (misal `Filee-<version>-win-Setup.exe`), atau gunakan versi Portable ZIP yang hanya memerlukan dua baris perintah di atas.  
 Untuk mengembalikannya ke awal, hapus entri tersebut melalui: **Windows Security → App & browser control → Exploit protection settings → Program settings**.
 
 ## Fitur
@@ -196,7 +196,7 @@ Dokumentasi lengkap setiap perintah dan opsi: kunjungi [github.com/riyazamra1/RS
 Bangun (*build*) proyek menggunakan .NET 10 SDK pada Windows, macOS, atau Linux:
 
 ```bash
-git clone https://github.com/KnifeLemon/RSS Project.git
+git clone https://github.com/KnifeLemon/Filee.git
 cd RSS Project
 pwsh build/fetch-engines.ps1 -Only rhwp,pandoc   # mengunduh engine opsional
 dotnet run --project src/RSS Project.App
@@ -252,5 +252,5 @@ Didistribusikan di bawah lisensi MIT, © 2026 Myeonggu Kim (KnifeLemon) dan kont
 Komponen pihak ketiga yang disertakan memiliki lisensinya masing-masing yang dapat dilihat pada [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md).
 
 <p align="center">
-  <a href="https://star-history.com/#KnifeLemon/RSS Project&Date"><img src="https://api.star-history.com/svg?repos=KnifeLemon/RSS Project&type=Date" alt="Riwayat bintang GitHub" width="600"></a>
+  <a href="https://star-history.com/#KnifeLemon/Filee&Date"><img src="https://api.star-history.com/svg?repos=KnifeLemon/Filee&type=Date" alt="Riwayat bintang GitHub" width="600"></a>
 </p>
