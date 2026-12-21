@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   # Windows x64: format check, build, the Explorer menu DLL, all tests and the installer check.
@@ -134,9 +135,6 @@ jobs:
     name: build (win-arm64)
     runs-on: windows-11-arm
     timeout-minutes: 120
-    permissions:
-      contents: read
-      actions: read
     env:
       GH_TOKEN: ${{ github.token }}
     defaults:
