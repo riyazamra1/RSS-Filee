@@ -33,11 +33,9 @@
   into its program folder), so they also run on PCs without the Visual C++ Redistributable. -RuntimeTo copies it into
   more folders (build-installer.ps1: next to Filee.exe, for unhwp.dll).
 
-  Windows on ARM64 (-Runtime win-arm64): rhwp and 7-Zip are ARM64 builds, and "unhwp" is Unhwp's ARM64 library
-  (unhwp\unhwp.dll; the build passes it to dotnet with -p:UnhwpNativeLibrary, see build-installer.ps1). rhwp and Unhwp
-  have no ARM64 release: .github/workflows/windows-arm64-native.yml builds them from the pinned sources
-  (build/build-native.py), the workflow publishes a GitHub Actions artifact that this script downloads directly. Both link the C runtime
-  statically, so nothing gets the Microsoft C++ runtime DLLs. Every other engine is the x64 download, which Windows 11
+  Windows on ARM64 (-Runtime win-arm64): rhwp and Unhwp's ARM64 library are built by
+  .github/workflows/windows-arm64-native.yml and downloaded from its same-commit GitHub Actions artifact after SHA-256
+  verification. 7-Zip comes from its official GitHub release. Every other engine is the x64 download, which Windows 11
   on ARM runs under emulation.
 
 .PARAMETER Destination
@@ -53,7 +51,7 @@
   win-x64 (default) or win-arm64.
 
 .PARAMETER MissingPins
-  Lists the win-arm64 downloads that are not pinned yet (one name per line) and downloads nothing.
+  Checks for the same-commit Windows ARM64 engine artifact. Lists unavailable native engines and downloads nothing.
 
 .EXAMPLE
   pwsh build/fetch-engines.ps1
@@ -82,9 +80,8 @@ foreach ($component in $manifest.components.PSObject.Properties) {
 }
 
 # The ARM64 builds for -Runtime win-arm64, each of the version the x64 build uses (engines.json; Unhwp:
-# Directory.Packages.props). rhwp and unhwp: run the "Windows ARM64 native" workflow (Actions tab), upload the files of
-# its artifact to the url below and copy sha256 from its SHA256SUMS.txt. A version update needs a new build: the
-# workflow fails until build/build-native.py builds the new version, and this script until the pin is updated.
+# Directory.Packages.props). rhwp and unhwp: run the "Windows ARM64 native" workflow (Actions tab), the workflow publishes rhwp and unhwp as a GitHub Actions artifact. This script downloads it for the same commit
+# and verifies SHA256SUMS.txt. Version updates require a new workflow build.
 $arm64Pins = [ordered]@{
     rhwp = @{
         Version = '0.8.7'
