@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://github.com/riyazamra1/RSS-Filee"><b>เว็บไซต์</b></a> ·
-  <a href="https://github.com/KnifeLemon/RSS Project/releases/latest"><b>ดาวน์โหลด</b></a> ·
+  <a href="https://github.com/KnifeLemon/Filee/releases/latest"><b>ดาวน์โหลด</b></a> ·
   <a href="https://www.linkedin.com/company/filee-sh/"><b>LinkedIn</b></a> ·
   <a href="https://www.instagram.com/github.com/riyazamra1/RSS-Filee/"><b>Instagram</b></a> ·
   <a href="https://www.youtube.com/@filee-sh"><b>YouTube</b></a> ·
@@ -19,9 +19,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/KnifeLemon/RSS Project/actions/workflows/ci.yml"><img src="https://github.com/KnifeLemon/RSS Project/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/KnifeLemon/RSS Project/releases/latest"><img src="https://img.shields.io/github/v/release/KnifeLemon/RSS Project?color=7F77DD&label=release" alt="เวอร์ชันล่าสุด"></a>
-  <a href="https://github.com/KnifeLemon/RSS Project/releases"><img src="https://img.shields.io/github/downloads/KnifeLemon/RSS Project/total?color=1D9E75" alt="ยอดดาวน์โหลด"></a>
+  <a href="https://github.com/KnifeLemon/Filee/actions/workflows/ci.yml"><img src="https://github.com/KnifeLemon/Filee/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/KnifeLemon/Filee/releases/latest"><img src="https://img.shields.io/github/v/release/KnifeLemon/Filee?color=7F77DD&label=release" alt="เวอร์ชันล่าสุด"></a>
+  <a href="https://github.com/KnifeLemon/Filee/releases"><img src="https://img.shields.io/github/downloads/KnifeLemon/Filee/total?color=1D9E75" alt="ยอดดาวน์โหลด"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-3C3489" alt="Windows 10 | 11">
   <img src="https://img.shields.io/badge/Linux-x64%20%7C%20ARM64-3C3489" alt="Linux x64 | ARM64">
   <img src="https://img.shields.io/badge/macOS-preview-534AB7" alt="macOS รุ่นพรีวิว">
@@ -31,7 +31,7 @@
 <p align="center">
   <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/weekly?language=C%23&v=2" alt="RSS Project: คลัง C# อันดับ 1 ประจำสัปดาห์บน Trendshift" width="250" height="55"></a>
   <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/daily?language=C%23&v=2" alt="RSS Project: คลัง C# อันดับ 1 ประจำวันบน Trendshift" width="250" height="55"></a>
-  <a href="https://hellogithub.com/repository/KnifeLemon/RSS Project" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=0847caedd5bd4077a70b90f83afdf83c&claim_uid=jAlIvVMhn0kcEsU" alt="Featured｜HelloGitHub" width="250" height="54" /></a>
+  <a href="https://hellogithub.com/repository/KnifeLemon/Filee" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=0847caedd5bd4077a70b90f83afdf83c&claim_uid=jAlIvVMhn0kcEsU" alt="Featured｜HelloGitHub" width="250" height="54" /></a>
 </p>
 
 <p align="center">
@@ -84,7 +84,7 @@
 
 ## การติดตั้ง
 
-ดาวน์โหลดจากหน้า [Releases](https://github.com/KnifeLemon/RSS Project/releases/latest)
+ดาวน์โหลดจากหน้า [Releases](https://github.com/KnifeLemon/Filee/releases/latest)
 
 <a href="https://apps.microsoft.com/detail/XPDCN05L89WS0C?referrer=appbadge&cid=github&mode=full"><img src="https://get.microsoft.com/images/th%20dark.svg" alt="Microsoft Store" width="200"></a>
 
@@ -94,7 +94,7 @@
 winget install KnifeLemon.RSS Project
 ```
 
-- **Windows 10/11**: รัน `RSS Project-<version>-win-Setup.exe` หรือแตกไฟล์ `win-Portable.zip` แล้วเปิด `RSS Project.exe`
+- **Windows 10/11**: รัน `Filee-<version>-win-Setup.exe` หรือแตกไฟล์ `win-Portable.zip` แล้วเปิด `Filee.exe`
   - บนพีซี Windows on ARM (การตั้งค่า → ระบบ → เกี่ยวกับ แสดงว่า "ARM-based processor") ให้ใช้ `win-arm64-Setup.exe` หรือ `win-arm64-Portable.zip` แทน ซึ่งทำงานแบบเนทีฟ ไม่ต้องผ่านการจำลอง x64
   - ตัวติดตั้ง Setup เป็นของ RSS Project เอง มีเมนูภาษาไทย และไม่ต้องติดตั้งโปรแกรมเสริมใดๆ
   - สามารถเพิ่มลงในเมนูคลิกขวาของ Explorer, ตั้งให้เปิดพร้อมระบบ, เพิ่มคำสั่ง `filee` และดาวน์โหลดเครื่องมือแปลงไฟล์เพิ่มเติมได้
@@ -118,11 +118,11 @@ Windows จะเปิดการป้องกันนี้ แต่ย�
   เปิด PowerShell ในฐานะผู้ดูแลระบบ แล้วเรียกใช้:
 
 ```powershell
-Set-ProcessMitigation -Name RSS Project.exe -Disable UserShadowStack
+Set-ProcessMitigation -Name Filee.exe -Disable UserShadowStack
 Set-ProcessMitigation -Name filee-cli.exe -Disable UserShadowStack
 ```
 
-ทำแบบเดียวกันกับชื่อไฟล์ของตัวติดตั้ง (เช่น `RSS Project-<version>-win-Setup.exe`) หรือใช้ ZIP เวอร์ชันพกพา ซึ่งใช้แค่สองบรรทัดนี้
+ทำแบบเดียวกันกับชื่อไฟล์ของตัวติดตั้ง (เช่น `Filee-<version>-win-Setup.exe`) หรือใช้ ZIP เวอร์ชันพกพา ซึ่งใช้แค่สองบรรทัดนี้
 หากต้องการย้อนกลับ ให้ลบรายการเหล่านั้นใน ความปลอดภัยของ Windows → การควบคุมแอปและเบราว์เซอร์ → การตั้งค่าการป้องกันการโจมตีช่องโหว่ → การตั้งค่าโปรแกรม
 
 ## ฟีเจอร์เด่น
@@ -203,7 +203,7 @@ filee watch D:\Inbox --to pdf --move-originals
 บิลด์ด้วย .NET 10 SDK บน Windows, macOS หรือ Linux:
 
 ```bash
-git clone https://github.com/KnifeLemon/RSS Project.git
+git clone https://github.com/KnifeLemon/Filee.git
 cd RSS Project
 pwsh build/fetch-engines.ps1 -Only rhwp,pandoc   # ดาวน์โหลดเครื่องมือแปลงไฟล์เสริม
 dotnet run --project src/RSS Project.App
@@ -261,5 +261,5 @@ MIT, © 2026 Myeonggu Kim (KnifeLemon) และผู้มีส่วนร�
 ส่วนประกอบบุคคลที่สามจะคงสัญญาอนุญาตเดิมตามที่ระบุไว้ใน [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)
 
 <p align="center">
-  <a href="https://star-history.com/#KnifeLemon/RSS Project&Date"><img src="https://api.star-history.com/svg?repos=KnifeLemon/RSS Project&type=Date" alt="ประวัติจำนวนดาว" width="600"></a>
+  <a href="https://star-history.com/#KnifeLemon/Filee&Date"><img src="https://api.star-history.com/svg?repos=KnifeLemon/Filee&type=Date" alt="ประวัติจำนวนดาว" width="600"></a>
 </p>
