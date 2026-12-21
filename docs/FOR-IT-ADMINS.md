@@ -89,7 +89,7 @@ Get-ChildItem "D:\filee-engines" -Directory |
 - **Run step 2 as the user**, for example in a logon script: engines go to that user's `%LocalAppData%\Filee\engines`.
 - **Only some engines:** delete the folders of the others before step 2.
 - **Space:** all engines together are over 1 GB to download. LibreOffice alone takes about 1.3 GB once installed.
-- **After a RSS Project update**, save the engines again: a new version can use newer engines. Each file is checked against
+- **After an RSS Project update**, save the engines again: a new version can use newer engines. Each file is checked against
   the SHA-256 that this version of RSS Project expects, and nothing is installed when one doesn't match.
 - **With the AI policy on**, Whisper and the upscaler are refused; the others install as usual.
 
