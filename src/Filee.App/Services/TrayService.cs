@@ -35,7 +35,7 @@ public sealed class TrayService(UserDataStore store, ILocalizer loc, IPlatformSe
         _tray = new TrayIcon
         {
             // Set before the icon is attached: on macOS Avalonia passes the tooltip to native code, which can't take null.
-            ToolTipText = platform.SupportsDockVisibility ? "" : "Filee",
+            ToolTipText = platform.SupportsDockVisibility ? "" : "RSS Project",
             Menu = new NativeMenu { Items = { _open, _pause, new NativeMenuItemSeparator(), _quit } },
             IsVisible = store.Settings.ShowMenuBarIcon,
         };
@@ -104,8 +104,8 @@ public sealed class TrayService(UserDataStore store, ILocalizer loc, IPlatformSe
             return;
         _templateIcon = template;
         using var stream = AssetLoader.Open(new Uri(template
-            ? "avares://Filee/Assets/Icons/filee-menubar.png"
-            : "avares://Filee/Assets/Icons/filee.ico"));
+            ? "avares://Filee/Assets/Icons/rss-project.png"
+            : "avares://Filee/Assets/Icons/rss-project.ico"));
         // Icon first: Avalonia marks the image already in the menu bar as a template, not the next one.
         _tray.Icon = new WindowIcon(stream);
         MacOSProperties.SetIsTemplateIcon(_tray, template);
