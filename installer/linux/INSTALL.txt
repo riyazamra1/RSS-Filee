@@ -1,4 +1,4 @@
-Run ./RSS Project to test the extracted app, or ./filee-cli help for the command line.
+Run ./Filee to test the extracted app, or ./filee-cli help for the command line.
 The included filee.portable marker keeps settings, downloaded engines and logs
 in data beside the executable. On first start the app offers to copy existing
 profile data and downloaded engines into unused portable data, leaving originals intact.
