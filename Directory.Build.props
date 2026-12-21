@@ -24,9 +24,9 @@
     <RepositoryUrl>$(FileeRepositoryUrl)</RepositoryUrl>
 
     <!-- What an official build (-p:FileeRelease=true) checks before it installs an update (UpdateService).
-         FileeUpdatePublicKey: the public half of Filee's update key (base64; build/new-update-key.ps1 makes the pair,
+         FileeUpdatePublicKey: the public half of RSS Project's update key (base64; build/new-update-key.ps1 makes the pair,
          build/sign-checksums.ps1 signs every release's SHA256SUMS files with the private half). With a key, an
-         update without a valid signature is refused on every platform; empty, the same-release checksum is all.
+         update without a valid signature is refused on every platform; release builds without a configured key disable in-app updates.
          FileeExpectedPublisher and FileeExpectedIssuer: the Authenticode certificate every Windows installer must be
          signed with, its subject and the certificate authority that issued it. Before a renewed certificate comes
          from another authority, ship a release that lists both issuers ("|" between them).
