@@ -58,7 +58,7 @@ public enum EngineCopyStatus
 /// </param>
 public sealed record EngineCopy(EngineCopyStatus Status, string? Folder, bool FromSystem, bool Outdated, string? OtherFolder = null);
 
-/// <summary>Another Filee (the app, the CLI or a second copy) is installing or removing the same package.</summary>
+/// <summary>Another RSS Project instance (the app, the CLI or a second copy) is installing or removing the same package.</summary>
 public sealed class EngineBusyException(string packageId)
     : IOException($"{packageId} is being installed by another RSS Project. Try again when it has finished.")
 {
