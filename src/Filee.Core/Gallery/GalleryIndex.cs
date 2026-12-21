@@ -64,7 +64,7 @@ public sealed record GalleryEntry
     public IReadOnlyList<string> FormatsFrom { get; init; } = [];
     public IReadOnlyList<string> FormatsTo { get; init; } = [];
 
-    /// <summary>The lowest Filee that can install it.</summary>
+    /// <summary>The lowest RSS Project version that can install it.</summary>
     public Version MinVersion { get; init; } = new(0, 0, 0);
 
     public DateTimeOffset Created { get; init; }
