@@ -2,9 +2,9 @@
 
 <p align="center"><img src="src/Filee.App/Assets/Icons/rss-project.svg" alt="RSS Project logo" width="144"></p>
 
-**RSS Project** is a desktop file-conversion application developed and maintained by **Razeen Smart Solution**.
+**RSS Project** is a desktop file-conversion application rebranded and maintained by **Razeen Smart Solution**.
 
-The application is designed to make file conversion fast and accessible through a desktop workflow. Select or drag files, choose an available output format, and let the application process the conversion locally.
+The application is designed to make file conversion fast and accessible through a desktop workflow. Select or drag files, choose an available output format, and let the application process the conversion with local engines where supported.
 
 ## Product
 
@@ -26,6 +26,10 @@ The current codebase includes a broad conversion engine and desktop integrations
 - Light and dark themes, localization and configurable conversion settings.
 
 Some formats depend on optional conversion engines. Actual availability depends on the installed engines and the operating system.
+
+## License and attribution
+
+This repository is based on the upstream Filee project and retains its MIT license and required upstream copyright/permission notice. RSS Project is the rebranded distribution; inherited code is not claimed as originally authored by Razeen Smart Solution.
 
 ## Technology
 
