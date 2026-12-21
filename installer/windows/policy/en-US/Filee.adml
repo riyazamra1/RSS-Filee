@@ -6,8 +6,8 @@
   <description>Group Policy settings for RSS Project.</description>
   <resources>
     <stringTable>
-      <string id="RSS Project">RSS Project</string>
-      <string id="SUPPORTED_RSS Project_2_7">RSS Project 2.7 or later on Windows</string>
+      <string id="Filee">RSS Project</string>
+      <string id="SUPPORTED_Filee_2_7">RSS Project 2.7 or later on Windows</string>
       <string id="DisableAiFeatures">Turn off RSS Project's AI features</string>
       <string id="DisableAiFeatures_Explain">Turns off RSS Project's AI features: Whisper (subtitles from speech), the upscaler (Upscayl) and Translate.
 
