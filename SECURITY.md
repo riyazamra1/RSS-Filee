@@ -2,62 +2,37 @@
 
 ## Supported versions
 
-Only the [latest release](https://github.com/KnifeLemon/Filee/releases/latest) gets security fixes. Filee checks for
-updates, and an installed copy updates in place, so please check that the problem is still there in the latest
-release before you report it.
+Security fixes are made against the latest RSS Project release on the [official repository](https://github.com/riyazamra1/RSS-Filee/releases). Keep the app updated and include the exact version in every report.
 
 ## Reporting a vulnerability
 
-Please don't open a public issue for a security problem.
+Please do not open a public issue for a security problem.
 
-Report it privately with **[Report a vulnerability](https://github.com/KnifeLemon/Filee/security/advisories/new)** on
-the repository's Security tab.
+Report it privately through [GitHub Security Advisories](https://github.com/riyazamra1/RSS-Filee/security/advisories/new).
 
-Include the Filee version, your operating system, what an attacker can do and the steps or file that show it. If a
-crafted file triggers it, attach the file, or say how to make one.
-
-You'll get a reply as soon as possible. Once the fix is released, the advisory is published and you're credited
-unless you'd rather not be. A release that fixes a security problem is marked *required*, so every copy shows it
-each time it starts until it is updated.
+Include the RSS Project version, operating system, impact, reproduction steps, and a sample file when the issue is triggered by a crafted document. Do not include private data that is not needed to reproduce the issue.
 
 ## Scope
 
 In scope:
 
-- Filee itself: the app, the CLI, Setup, the context menu and Explorer menu, watch folders.
-- Files that make Filee do more than convert them, such as writing outside the output folder, running code, or
-  reading files they shouldn't.
-- How Filee downloads and checks updates and engines.
+- RSS Project desktop app, CLI, Setup installer, Explorer/context-menu integration and watch folders.
+- Crafted files that cause unexpected file access, code execution, writes outside the output directory, or other security boundary violations.
+- Update and optional-engine download verification.
+- Handling of user settings, conversion history and local files.
 
 Out of scope:
 
-- Bugs in the engines (FFmpeg, LibreOffice, Ghostscript, Pandoc, rhwp, 7-Zip and others). Report those to their
-  projects. Tell us too if Filee should update the pinned version.
-- SmartScreen or Gatekeeper warnings: releases up to 2.0.0 aren't code-signed, SmartScreen can still warn about a new
-  signed release for a while, and macOS builds are ad-hoc signed and not notarized (see
-  [Code signing policy](README.md#code-signing-policy)).
-- Attacks that need someone who can already run programs as you on your computer.
+- Vulnerabilities in third-party engines such as FFmpeg, LibreOffice, Ghostscript, Pandoc, rhwp and 7-Zip. Report those to their maintainers as well; RSS Project can update pinned versions when fixes are available.
+- Attacks that require an attacker to already run code as the same user on the affected computer.
 
-## How downloads are checked
+## Download and update verification
 
-- **Updates:** an installed copy downloads the new installer (Windows) or package (Linux) from GitHub Releases and
-  checks its SHA-256 against the release's `SHA256SUMS` file before it runs it.
-  - When GitHub doesn't hand out a Windows file (a timeout, an error), Filee takes the same file from its own
-    download mirror, `https://dl.filee.sh/<version>/`, and checks it in exactly the same way. The mirror is only
-    another way to get the file: a file from it that isn't signed or doesn't match is refused like one from GitHub.
-  - Official builds carry the public half of Filee's update key. The `SHA256SUMS` file must then have a valid
-    signature made with that key next to it (`…-SHA256SUMS.txt.sig`, ECDSA P-256), and the version it lists must be
-    newer than the installed one. Otherwise nothing is installed, on every platform. The private key never leaves
-    the maintainer's PC; releases are signed there, not on GitHub.
-  - On Windows, Windows must also trust the installer's Authenticode signature, and the certificate must be Filee's:
-    an official build names the publisher and the certificate authority that issued its certificate, so it checks
-    both even if the installed copy itself isn't signed. A copy built from source compares with the certificate that
-    signed it. An installer signed by anyone else is discarded.
-- **Engines:** every engine comes from the official location pinned in
-  [`engines.json`](src/Filee.Engines/Infrastructure/engines.json), with its SHA-256 and size. A download that doesn't
-  match is discarded.
-- **Release files:** each release lists the SHA-256 of every package in `Filee-<version>-SHA256SUMS.txt` (the Linux
-  and macOS packages in their own `-SHA256SUMS.txt` files), each signed with the update key in a `.sig` file.
+- **Release packages:** RSS Project publishes release packages through GitHub Releases. SHA-256 checksums are provided with each release.
+- **In-app updates:** official release builds must carry the RSS Project ECDSA P-256 update-verification public key. A release build without that key deliberately disables in-app updates rather than accepting checksum-only updates. Until the RSS public key is configured, install updates manually from the official GitHub Releases page.
+- **Upstream mirror:** the inherited Filee Cloudflare mirror is disabled. RSS Project does not use the previous owner's download infrastructure.
+- **Windows signing:** RSS Project release packages must be signed with an RSS-owned Authenticode certificate. The publisher and issuer pin values still need to be configured before public Windows distribution; do not treat an unsigned or unverified package as an official release.
+- **Engine downloads:** engine URLs and SHA-256 values are pinned in [engines.json](src/Filee.Engines/Infrastructure/engines.json). A file whose checksum does not match is discarded. The optional upstream engine mirror is disabled.
+- **ARM64 native engines:** the Windows ARM64 build downloads native rhwp and Unhwp artifacts from the same-commit GitHub Actions workflow and verifies the artifact's SHA256SUMS.txt.
 
-Filee converts files on your own computer and never uploads them. See the
-[Privacy policy](README.md#privacy-policy).
+File conversion is performed on the user's device where supported. Optional network-connected features, engine downloads, and user-configured services may make network requests; review those settings before processing sensitive documents.
