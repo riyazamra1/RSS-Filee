@@ -263,9 +263,24 @@ public sealed class Installer(SetupContext context, SetupPayload payload)
         WriteUninstallEntry(hive, folder, choices);
 
         // Shortcuts.
-        var startMenu = Path.Combine(Paths.StartMenu(choices.Scope), SetupNames.ShortcutName);
-        var desktop = Path.Combine(Paths.Desktop(choices.Scope), SetupNames.ShortcutName);
+        var startMenuRoot = Paths.StartMenu(choices.Scope);
+        var desktopRoot = Paths.Desktop(choices.Scope);
+        var startMenu = Path.Combine(startMenuRoot, SetupNames.ShortcutName);
+        var desktop = Path.Combine(desktopRoot, SetupNames.ShortcutName);
         var exe = Path.Combine(folder, SetupNames.AppExe);
+
+        // Migrate the old visible shortcut names without changing the existing install/data folders.
+        RemoveLegacyShortcut(Path.Combine(startMenuRoot, "Filee.lnk"));
+        RemoveLegacyShortcut(Path.Combine(desktopRoot, "Filee.lnk"));
+
+        void RemoveLegacyShortcut(string path)
+        {
+            if (!File.Exists(path))
+                return;
+            var previous = File.ReadAllBytes(path);
+            undo.Push(("legacy Filee shortcut", () => File.WriteAllBytes(path, previous)));
+            File.Delete(path);
+        }
         if (!choices.NoIcons)
         {
             if (!File.Exists(startMenu))
