@@ -1,5 +1,7 @@
 # RSS Project
 
+<p align="center"><img src="src/Filee.App/Assets/Icons/rss-project.svg" alt="RSS Project logo" width="144"></p>
+
 **RSS Project** is a desktop file-conversion application developed and maintained by **Razeen Smart Solution**.
 
 The application is designed to make file conversion fast and accessible through a desktop workflow. Select or drag files, choose an available output format, and let the application process the conversion locally.
@@ -37,15 +39,15 @@ Install the .NET 10 SDK, then run:
 
 ```bash
 dotnet restore
-dotnet build RSS-Filee.slnx
-dotnet test RSS-Filee.slnx
+dotnet build Filee.slnx
+dotnet test Filee.slnx
 ```
 
 The solution and project files may retain internal technical identifiers during the branding transition. Those identifiers do not change the product's displayed name.
 
 ## Privacy
 
-Conversion is designed to run locally on the user's computer. Review the application's network and optional-engine settings before deployment in managed environments.
+Conversions are processed on the user's device where supported. Some formats depend on optional third-party engines, and network-dependent features may contact external services. Review the application settings and third-party notices before deployment in managed environments.
 
 ## License
 
