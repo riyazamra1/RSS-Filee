@@ -1,9 +1,9 @@
 // Talks to the preset gallery on the RSS Project shared-preset index (#1530), and only while its window is open: index.json, the pictures, and a
 // preset's preset.json (to show what it does, and through the download link to install it, which the site counts).
-// Every path in index.json is relative to the address it came from, so the same code reads the RSS Project shared-preset index's index and the
+// Every path in index.json is relative to the address it came from, so the same code reads the RSS Project shared-preset repository's index and
 // repository's.
 // Nothing else is sent. Requests go through the proxy of Settings → General (HttpClient's default proxy, see
-// ProxySetting), each with a time limit and a size limit, and only to the RSS Project shared-preset index or, when the RSS Project shared-preset index can't be reached,
+// ProxySetting), each with a time limit and a size limit, and only to the RSS Project shared-preset repository
 // to the gallery's repository on GitHub. Pictures are kept in the work folder (gallery/) up to a size, so the window
 // opens quickly the next time.
 
@@ -97,7 +97,7 @@ public sealed class PresetGalleryClient : IDisposable
         GetBytesAsync(FileUri(entry.Preset), SharedBundleCheck.MaxBytes, cancellationToken);
 
     /// <summary>
-    /// The preset's preset.json through its install link, which the RSS Project shared-preset index counts; from the repository (which has none)
+    /// The preset's preset.json through a validated relative path from the RSS Project shared-preset repository
     /// the file itself. Either way the installer checks it against the SHA-256 the index lists.
     /// </summary>
     public Task<byte[]> DownloadPresetAsync(GalleryEntry entry, CancellationToken cancellationToken) =>
