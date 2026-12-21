@@ -111,8 +111,7 @@ public sealed record GalleryEntry
     public required string Preset { get; init; }
 
     /// <summary>
-    /// The install link the RSS Project shared-preset index counts (<c>https://the RSS Project shared-preset index/presets/download/&lt;id&gt;</c>, or relative to index.json),
-    /// when the index has one; the repository's index has none.
+    /// An optional download link relative to index.json; the RSS Project index currently has none.
     /// </summary>
     public string? Download { get; init; }
 
