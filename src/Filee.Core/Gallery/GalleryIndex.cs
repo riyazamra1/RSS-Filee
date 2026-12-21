@@ -1,7 +1,7 @@
-// index.json of the preset gallery (#1530): the list of shared presets the app and filee.sh show. It comes from the
+// index.json of the preset gallery (#1530): the list of shared presets the app and the RSS Project shared-preset index show. It comes from the
 // network, so it is read field by field with limits: an entry that isn't as the contract says is left out, every text
 // is cut to a length, and the files it names are paths relative to index.json that end in the preset's own folder
-// (filee.sh's index has files/presets/<id>/…, the repository's presets/<id>/…), never a URL or "..".
+// (the RSS Project shared-preset index's index has files/presets/<id>/…, the repository's presets/<id>/…), never a URL or "..".
 
 using System.Globalization;
 using System.Text.Json;
@@ -46,7 +46,7 @@ public sealed record GalleryEntry
     /// </summary>
     public bool Supports(string language) => TitleIn(language) is not null;
 
-    /// <summary>The title for someone using Filee in <paramref name="language"/>; null when the preset isn't written in it.</summary>
+    /// <summary>The title for someone using RSS Project in <paramref name="language"/>; null when the preset isn't written in it.</summary>
     public string? TitleIn(string language) =>
         Language == language ? Title
         : TitleByLang.GetValueOrDefault(language) is { } exact ? exact
@@ -83,7 +83,7 @@ public sealed record GalleryEntry
 
     /// <summary>
     /// Pictures in a language of the app's ("ko" → its list, gaps already filled with the default pictures), for people
-    /// using Filee in that language; empty when the preset has none.
+    /// using RSS Project in that language; empty when the preset has none.
     /// </summary>
     public IReadOnlyDictionary<string, IReadOnlyList<string>> ImagesByLang { get; init; } = new Dictionary<string, IReadOnlyList<string>>();
 
@@ -91,7 +91,7 @@ public sealed record GalleryEntry
     public IReadOnlyDictionary<string, string> ThumbByLang { get; init; } = new Dictionary<string, string>();
 
     /// <summary>
-    /// The pictures for someone using Filee in <paramref name="language"/>: its own set, else its base language's
+    /// The pictures for someone using RSS Project in <paramref name="language"/>: its own set, else its base language's
     /// ("pt" for "pt-PT"), else the default set.
     /// </summary>
     public IReadOnlyList<string> ImagesFor(string language) =>
@@ -111,7 +111,7 @@ public sealed record GalleryEntry
     public required string Preset { get; init; }
 
     /// <summary>
-    /// The install link filee.sh counts (<c>https://filee.sh/presets/download/&lt;id&gt;</c>, or relative to index.json),
+    /// The install link the RSS Project shared-preset index counts (<c>https://the RSS Project shared-preset index/presets/download/&lt;id&gt;</c>, or relative to index.json),
     /// when the index has one; the repository's index has none.
     /// </summary>
     public string? Download { get; init; }
@@ -263,11 +263,11 @@ public sealed partial record GalleryIndex(int Version, DateTimeOffset Generated,
         SharedPresetFolderCheck.Languages.Any(l => l == code || l.Split('-')[0] == code);
 
     /// <summary>
-    /// An install link of the preset's: <c>https://filee.sh/presets/download/&lt;id&gt;</c> or relative to index.json
+    /// An install link of the preset's: <c>https://the RSS Project shared-preset index/presets/download/&lt;id&gt;</c> or relative to index.json
     /// (<c>download/&lt;id&gt;</c>). The app also checks that it stays on the host index.json came from.
     /// </summary>
     private static bool IsDownload(string link, string id) =>
-        link == "https://filee.sh/presets/download/" + id || DownloadPath().Match(link) is { Success: true } m && m.Groups["id"].Value == id;
+        link == "https://the RSS Project shared-preset index/presets/download/" + id || DownloadPath().Match(link) is { Success: true } m && m.Groups["id"].Value == id;
 
     [GeneratedRegex(@"^(?:[a-z0-9][a-z0-9_\-]*/){0,3}download/(?<id>[a-z0-9\-]{3,48})$", RegexOptions.CultureInvariant)]
     private static partial Regex DownloadPath();
