@@ -45,7 +45,7 @@ done
 
 source_dir=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)
 data_dir=${XDG_DATA_HOME:-"$HOME/.local/share"}
-# A relative XDG_DATA_HOME is invalid (XDG spec); Filee ignores it too (#2125).
+# A relative XDG_DATA_HOME is invalid (XDG spec); RSS Project ignores it too (#2125).
 case $data_dir in /*) ;; *) data_dir="$HOME/.local/share" ;; esac
 install_dir="$data_dir/filee/application"
 bin_dir="$HOME/.local/bin"
@@ -316,7 +316,7 @@ else
 fi
 
 # GNOME Shell extension. A first install puts it in place on GNOME and asks GNOME to enable it. An upgrade refreshes
-# a copy that Filee installed, and on GNOME adds a missing one without enabling it (the Triggers page says how).
+# a copy that RSS Project installed, and on GNOME adds a missing one without enabling it (the Triggers page says how).
 gnome_extension_note=''
 if [ -d "$install_dir/gnome/$gnome_extension_id" ]; then
     if gnome_extension_is_ours; then
