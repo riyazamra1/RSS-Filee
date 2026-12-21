@@ -1,7 +1,7 @@
 // Update check against GitHub Releases. When a newer version is out the app says so (sidebar, notice, tray). In an
 // installed copy "Update" downloads the new installer, checks it against the release's SHA256SUMS file and that the
 // publisher who signed this copy signed it too (Authenticode), and runs it;
-// Setup closes Filee, updates it in place (settings are kept) and starts it again. A portable copy, a copy run from
+// Setup closes RSS Project, updates it in place (settings are kept) and starts it again. A portable copy, a copy run from
 // source, or a failed download opens a download page instead. The check works in every build.
 // An official build also carries the public half of RSS Project's update key: the SHA256SUMS file must then be signed with
 // it (UpdateSignature), on every platform, and a Windows installer must come from the publisher the build names.
@@ -35,7 +35,7 @@ public enum UpdateStep
 {
     Idle,
     Downloading,
-    /// <summary>The installer is running (it shows its own progress window and closes Filee).</summary>
+    /// <summary>The installer is running (it shows its own progress window and closes RSS Project).</summary>
     Installing,
     /// <summary>The update did not work; the download page was opened instead.</summary>
     Failed,
@@ -45,7 +45,7 @@ public enum UpdateStep
 
 public sealed partial class UpdateService : ObservableObject
 {
-    /// <summary>How often a running Filee (it lives in the tray for days) looks for a new version.</summary>
+    /// <summary>How often a running RSS Project (it lives in the tray for days) looks for a new version.</summary>
     private static readonly TimeSpan CheckInterval = TimeSpan.FromHours(6);
 
     /// <summary>A download that receives nothing for this long is given up.</summary>
@@ -56,7 +56,7 @@ public sealed partial class UpdateService : ObservableObject
 
     /// <summary>
     /// Setup without the wizard: only its progress window shows. Updates keep the earlier choices anyway, and Setup
-    /// starts Filee again when it is done.
+    /// starts RSS Project again when it is done.
     /// </summary>
     internal const string InstallerArguments = "/SILENT /NORESTART";
 
@@ -397,7 +397,7 @@ public sealed partial class UpdateService : ObservableObject
             });
             return true;
         }
-        // Offline, DNS failure, timeout, a connection dropped while reading, or an unexpected answer: Filee works
+        // Offline, DNS failure, timeout, a connection dropped while reading, or an unexpected answer: RSS Project works
         // offline, so a failed check is only logged and the next one is tried later.
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or IOException or JsonException
                                        or InvalidOperationException)
@@ -670,7 +670,7 @@ public sealed partial class UpdateService : ObservableObject
                 startInfo.ArgumentList.Add("-c");
                 startInfo.ArgumentList.Add(
                     "for _ in $(seq 1 600); do if ! kill -0 \"$1\" 2>/dev/null; then break; fi; sleep 0.1; done; " +
-                    "if kill -0 \"$1\" 2>/dev/null; then echo \"Update aborted: Filee (PID $1) did not exit within timeout\" >> \"$5\"; rm -rf \"$6\" 2>/dev/null; exit 1; fi; " +
+                    "if kill -0 \"$1\" 2>/dev/null; then echo \"Update aborted: RSS Project (PID $1) did not exit within timeout\" >> \"$5\"; rm -rf \"$6\" 2>/dev/null; exit 1; fi; " +
                     (isLinux ? "\"$2\" --upgrade" : "\"$2\" --upgrade \"$3\"") + " >> \"$5\" 2>&1; " +
                     "status=$?; " +
                     "rm -rf \"$6\" 2>/dev/null; " +
@@ -679,7 +679,7 @@ public sealed partial class UpdateService : ObservableObject
                     "else " +
                     "echo \"Update failed with status $status\" >> \"$5\"; " +
                     "echo \"$5\" > \"$7.tmp\" 2>/dev/null && mv -f \"$7.tmp\" \"$7\" 2>/dev/null || true; " +
-                    "if [ -x \"$4\" ]; then exec \"$4\" --background; else echo \"Cannot restart Filee: '$4' is not executable after rollback\" >> \"$5\"; exit $status; fi; " +
+                    "if [ -x \"$4\" ]; then exec \"$4\" --background; else echo \"Cannot restart RSS Project: '$4' is not executable after rollback\" >> \"$5\"; exit $status; fi; " +
                     "fi"
                 );
                 startInfo.ArgumentList.Add("_");
@@ -796,7 +796,7 @@ public sealed partial class UpdateService : ObservableObject
     /// <summary>
     /// Throws <see cref="UpdateVerificationException"/> (and deletes the installer) unless <paramref name="installer"/>
     /// is signed by the publisher this build names (<see cref="ExpectedPublisher"/>) or, without one, by the publisher
-    /// that signed this copy of Filee. The checksum file sits on the same release as the installer, so it can't tell a
+    /// that signed this copy of RSS Project. The checksum file sits on the same release as the installer, so it can't tell a
     /// replaced installer from the real one; the signature can. A subject is only text, so the certificate authority
     /// that issued the certificate must match too. A copy that is not signed itself and names no publisher (built from
     /// source) has nothing to compare with and keeps to the checksum.
@@ -1479,7 +1479,7 @@ public sealed partial class UpdateService : ObservableObject
             }
             else
             {
-                throw new InvalidDataException("Archive does not contain a single valid Filee payload with Filee.exe.");
+                throw new InvalidDataException("Archive does not contain a valid RSS Project payload with Filee.exe.");
             }
         }
 
@@ -1832,7 +1832,7 @@ public sealed partial class UpdateService : ObservableObject
     internal static string GetMacInstallDirectory()
     {
         if (!IsMacInstalled(AppContext.BaseDirectory))
-            throw new InvalidOperationException("Filee is not installed in a supported macOS Applications folder.");
+            throw new InvalidOperationException("RSS Project is not installed in a supported macOS Applications folder.");
         return Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", ".."));
     }
 
