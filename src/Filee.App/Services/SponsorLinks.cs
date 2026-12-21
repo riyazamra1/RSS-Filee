@@ -9,7 +9,7 @@ public static class SponsorLinks
     public const string SupportEmailUrl = "mailto:rsscctvsolution@gmail.com";
 
     private static readonly SponsorLink Website =
-        new("website", "Razeen Secure Solution", WebsiteUrl, "Icon.Link", "#B88A2B");
+        new("website", "Razeen Smart Solution", WebsiteUrl, "Icon.Link", "#B88A2B");
 
     private static readonly SponsorLink Support =
         new("support", "Email Support", SupportEmailUrl, "Icon.Heart", "#2E9E6B");
