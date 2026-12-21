@@ -6,9 +6,8 @@ name: Windows ARM64 native
 # them with their SHA-256.
 #
 # Run it once per rhwp or Unhwp version (Actions > Windows ARM64 native > Run workflow; a pull request that changes the
-# build runs it too). Then host the two files of the artifact at the URLs in build/fetch-engines.ps1 ($arm64Pins) and
-# fill in their sha256 from SHA256SUMS.txt: build/build-installer.ps1 -Runtime win-arm64 and CI's win-arm64 job use
-# them from then on.
+# build runs it too). The workflow publishes the files as a SHA256SUMS-verified GitHub Actions artifact. build/fetch-engines.ps1 downloads
+# that artifact for the same commit; no external mirror or manual hosting is required.
 
 on:
   workflow_dispatch:
@@ -16,6 +15,22 @@ on:
     paths:
       - .github/workflows/windows-arm64-native.yml
       - build/build-native.py
+      - build/fetch-engines.ps1
+      - build/build-installer.ps1
+      - Directory.Packages.props
+      - src/**
+      - tests/**
+  push:
+    branches: [main]
+    tags: ['v*']
+    paths:
+      - .github/workflows/windows-arm64-native.yml
+      - build/build-native.py
+      - build/fetch-engines.ps1
+      - build/build-installer.ps1
+      - Directory.Packages.props
+      - src/**
+      - tests/**
 
 permissions:
   contents: read
