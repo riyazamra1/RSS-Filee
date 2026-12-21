@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://github.com/riyazamra1/RSS-Filee"><b>ওয়েবসাইট</b></a> ·
-  <a href="https://github.com/KnifeLemon/RSS Project/releases/latest"><b>ডাউনলোড</b></a> ·
+  <a href="https://github.com/KnifeLemon/Filee/releases/latest"><b>ডাউনলোড</b></a> ·
   <a href="https://www.linkedin.com/company/filee-sh/"><b>LinkedIn</b></a> ·
   <a href="https://www.instagram.com/github.com/riyazamra1/RSS-Filee/"><b>Instagram</b></a> ·
   <a href="https://www.youtube.com/@filee-sh"><b>YouTube</b></a> ·
@@ -19,9 +19,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/KnifeLemon/RSS Project/actions/workflows/ci.yml"><img src="https://github.com/KnifeLemon/RSS Project/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/KnifeLemon/RSS Project/releases/latest"><img src="https://img.shields.io/github/v/release/KnifeLemon/RSS Project?color=7F77DD&label=release" alt="সর্বশেষ রিলিজ"></a>
-  <a href="https://github.com/KnifeLemon/RSS Project/releases"><img src="https://img.shields.io/github/downloads/KnifeLemon/RSS Project/total?color=1D9E75" alt="ডাউনলোড"></a>
+  <a href="https://github.com/KnifeLemon/Filee/actions/workflows/ci.yml"><img src="https://github.com/KnifeLemon/Filee/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/KnifeLemon/Filee/releases/latest"><img src="https://img.shields.io/github/v/release/KnifeLemon/Filee?color=7F77DD&label=release" alt="সর্বশেষ রিলিজ"></a>
+  <a href="https://github.com/KnifeLemon/Filee/releases"><img src="https://img.shields.io/github/downloads/KnifeLemon/Filee/total?color=1D9E75" alt="ডাউনলোড"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-3C3489" alt="Windows 10 | 11">
   <img src="https://img.shields.io/badge/Linux-x64%20%7C%20ARM64-3C3489" alt="Linux x64 | ARM64">
   <img src="https://img.shields.io/badge/macOS-preview-534AB7" alt="macOS প্রিভিউ">
@@ -31,7 +31,7 @@
 <p align="center">
   <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/weekly?language=C%23&v=2" alt="RSS Project: #1 C# repository of the week on Trendshift" width="250" height="55"></a>
   <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/daily?language=C%23&v=2" alt="RSS Project: #1 C# repository of the day on Trendshift" width="250" height="55"></a>
-  <a href="https://hellogithub.com/repository/KnifeLemon/RSS Project" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=0847caedd5bd4077a70b90f83afdf83c&claim_uid=jAlIvVMhn0kcEsU" alt="Featured｜HelloGitHub" width="250" height="54" /></a>
+  <a href="https://hellogithub.com/repository/KnifeLemon/Filee" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=0847caedd5bd4077a70b90f83afdf83c&claim_uid=jAlIvVMhn0kcEsU" alt="Featured｜HelloGitHub" width="250" height="54" /></a>
 </p>
 
 <p align="center">
@@ -84,7 +84,7 @@
 
 ## ইনস্টল
 
-[Releases](https://github.com/KnifeLemon/RSS Project/releases/latest) থেকে ডাউনলোড করুন।
+[Releases](https://github.com/KnifeLemon/Filee/releases/latest) থেকে ডাউনলোড করুন।
 
 <a href="https://apps.microsoft.com/detail/XPDCN05L89WS0C?referrer=appbadge&cid=github&mode=full"><img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Microsoft Store" width="200"></a>
 
@@ -94,13 +94,13 @@
 winget install KnifeLemon.RSS Project
 ```
 
-- **Windows 10/11**: `RSS Project-<version>-win-Setup.exe` চালান, অথবা `win-Portable.zip` আনজিপ করে `RSS Project.exe` চালান।
+- **Windows 10/11**: `Filee-<version>-win-Setup.exe` চালান, অথবা `win-Portable.zip` আনজিপ করে `Filee.exe` চালান।
   - Windows on ARM পিসিতে (Settings → System → About-এ "ARM-based processor" লেখা থাকে) এর বদলে `win-arm64-Setup.exe` বা `win-arm64-Portable.zip` নিন: এটি x64 ইমুলেশনে নয়, সরাসরি নেটিভভাবে চলে।
-  - Setup হলো RSS Project-র নিজস্ব ইনস্টলার, RSS Project-র বিভিন্ন ভাষায় উপলব্ধ, এবং কম্পিউটারে অন্য কিছুর প্রয়োজন পড়ে না।
+  - Setup হলো Filee-র নিজস্ব ইনস্টলার, Filee-র বিভিন্ন ভাষায় উপলব্ধ, এবং কম্পিউটারে অন্য কিছুর প্রয়োজন পড়ে না।
   - এটি Explorer মেনু, সাইন-ইনের সময় স্বয়ংক্রিয় চালু, `filee` কমান্ড এবং ঐচ্ছিক ইঞ্জিনগুলো যোগ করতে পারে।
   - সাইলেন্ট ইনস্টলেশন Inno Setup-এর সুইচগুলো সমর্থন করে (`/VERYSILENT /SUPPRESSMSGBOXES`)।
 - **macOS 13+** (প্রিভিউ): `osx-arm64` বা `osx-x64` প্যাকেজটি আনপ্যাক করুন এবং `./install.sh` চালান।
-  - অথবা `.dmg` ফাইলটি খুলে RSS Project-কে Applications ফোল্ডারে টেনে আনুন (`install.sh`-এর সাথে `filee` কমান্ড আসে)।
+  - অথবা `.dmg` ফাইলটি খুলে Filee-কে Applications ফোল্ডারে টেনে আনুন (`install.sh`-এর সাথে `filee` কমান্ড আসে)।
   - বিল্ডটি এখনও নোটারাইজ করা হয়নি, তাই System Settings → Privacy & Security → **Open Anyway** দিয়ে প্রথমবার চালুর অনুমতি দিন।
 - **Linux x64/ARM64** (Ubuntu 22.04+): প্যাকেজটি আনপ্যাক করুন এবং `./install.sh` চালান (রুট পারমিশন লাগে না, Python 3 প্রয়োজন)।
   - ড্র্যাগ জেসচারের জন্য X11 প্রয়োজন।
@@ -114,15 +114,15 @@ RSS Project এর মেনুতে নতুন রিলিজ প্রদ�
 Windows সেই সুরক্ষা চালু করে কিন্তু .NET-এর প্রয়োজনীয় একটি উপাদান অনুপস্থিত থাকে, ফলে RSS Project এবং Setup সাথে সাথে বন্ধ হয়ে যায়।
 
 - **সুপারিশ:** উপলব্ধ Windows আপডেটগুলো ইনস্টল করুন (সর্বশেষ কিউমুলেটিভ আপডেট)।
-- **যদি আপডেট করা সম্ভব না হয়:** কেবল RSS Project-র জন্য সুরক্ষাটি বন্ধ করলে সাধারণত কাজ করে।
+- **যদি আপডেট করা সম্ভব না হয়:** কেবল Filee-র জন্য সুরক্ষাটি বন্ধ করলে সাধারণত কাজ করে।
   প্রশাসক হিসেবে PowerShell-এ এটি চালান:
 
 ```powershell
-Set-ProcessMitigation -Name RSS Project.exe -Disable UserShadowStack
+Set-ProcessMitigation -Name Filee.exe -Disable UserShadowStack
 Set-ProcessMitigation -Name filee-cli.exe -Disable UserShadowStack
 ```
 
-Setup-এর ফাইলের নামের ক্ষেত্রেও একই কাজ করুন (যেমন `RSS Project-<version>-win-Setup.exe`), অথবা পোর্টেবল জিপ ব্যবহার করুন, যার জন্য কেবল এই দুটি লাইনের প্রয়োজন।
+Setup-এর ফাইলের নামের ক্ষেত্রেও একই কাজ করুন (যেমন `Filee-<version>-win-Setup.exe`), অথবা পোর্টেবল জিপ ব্যবহার করুন, যার জন্য কেবল এই দুটি লাইনের প্রয়োজন।
 পূর্বাবস্থায় ফিরিয়ে নিতে Windows Security → App & browser control → Exploit protection settings → Program settings থেকে এন্ট্রিগুলো মুছে দিন।
 
 ## সুবিধাসমূহ
@@ -206,7 +206,7 @@ filee watch D:\Inbox --to pdf --move-originals
 Windows, macOS বা Linux-এ .NET 10 SDK দিয়ে বিল্ড করুন:
 
 ```bash
-git clone https://github.com/KnifeLemon/RSS Project.git
+git clone https://github.com/KnifeLemon/Filee.git
 cd RSS Project
 pwsh build/fetch-engines.ps1 -Only rhwp,pandoc   # ঐচ্ছিক ইঞ্জিন
 dotnet run --project src/RSS Project.App
@@ -227,7 +227,7 @@ RSS Project তৈরি এবং প্রকাশ করেছেন **Myeon
   - পর্যাপ্ত ডাউনলোড না হওয়া পর্যন্ত SmartScreen নতুন রিলিজের ক্ষেত্রে সতর্কতা প্রদর্শন করতে পারে ("More info" → "Run anyway")।
 - macOS প্যাকেজগুলো অ্যাড-হক স্বাক্ষরিত এবং নোটারাইজড নয়।
 - কেবল এই রিপোজিটরির GitHub Actions রিলিজ ওয়ার্কফ্লো দিয়ে তৈরি ফাইলগুলো স্বাক্ষরিত হয়, এবং প্রতিটি রিলিজ নিজ হাতে যাচাই ও স্বাক্ষর করা হয়।
-  - নির্মাতাদের দ্বারা স্বাক্ষরিত লাইব্রেরি এবং প্রোগ্রামগুলো (.NET, SkiaSharp, ImageMagick, Microsoft C++ রানটাইম…) তাদের নিজস্ব স্বাক্ষর বজায় রাখে; অবিকল যে অংশগুলো স্বাক্ষরহীন আসে (rhwp, 7-Zip এবং বেশিরভাগ লাইব্রেরি) সেগুলো RSS Project-র অংশ হিসেবে RSS Project-র সার্টিফিকেট দিয়ে স্বাক্ষরিত হয়।
+  - নির্মাতাদের দ্বারা স্বাক্ষরিত লাইব্রেরি এবং প্রোগ্রামগুলো (.NET, SkiaSharp, ImageMagick, Microsoft C++ রানটাইম…) তাদের নিজস্ব স্বাক্ষর বজায় রাখে; অবিকল যে অংশগুলো স্বাক্ষরহীন আসে (rhwp, 7-Zip এবং বেশিরভাগ লাইব্রেরি) সেগুলো Filee-র অংশ হিসেবে Filee-র সার্টিফিকেট দিয়ে স্বাক্ষরিত হয়।
 
 ### গোপনীয়তা নীতিমালা
 
@@ -246,7 +246,7 @@ RSS Project সম্পূর্ণ ফ্রি এবং সর্বদা�
 আপনি যদি সমর্থন করতে চান, তবে আপনার সুবিধাজনক যেকোনো উপায় বেছে নিন ([Fairy](https://fairy.hada.io/@filee) কোরিয়ান কার্ড এবং সহজ পেমেন্ট গ্রহণ করে)।
 
 **আপনার নাম বা লোগো এখানে রাখুন।**
-মাসিক সহায়তাকারীদের নাম এখানে তালিকাভুক্ত করা হয়, এবং স্পনসররা এখানে ও RSS Project-র ‘পরিচিতি’ পেজে তাদের লোগো প্রদর্শন করতে পারেন।
+মাসিক সহায়তাকারীদের নাম এখানে তালিকাভুক্ত করা হয়, এবং স্পনসররা এখানে ও Filee-র ‘পরিচিতি’ পেজে তাদের লোগো প্রদর্শন করতে পারেন।
 এককালীন সহায়তাকারীরাও তাদের নাম তালিকায় রাখার অনুরোধ করতে পারেন।
 
 <!-- sponsors: src/RSS Project.App/Assets/Sponsors/sponsors.json -->
@@ -265,5 +265,5 @@ MIT, © 2026 Myeonggu Kim (KnifeLemon) এবং RSS Project অবদানক�
 যুক্ত তৃতীয় পক্ষের উপাদানগুলোর নিজস্ব লাইসেন্স বহাল রয়েছে, যা [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)-এ তালিকাভুক্ত।
 
 <p align="center">
-  <a href="https://star-history.com/#KnifeLemon/RSS Project&Date"><img src="https://api.star-history.com/svg?repos=KnifeLemon/RSS Project&type=Date" alt="Star history" width="600"></a>
+  <a href="https://star-history.com/#KnifeLemon/Filee&Date"><img src="https://api.star-history.com/svg?repos=KnifeLemon/Filee&type=Date" alt="Star history" width="600"></a>
 </p>
