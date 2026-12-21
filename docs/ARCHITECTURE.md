@@ -1,7 +1,7 @@
 # Architecture
 
 ```
-            ┌──────────────────────────── Filee.App (Avalonia) ─────────────────────────────┐
+            ┌──────────────────────────── RSS Project desktop app (Avalonia) ─────────────────────────────┐
  global     │ TriggerService ──► GestureDetector ──► RadialController ──► RadialWindow/DonutMenu │
  mouse/keys │   (SharpHook)        (pure state         (drag / click       (transparent,          │
  ─────────► │                       machine)            mode)               topmost window)       │
