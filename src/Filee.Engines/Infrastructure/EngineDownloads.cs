@@ -29,14 +29,14 @@ public static class EngineDownloads
 
     /// <summary>
     /// The downloads for this computer. On a Mac older than a download's minimumMacOS (calibre 9 needs macOS 14) that
-    /// download is left out, so the package is offered like one Filee has no download of.
+    /// download is left out, so the package is offered like one RSS Project has no download of.
     /// </summary>
     public static IReadOnlyDictionary<string, EngineComponent> Components { get; } =
         ComponentsForRuntime(DownloadRuntime(RuntimeIdentifier, OperatingSystem.IsWindows() ? Environment.OSVersion.Version.Build : 0),
             OperatingSystem.IsMacOS() ? Environment.OSVersion.Version : null);
 
     /// <summary>
-    /// The downloads a Windows build runs: Filee has no ARM64 builds of the engines it downloads, and Windows 11 on ARM64
+    /// The downloads a Windows build runs: RSS Project has no ARM64 builds of the engines it downloads, and Windows 11 on ARM64
     /// (build 22000 and later) runs the x64 ones under emulation, so win-arm64 gets the win-x64 list there. Windows 10 on
     /// ARM64 can't run x64 programs and gets none. The bundled rhwp and 7-Zip are ARM64 builds of the same versions.
     /// </summary>
@@ -94,16 +94,15 @@ public static class EngineDownloads
     }
 
     /// <summary>
-    /// Filee's own copy of every pinned download (Cloudflare R2 behind dl.filee.sh), filed under its SHA-256. A download
-    /// site drops old versions (LibreOffice's "stable" folder lost 26.2.6 when 26.2.7 came out, #1474), and a released
-    /// Filee can't change its pinned URL, so when the URL fails the installer takes the file from here. The pinned
-    /// SHA-256 is checked either way, so a copy here can't be anything but the pinned file.
+    /// Optional RSS-owned engine mirror. Disabled until RSS configures and verifies its own storage endpoint.
+    /// A blank root deliberately prevents requests to the inherited upstream Cloudflare account.
     /// </summary>
-    public const string MirrorRoot = "https://dl.filee.sh/engines/";
+    public const string MirrorRoot = "";
 
-    /// <summary>Where Filee's copy of <paramref name="component"/> is: <see cref="MirrorRoot"/>/&lt;sha256&gt;/&lt;file name&gt;.</summary>
-    public static Uri MirrorUrl(EngineComponent component) =>
-        new(MirrorRoot + component.Sha256.ToLowerInvariant() + "/" + Uri.EscapeDataString(FileName(component)));
+    /// <summary>Where an RSS-owned mirror copy would be, or null while mirroring is disabled.</summary>
+    public static Uri? MirrorUrl(EngineComponent component) =>
+        string.IsNullOrWhiteSpace(MirrorRoot) ? null
+            : new Uri(MirrorRoot.TrimEnd('/') + "/" + component.Sha256.ToLowerInvariant() + "/" + Uri.EscapeDataString(FileName(component)));
 
     /// <summary>
     /// The package's downloads as text to copy (#447): per file its name, URL and SHA-256, to fetch them on a computer
@@ -126,9 +125,9 @@ public static class EngineDownloads
                 "ghostscript" => "Install Ghostscript with Homebrew (brew install ghostscript), then check again or select its bin folder.",
                 "tesseract" => "Install Tesseract with Homebrew (brew install tesseract), then check again or select its bin folder.",
                 "exiftool" => "Install ExifTool with Homebrew (brew install exiftool), then check again or select its folder.",
-                "calibre" => "The calibre Filee downloads needs macOS 14 or later. Install calibre 7.26 from calibre-ebook.com and select its .app folder.",
+                "calibre" => "The calibre RSS Project downloads needs macOS 14 or later. Install calibre 7.26 from calibre-ebook.com and select its .app folder.",
                 "whisper" => "Install whisper.cpp (brew install whisper-cpp), put whisper-cli and a ggml-*.bin model (e.g. ggml-base.bin) in one folder, and select that folder.",
-                _ => $"No Filee download is available for {RuntimeIdentifier}. Install {package.Id} for this Mac and select its program or .app folder.",
+                _ => $"No RSS Project download is available for {RuntimeIdentifier}. Install {package.Id} for this Mac and select its program or .app folder.",
             };
         if (OperatingSystem.IsLinux())
             return package.Id switch
@@ -137,9 +136,9 @@ public static class EngineDownloads
                 "ghostscript" => "Install Ghostscript using your distribution's package manager (Ubuntu/Debian: sudo apt install ghostscript), then check again.",
                 "tesseract" => "Install Tesseract using your distribution's package manager (Ubuntu/Debian: sudo apt install tesseract-ocr), then check again.",
                 "whisper" => "Install or build whisper.cpp, put whisper-cli and a ggml-*.bin model (e.g. ggml-base.bin) in one folder, and select that folder.",
-                _ => $"No Filee download is available for {RuntimeIdentifier}. Install {package.Id} using your distribution's package manager and select its program folder.",
+                _ => $"No RSS Project download is available for {RuntimeIdentifier}. Install {package.Id} using your distribution's package manager and select its program folder.",
             };
-        return $"No Filee download is available for {RuntimeIdentifier}. Select a compatible installed copy.";
+        return $"No RSS Project download is available for {RuntimeIdentifier}. Select a compatible installed copy.";
     }
 
     /// <summary>Packages whose download is smaller than this (bytes) are suggested, see <see cref="IsSuggested"/>.</summary>

@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Makes Filee's update key: the ECDSA P-256 key pair that signs every release's SHA256SUMS files. Run it once.
+  Makes RSS Project's update key: the ECDSA P-256 key pair that signs every release's SHA256SUMS files. Run it once.
 
 .DESCRIPTION
   Writes the private key to -PrivateKeyPath (PKCS#8 PEM, encrypted with a passphrase typed twice) and prints the
@@ -10,13 +10,13 @@
 
   The private key must stay outside the repository, so a path inside a Git working tree is refused. Keep a backup of it
   (and of the passphrase) somewhere only you can reach: without it, copies that carry the public key can't be updated
-  in the app any more, only by downloading a build with a new key from filee.sh.
+  in the app any more, only by downloading a build with a new key from github.com/riyazamra1/RSS-Filee.
 
 .PARAMETER NoPassphrase
   Writes the private key unencrypted. Only for a key kept on encrypted storage that nobody else can read.
 
 .EXAMPLE
-  pwsh build/new-update-key.ps1 -PrivateKeyPath D:\keys\filee-update.pem
+  pwsh build/new-update-key.ps1 -PrivateKeyPath D:\keys\rss-project-update.pem
 #>
 [CmdletBinding()]
 param(

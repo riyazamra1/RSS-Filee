@@ -96,7 +96,7 @@ internal sealed class LinuxDesktopIntegration(string configHome, string dataHome
             File.Delete(path);
             return;
         }
-        Write(path, $"[Desktop Entry]\nType=Application\nName=Filee\nExec={DesktopArgument(executablePath)} --background\nTerminal=false\nX-GNOME-Autostart-enabled=true\n");
+        Write(path, $"[Desktop Entry]\nType=Application\nName=RSS Project\nExec={DesktopArgument(executablePath)} --background\nTerminal=false\nX-GNOME-Autostart-enabled=true\n");
     }
 
     public void SetContextMenu(bool enabled, string executablePath, string label)
@@ -105,11 +105,14 @@ internal sealed class LinuxDesktopIntegration(string configHome, string dataHome
         var menuPaths = new[]
         {
             Path.Combine(dataHome, "Thunar", "sendto", "filee.desktop"),
-            Path.Combine(dataHome, "nautilus", "scripts", "Filee"),
+            Path.Combine(dataHome, "nautilus", "scripts", "RSS Project"),
             Path.Combine(dataHome, "nemo", "actions", "filee.nemo_action"),
             Path.Combine(dataHome, "kio", "servicemenus", "filee.desktop"),
-            Path.Combine(configHome, "flea", "scripts", "Filee"),
+            Path.Combine(configHome, "flea", "scripts", "RSS Project"),
         };
+        // Remove the previous script filenames when upgrading; the new names are shown in file-manager menus.
+        File.Delete(Path.Combine(dataHome, "nautilus", "scripts", "Filee"));
+        File.Delete(Path.Combine(configHome, "flea", "scripts", "Filee"));
         var thunar = LoadThunarActions(thunarPath);
         UpdateThunarAction(thunar, enabled, executablePath, label);
         if (!enabled)

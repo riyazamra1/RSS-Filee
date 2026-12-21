@@ -28,8 +28,8 @@ public sealed class LinuxDesktopIntegrationTests : IDisposable
             .Single(action => (string?)action.Element("unique-id") == "other").Element("command")!.Value);
         Assert.Equal("'/opt/new/Filee.App' --convert %F", document.Root.Elements("action")
             .Single(action => (string?)action.Element("unique-id") == LinuxDesktopIntegration.ThunarActionId).Element("command")!.Value);
-        Assert.Contains("exec '/opt/new/Filee.App' --convert \"$@\"", File.ReadAllText(Path.Combine(data, "nautilus", "scripts", "Filee")));
-        Assert.Contains("exec '/opt/new/Filee.App' --convert \"$@\"", File.ReadAllText(Path.Combine(configuration, "flea", "scripts", "Filee")));
+        Assert.Contains("exec '/opt/new/Filee.App' --convert \"$@\"", File.ReadAllText(Path.Combine(data, "nautilus", "scripts", "RSS Project")));
+        Assert.Contains("exec '/opt/new/Filee.App' --convert \"$@\"", File.ReadAllText(Path.Combine(configuration, "flea", "scripts", "RSS Project")));
 
         integration.SetContextMenu(false, "", "");
 
@@ -37,7 +37,7 @@ public sealed class LinuxDesktopIntegrationTests : IDisposable
         Assert.Single(document.Root!.Elements("action"));
         Assert.Equal("other", document.Root.Element("action")!.Element("unique-id")!.Value);
         Assert.False(File.Exists(Path.Combine(data, "kio", "servicemenus", "filee.desktop")));
-        Assert.False(File.Exists(Path.Combine(configuration, "flea", "scripts", "Filee")));
+        Assert.False(File.Exists(Path.Combine(configuration, "flea", "scripts", "RSS Project")));
     }
 
     [Fact]

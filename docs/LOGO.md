@@ -1,45 +1,19 @@
-# The logo and the icons
+# RSS Project logo and application icons
 
-The logo is made by hand. Nothing generates it, so a change is made in these files and checked by eye.
+**Product:** RSS Project  
+**Publisher:** Razeen Smart Solution
 
-| File | What it is | Used for |
-|---|---|---|
-| `src/Filee.App/Assets/Icons/filee.svg` | **The source artwork.** Start here. | Source for the other two files |
-| `src/Filee.App/Assets/Icons/filee.png` | 512 px export of the SVG | About page, main window header, What's New header, dialogs, the Linux installer icon, and the macOS app icon (`build/build-portable.ps1` scales it into the `.icns`) |
-| `src/Filee.App/Assets/Icons/filee.ico` | Several sizes in one file, see below | Window, taskbar and tray icons, and the `.exe` icons of Filee, Setup and the CLI |
-| `src/Filee.App/Assets/Icons/filee-menubar.svg` | One-colour donut, thinner strokes | Source for the menu bar PNG |
-| `src/Filee.App/Assets/Icons/filee-menubar.png` | 64 px export of `filee-menubar.svg`, cropped to the drawing | The macOS menu bar icon, unless **Show the menu bar icon in colour** is on |
+The RSS Project artwork is maintained as a small set of source and platform assets:
 
-The folder `src/Filee.App/Assets` is embedded into the app, so keep other files (notes, working files) out of it.
+| File | Purpose |
+|---|---|
+| `src/Filee.App/Assets/Icons/rss-project.svg` | Editable vector source of the black-and-gold RSS Project mark. |
+| `src/Filee.App/Assets/Icons/rss-project.png` | Raster mark used by the About page, Setup animation, tray and Linux launcher package. |
+| `src/Filee.App/Assets/Icons/rss-project.ico` | Windows application and installer icon. |
+| Generated `Filee.app/Contents/Resources/rss-project.icns` | macOS application icon created by the portable package builder. |
 
-## The `.ico` frames
+The vector source is the visual reference. If its proportions, colours or lettering change, update the PNG, ICO and ICNS exports together. Keep the artwork square, with clear space around the gold ring, and do not stretch it to fit a non-square container.
 
-`filee.ico` must contain **256, 64, 48, 32, 24 and 16 px** (128 px is welcome too). Windows picks the frame that fits the
-size it needs (16, 24, 32 and 48 px at 100 to 200 % display scaling) and shrinks a bigger one when a size is missing,
-which blurs it. The 24 px frame is the one used at 150 % scaling (title bar, Explorer's details view, the Start menu
-list). The 16, 24 and 32 px frames are drawn by hand, pixel by pixel, so the rounded corners stay crisp; they are not
-downscaled from the big one.
+`src/Filee.App/Assets/Icons` is embedded into the app. Keep only runtime assets there. `build/build-portable.ps1` creates the macOS iconset and disk image from the RSS Project artwork. `installer/macos/dmg/background.png` is the matching dark-and-gold disk-image background.
 
-Because nothing else keeps them, the hand-drawn frames live **inside the `.ico`**.
-
-With [ImageMagick](https://imagemagick.org) (`magick`):
-
-```powershell
-magick filee.ico frame-%d.png                                  # take the frames out to edit them
-magick 256.png 64.png 48.png 32.png 24.png 16.png filee.ico    # put the frames back, biggest first
-magick identify filee.ico                                      # lists the frames: check all six sizes are there
-```
-
-## The macOS menu bar icon
-
-macOS shows `filee-menubar.png` as a template image: it uses only the alpha and paints it white on a dark menu bar and
-black on a light one. So the PNG is black on transparent, with no other colours or half-transparent shading meant to
-be seen. The pieces are drawn with thinner strokes than in `filee.svg`, which keeps the gaps between them open at the
-menu bar's 18 pt. Avalonia scales the image to the menu bar height, so crop the export to the drawing with only a
-pixel or two of margin.
-
-## The logo drawn in code
-
-The animated logo in the Setup window (Welcome, Progress and Uninstall screens) is not an image.
-`src/Filee.Setup/Controls/DonutLogo.cs` draws it from the SVG's path data and colours, so it can assemble itself. When
-`filee.svg` changes, update the paths and colours in `DonutLogo.cs` to match, or Setup shows the old logo.
+The Setup welcome, progress and uninstall screens use `src/Filee.Setup/Controls/DonutLogo.cs`, which loads the same RSS Project PNG and animates its entrance. It should not contain a separate, independently maintained logo drawing.

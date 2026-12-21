@@ -1,6 +1,6 @@
-# Filee Connect
+# RSS Project Connect
 
-**Filee Connect** provides an instant, peer-to-peer Wi-Fi bridge between your PC and mobile devices (iPhone, iPad, Android). It enables seamless wireless note/text exchange and local file transfers without relying on external cloud servers, accounts, or internet connectivity.
+**RSS Project Connect** provides an instant, peer-to-peer Wi-Fi bridge between your PC and mobile devices (iPhone, iPad, Android). It enables seamless wireless note/text exchange and local file transfers without relying on external cloud servers, accounts, or internet connectivity.
 
 ---
 
@@ -65,25 +65,25 @@
           │
           ▼
     [Donut Menu]
- (Filee Connect Slice)
+ (RSS Project Connect Slice)
           │
           ▼
    [QR Code Modal] ───────────────► Mobile Camera Scan / PIN Entry
  (Wi-Fi Link & PIN)                        │
           │                                │ (Device Paired)
           ▼                                ▼
-[Filee Connect Desktop Window] ◄────── [Mobile Web Client]
+[RSS Project Connect Desktop Window] ◄────── [Mobile Web Client]
  • Quick Notes / Clipboard              • Clean Light Mode UI
  • Shared Folder Workspace              • Real-time WebSockets
  • Device Management                    • Safe File Downloads
 ```
 
-### 1. Triggering Filee Connect
+### 1. Triggering RSS Project Connect
 - **Global Shortcut**: Press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Left Click</kbd> on Windows/Linux, or <kbd>⌥ Option</kbd> + <kbd>⇧ Shift</kbd> + <kbd>Left Click</kbd> on macOS, anywhere on your screen (inside any application window or desktop, except on files where file conversions take priority).
-- **Customizable**: This default shortcut applies to new installs. Go to **Settings → Shortcuts** at any time: the **"Filee Connect Server Shortcut"** section allows configuring custom modifier keys, mouse buttons, and triggers.
+- **Customizable**: This default shortcut applies to new installs. Go to **Settings → Shortcuts** at any time: the **"RSS Project Connect Server Shortcut"** section allows configuring custom modifier keys, mouse buttons, and triggers.
 
 ### 2. QR Code Pairing Modal
-- Choosing **Filee Connect** from the Donut toolbar launches the centered **QR Code Modal** (`FileeConnectQrWindow`).
+- Choosing **RSS Project Connect** from the Donut toolbar launches the centered **QR Code Modal** (`RSS ProjectConnectQrWindow`).
 - Displays the generated QR code (`QRCoder`), direct Wi-Fi URL, active 6-digit PIN with countdown, and network instructions:
   - *Please make sure both devices are on the same Wi-Fi network.*
   - *Scan with your default Camera or QR scanner app.*
@@ -91,8 +91,8 @@
 
 ### 3. Automatic Transition
 - As soon as your phone camera opens the link or the PIN is entered, the desktop automatically detects the connection.
-- The QR Code Modal closes automatically, and the primary **Filee Connect Window** appears.
-- Header displays **FileeConnect** on the left and **`{Device Name} Connected`** with an active green status dot and **Disconnect** button on the right.
+- The QR Code Modal closes automatically, and the primary **RSS Project Connect Window** appears.
+- Header displays **RSS ProjectConnect** on the left and **`{Device Name} Connected`** with an active green status dot and **Disconnect** button on the right.
 
 ---
 
@@ -110,10 +110,10 @@
 - **Live Sync**: Changes (uploads, deletions) sync in real-time across both screens via WebSockets.
 
 ### Clean Light-Mode Mobile Client
-- The mobile web client (`mobile.html`) is designed with a persistent, clean **Light Mode** palette and features the official vector **Filee** logo.
+- The mobile web client (`mobile.html`) is designed with a persistent, clean **Light Mode** palette and features the official vector **RSS Project** logo.
 
 ### Seamless Disconnect & Reconnect
 - When a device is connected, the host displays a **Disconnect** button which revokes the device's token and resets the phone back to the pairing PIN prompt.
-- Once disconnected, the button seamlessly turns into **Connect Again**. Clicking it opens an in-window QR code & PIN overlay on top of the existing Filee window without clearing the session.
+- Once disconnected, the button seamlessly turns into **Connect Again**. Clicking it opens an in-window QR code & PIN overlay on top of the existing RSS Project window without clearing the session.
 - Scanning the QR code or entering the PIN reconnects the phone with all previous messages and shared files preserved.
 

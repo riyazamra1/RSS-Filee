@@ -1,5 +1,4 @@
-// "Sponsor" opens a window with every way to support Filee, the one that suits the language first: Fairy (Korean cards
-// and easy-pay) in Korean, GitHub Sponsors otherwise.
+// Verify that the About/support window exposes the RSS Project's current company and support destinations.
 
 using Avalonia.Headless.XUnit;
 using Avalonia.Media;
@@ -12,28 +11,31 @@ namespace Filee.App.Tests;
 public class SponsorTests
 {
     [AvaloniaTheory]
-    [InlineData("ko", SponsorLinks.FairyUrl)]
-    [InlineData("en", SponsorLinks.GitHubSponsorsUrl)]
-    [InlineData("zh-CN", SponsorLinks.GitHubSponsorsUrl)]
-    public void The_way_that_suits_the_language_comes_first(string language, string url)
+    [InlineData("en")]
+    [InlineData("ko")]
+    [InlineData("zh-CN")]
+    public void Support_destinations_are_RSS_owned_and_language_independent(string language)
     {
         var ways = SponsorLinks.For(language);
 
-        Assert.Equal(url, ways[0].Url);
-        Assert.Equal(5, ways.Select(w => w.Url).Distinct().Count());
+        Assert.Equal(2, ways.Count);
+        Assert.Equal(SponsorLinks.WebsiteUrl, ways[0].Url);
+        Assert.Equal(SponsorLinks.SupportEmailUrl, ways[1].Url);
+        Assert.Equal("Razeen Smart Solution", ways[0].Name);
+        Assert.Equal("Email Support", ways[1].Name);
     }
 
     [AvaloniaTheory]
     [InlineData("en")]
     [InlineData("ko")]
     [InlineData("zh-CN")]
-    public void Every_way_has_its_logo_and_note(string language)
+    public void Every_support_destination_has_its_icon_and_note(string language)
     {
         TestServices.EnsureInitialized(language);
         var window = SponsorWindow.Create(AppHost.Get<ILocalizer>());
 
         var ways = Assert.IsAssignableFrom<IEnumerable<SponsorWay>>(window.Ways.ItemsSource).ToList();
-        Assert.Equal(5, ways.Count);
+        Assert.Equal(2, ways.Count);
         Assert.All(ways, w =>
         {
             Assert.IsAssignableFrom<Geometry>(w.Icon);

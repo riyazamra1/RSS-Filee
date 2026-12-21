@@ -67,20 +67,20 @@ public sealed class PresetGalleryIndexTests
     }
 
     [Fact]
-    public void Paths_relative_to_the_sites_index_are_read_with_the_install_link()
+    public void Paths_relative_to_the_RSS_index_are_read_with_the_install_link()
     {
-        // filee.sh serves its index at /presets/index.json, the files under files/ next to it.
+        // RSS Project serves its index from shared-presets/index.json; files are relative to that location.
         var entry = Entry();
         entry["images"] = new JsonArray("files/presets/instagram-jpg/images/1.webp");
         entry["thumb"] = "files/presets/instagram-jpg/images/1-thumb.webp";
         entry["preset"] = "files/presets/instagram-jpg/preset.json";
-        entry["download"] = "https://filee.sh/presets/download/instagram-jpg";
+        entry["download"] = "download/instagram-jpg";
         var read = Assert.Single(Parse(entry).Entries);
         Assert.Equal(["files/presets/instagram-jpg/images/1.webp"], read.Images);
         Assert.Equal("files/presets/instagram-jpg/images/1-thumb.webp", read.Thumb);
-        Assert.Equal("https://filee.sh/presets/download/instagram-jpg", read.Download);
-        Assert.Equal(new Uri("https://filee.sh/presets/files/presets/instagram-jpg/preset.json"),
-            new Uri(new Uri("https://filee.sh/presets/index.json"), read.Preset));
+        Assert.Equal("download/instagram-jpg", read.Download);
+        Assert.Equal(new Uri("https://raw.githubusercontent.com/riyazamra1/RSS-Filee/main/shared-presets/files/presets/instagram-jpg/preset.json"),
+            new Uri(new Uri("https://raw.githubusercontent.com/riyazamra1/RSS-Filee/main/shared-presets/index.json"), read.Preset));
 
         entry["download"] = "download/instagram-jpg";
         Assert.Equal("download/instagram-jpg", Assert.Single(Parse(entry).Entries).Download);

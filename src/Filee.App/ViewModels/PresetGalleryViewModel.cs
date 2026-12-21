@@ -1,7 +1,7 @@
-// The "Preset gallery" window (#1530): presets other people shared on filee.sh, as cards with their cover, sorted by
+// The "Preset gallery" window (#1530): presets other people shared on the RSS Project shared-preset index, as cards with their cover, sorted by
 // Hot, Best (of a day, week, month, year or all time) or New and filtered by kind, format, tag, language and text. The
 // one chosen shows its pictures, its description and what each of its presets does, and installs as new presets (see
-// GalleryInstaller). Presets that need a newer Filee are left out and counted. filee.sh is contacted only while the
+// GalleryInstaller). Presets that need a newer RSS Project are left out and counted. the RSS Project shared-preset index is contacted only while the
 // window is open (PresetGalleryClient).
 
 using System.Collections.ObjectModel;
@@ -29,7 +29,7 @@ public enum GallerySort
     New,
 }
 
-/// <summary>Where the list is: still loading, shown, or filee.sh couldn't be reached.</summary>
+/// <summary>Where the list is: still loading, shown, or the RSS Project shared-preset index couldn't be reached.</summary>
 public enum GalleryState
 {
     Loading,
@@ -55,7 +55,7 @@ public sealed partial class PresetGalleryViewModel : ObservableObject, IDisposab
     private readonly List<PresetGalleryCardViewModel> _all = [];
     private bool _refreshing;
 
-    /// <param name="appVersion">This Filee's version: presets that need a newer one are left out.</param>
+    /// <param name="appVersion">This RSS Project version: presets that need a newer one are left out.</param>
     /// <param name="open">Opens a page in the browser (the comments).</param>
     /// <param name="installed">Told after an install added presets, so the Presets page lists them.</param>
     public PresetGalleryViewModel(PresetGalleryClient client, UserDataStore store, ILocalizer loc, Version appVersion,
@@ -96,7 +96,7 @@ public sealed partial class PresetGalleryViewModel : ObservableObject, IDisposab
         _ = Detail?.LoadImagesAsync();
     }
 
-    /// <summary>This Filee's version, as the update check reads it (a pre-release counts as its release).</summary>
+    /// <summary>This RSS Project version, as the update check reads it (a pre-release counts as its release).</summary>
     public static Version CurrentVersion =>
         Version.TryParse(UpdateService.CurrentVersion.Split('-')[0], out var version) ? version : new Version(0, 0, 0);
 
@@ -148,7 +148,7 @@ public sealed partial class PresetGalleryViewModel : ObservableObject, IDisposab
 
     public bool HasSelection => Selected is not null;
 
-    /// <summary>"3 more need a newer Filee", or null when none does.</summary>
+    /// <summary>"3 more need a newer RSS Project", or null when none does.</summary>
     [ObservableProperty] private string? _newerText;
 
     partial void OnSortChanged(Choice<GallerySort> value) => Refresh();
@@ -171,7 +171,7 @@ public sealed partial class PresetGalleryViewModel : ObservableObject, IDisposab
 
     private void Installed(GalleryInstallResult result) => _installed?.Invoke(result);
 
-    /// <summary>Loads (or loads again) the list from filee.sh.</summary>
+    /// <summary>Loads (or loads again) the list from the RSS Project shared-preset index.</summary>
     [RelayCommand]
     public async Task LoadAsync()
     {
@@ -387,7 +387,7 @@ public sealed partial class PresetGalleryCardViewModel : ObservableObject, IDisp
 }
 
 /// <summary>
-/// The title and description of a shared preset as someone using Filee in the app's language sees them: in that language
+/// The title and description of a shared preset as someone using RSS Project in the app's language sees them: in that language
 /// when the preset is written in it; otherwise the main ones, with a badge naming their language in itself ("English",
 /// "日本語") and that language's reading direction.
 /// </summary>

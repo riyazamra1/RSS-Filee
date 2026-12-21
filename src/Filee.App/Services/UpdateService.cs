@@ -1,12 +1,12 @@
 // Update check against GitHub Releases. When a newer version is out the app says so (sidebar, notice, tray). In an
 // installed copy "Update" downloads the new installer, checks it against the release's SHA256SUMS file and that the
 // publisher who signed this copy signed it too (Authenticode), and runs it;
-// Setup closes Filee, updates it in place (settings are kept) and starts it again. A portable copy, a copy run from
+// Setup closes RSS Project, updates it in place (settings are kept) and starts it again. A portable copy, a copy run from
 // source, or a failed download opens a download page instead. The check works in every build.
-// An official build also carries the public half of Filee's update key: the SHA256SUMS file must then be signed with
+// An official build also carries the public half of RSS Project's update key: the SHA256SUMS file must then be signed with
 // it (UpdateSignature), on every platform, and a Windows installer must come from the publisher the build names.
-// The Windows files are also on Filee's download mirror (dl.filee.sh): a file GitHub doesn't hand out is taken from
-// there and checked the same way (#1593).
+// RSS Project uses GitHub Releases as its update source. The inherited upstream mirror is disabled until an RSS-owned
+// download service is deliberately configured.
 
 using System.ComponentModel;
 using System.Diagnostics;
@@ -35,7 +35,7 @@ public enum UpdateStep
 {
     Idle,
     Downloading,
-    /// <summary>The installer is running (it shows its own progress window and closes Filee).</summary>
+    /// <summary>The installer is running (it shows its own progress window and closes RSS Project).</summary>
     Installing,
     /// <summary>The update did not work; the download page was opened instead.</summary>
     Failed,
@@ -45,7 +45,7 @@ public enum UpdateStep
 
 public sealed partial class UpdateService : ObservableObject
 {
-    /// <summary>How often a running Filee (it lives in the tray for days) looks for a new version.</summary>
+    /// <summary>How often a running RSS Project (it lives in the tray for days) looks for a new version.</summary>
     private static readonly TimeSpan CheckInterval = TimeSpan.FromHours(6);
 
     /// <summary>A download that receives nothing for this long is given up.</summary>
@@ -56,7 +56,7 @@ public sealed partial class UpdateService : ObservableObject
 
     /// <summary>
     /// Setup without the wizard: only its progress window shows. Updates keep the earlier choices anyway, and Setup
-    /// starts Filee again when it is done.
+    /// starts RSS Project again when it is done.
     /// </summary>
     internal const string InstallerArguments = "/SILENT /NORESTART";
 
@@ -70,13 +70,10 @@ public sealed partial class UpdateService : ObservableObject
     private bool _mirrorFirst;
 
     /// <summary>
-    /// Filee's copy of every Windows release file since 2.4.1 (Cloudflare R2), at &lt;version&gt;/&lt;file name&gt; with
-    /// GitHub's file names (build/sign-release.ps1 puts them there). GitHub's download links redirect to another
-    /// server, which some networks can't reach in time (#1593). Whatever comes from here is checked exactly like
-    /// GitHub's file: the signed SHA256SUMS, the installer's SHA-256 and its publisher. Linux and macOS files aren't
-    /// copied there.
+    /// Disabled inherited upstream Cloudflare R2 mirror. RSS Project downloads release files directly from GitHub
+    /// until an RSS-owned mirror has been configured and independently verified.
     /// </summary>
-    internal const string MirrorRoot = "https://dl.filee.sh/";
+    internal const string MirrorRoot = "";
 
     public UpdateService(ILogger<UpdateService> log) : this(log, new HttpClientHandler())
     {
@@ -90,14 +87,14 @@ public sealed partial class UpdateService : ObservableObject
         // the small files (SHA256SUMS and its signature, a few hundred bytes). Waiting longer for those doesn't help: one
         // that hasn't come in 20 s is stuck, and the mirror is tried instead (FetchAsync).
         _http = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(20) };
-        _http.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("Filee", CurrentVersion));
+        _http.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("RSSProject", CurrentVersion));
         _http.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
     }
 
     /// <summary>GitHub repository from Directory.Build.props (FileeRepositoryUrl).</summary>
     public static string RepositoryUrl =>
         typeof(UpdateService).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
-            .FirstOrDefault(a => a.Key == "RepositoryUrl")?.Value ?? "https://github.com/KnifeLemon/Filee";
+            .FirstOrDefault(a => a.Key == "RepositoryUrl")?.Value ?? "https://github.com/riyazamra1/RSS-Filee";
 
     public static string CurrentVersion =>
         typeof(UpdateService).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.Split('+')[0]
@@ -116,7 +113,7 @@ public sealed partial class UpdateService : ObservableObject
     public static string LatestReleaseUrl => RepositoryUrl.TrimEnd('/') + "/releases/latest";
 
     /// <summary>The website: one big download button, friendlier than the GitHub release page.</summary>
-    public const string WebsiteUrl = "https://filee.sh/";
+    public const string WebsiteUrl = "https://www.rsscctvsolution.eu.cc";
 
     /// <summary>
     /// True when this copy was installed by Setup on Windows (uninstall.exe; the Inno Setup installer of 1.x put unins000.exe there),
@@ -277,7 +274,7 @@ public sealed partial class UpdateService : ObservableObject
     /// </summary>
     internal Func<string, bool, AuthenticodeSigner?> SignerOf { get; init; } = Authenticode.TrustedSigner;
 
-    /// <summary>This copy of Filee, whose publisher must have signed the installer too (tests set it).</summary>
+    /// <summary>This copy of RSS Project, whose publisher must have signed the installer too (tests set it).</summary>
     internal string? OwnProgram { get; init; } = Environment.ProcessPath;
 
     /// <summary>
@@ -400,7 +397,7 @@ public sealed partial class UpdateService : ObservableObject
             });
             return true;
         }
-        // Offline, DNS failure, timeout, a connection dropped while reading, or an unexpected answer: Filee works
+        // Offline, DNS failure, timeout, a connection dropped while reading, or an unexpected answer: RSS Project works
         // offline, so a failed check is only logged and the next one is tried later.
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or IOException or JsonException
                                        or InvalidOperationException)
@@ -673,7 +670,7 @@ public sealed partial class UpdateService : ObservableObject
                 startInfo.ArgumentList.Add("-c");
                 startInfo.ArgumentList.Add(
                     "for _ in $(seq 1 600); do if ! kill -0 \"$1\" 2>/dev/null; then break; fi; sleep 0.1; done; " +
-                    "if kill -0 \"$1\" 2>/dev/null; then echo \"Update aborted: Filee (PID $1) did not exit within timeout\" >> \"$5\"; rm -rf \"$6\" 2>/dev/null; exit 1; fi; " +
+                    "if kill -0 \"$1\" 2>/dev/null; then echo \"Update aborted: RSS Project (PID $1) did not exit within timeout\" >> \"$5\"; rm -rf \"$6\" 2>/dev/null; exit 1; fi; " +
                     (isLinux ? "\"$2\" --upgrade" : "\"$2\" --upgrade \"$3\"") + " >> \"$5\" 2>&1; " +
                     "status=$?; " +
                     "rm -rf \"$6\" 2>/dev/null; " +
@@ -682,7 +679,7 @@ public sealed partial class UpdateService : ObservableObject
                     "else " +
                     "echo \"Update failed with status $status\" >> \"$5\"; " +
                     "echo \"$5\" > \"$7.tmp\" 2>/dev/null && mv -f \"$7.tmp\" \"$7\" 2>/dev/null || true; " +
-                    "if [ -x \"$4\" ]; then exec \"$4\" --background; else echo \"Cannot restart Filee: '$4' is not executable after rollback\" >> \"$5\"; exit $status; fi; " +
+                    "if [ -x \"$4\" ]; then exec \"$4\" --background; else echo \"Cannot restart RSS Project: '$4' is not executable after rollback\" >> \"$5\"; exit $status; fi; " +
                     "fi"
                 );
                 startInfo.ArgumentList.Add("_");
@@ -723,6 +720,11 @@ public sealed partial class UpdateService : ObservableObject
     {
         var installer = _installer ?? throw new InvalidOperationException("No installer in the latest release");
         var checksums = _checksums ?? throw new InvalidOperationException("No checksum file in the latest release");
+        // Official RSS Project releases must be signed by an RSS-owned update key. Never silently fall back to
+        // checksum-only verification while the new publisher's signing key is not configured.
+        if (IsReleaseBuild && string.IsNullOrWhiteSpace(UpdatePublicKey))
+            throw new UpdateVerificationException(
+                "This RSS Project build has no RSS update-verification key configured. Download updates manually until signing is configured.");
         _mirrorFirst = false;
 
         var sums = await FetchAsync(checksums, file => GetBytesAsync(file.Url, cancellationToken), cancellationToken);
@@ -780,11 +782,11 @@ public sealed partial class UpdateService : ObservableObject
             throw new UpdateVerificationException($"The release has no {name}");
         }
         if (!UpdateSignature.Verify(sums, Encoding.ASCII.GetString(signature), publicKey))
-            throw new UpdateVerificationException($"{name} is not a valid signature of {checksums.Name} by Filee's update key");
+            throw new UpdateVerificationException($"{name} is not a valid signature of {checksums.Name} by RSS Project's update key");
         var version = VersionInName().Match(installer.Name);
         if (!version.Success || !IsNewer(version.Groups[1].Value, CurrentVersion))
             throw new UpdateVerificationException($"{installer.Name} is not a newer version than {CurrentVersion}");
-        _log.LogInformation("{Name} is signed with Filee's update key", checksums.Name);
+        _log.LogInformation("{Name} is signed with RSS Project's update key", checksums.Name);
     }
 
     /// <summary>"Filee-2.4.0-win-Setup.exe" → 2.4.0.</summary>
@@ -794,7 +796,7 @@ public sealed partial class UpdateService : ObservableObject
     /// <summary>
     /// Throws <see cref="UpdateVerificationException"/> (and deletes the installer) unless <paramref name="installer"/>
     /// is signed by the publisher this build names (<see cref="ExpectedPublisher"/>) or, without one, by the publisher
-    /// that signed this copy of Filee. The checksum file sits on the same release as the installer, so it can't tell a
+    /// that signed this copy of RSS Project. The checksum file sits on the same release as the installer, so it can't tell a
     /// replaced installer from the real one; the signature can. A subject is only text, so the certificate authority
     /// that issued the certificate must match too. A copy that is not signed itself and names no publisher (built from
     /// source) has nothing to compare with and keeps to the checksum.
@@ -815,7 +817,7 @@ public sealed partial class UpdateService : ObservableObject
         }
         else
         {
-            _log.LogInformation("This copy of Filee is not signed: the installer is checked by its SHA-256 only");
+            _log.LogInformation("This copy of RSS Project is not signed: the installer is checked by its SHA-256 only");
             return;
         }
         var signer = SignerOf(installer, true);
@@ -853,19 +855,19 @@ public sealed partial class UpdateService : ObservableObject
     }
 
     /// <summary>
-    /// The mirror's address of a Windows release file (<see cref="MirrorRoot"/>&lt;version&gt;/&lt;name&gt;, the version
+    /// The optional mirror address of a Windows release file (<see cref="MirrorRoot"/>&lt;version&gt;/&lt;name&gt;, the version
     /// from the name), or null for another platform's file or a name without a version.
     /// </summary>
     internal string? MirrorUrl(string name)
     {
-        if (!IsWindowsTarget(TargetPlatform))
+        if (!IsWindowsTarget(TargetPlatform) || string.IsNullOrWhiteSpace(MirrorRoot))
             return null;
         var version = VersionInName().Match(name);
         return version.Success ? MirrorRoot + version.Groups[1].Value + "/" + Uri.EscapeDataString(name) : null;
     }
 
     /// <summary>
-    /// Runs <paramref name="fetch"/> for the release's file and, when that fails on the way (an HTTP error, a timeout, a
+    /// Runs <paramref name="fetch"/> for the release's file and, when configured, its mirror copy; when that fails on the way (an HTTP error, a
     /// cut connection), for the mirror's copy of it; after a failure on GitHub, the update's later files try the mirror
     /// first. Only the transport changes: the caller checks what comes back the same way whichever answered. When both
     /// fail, GitHub's error is thrown.
@@ -1147,7 +1149,7 @@ public sealed partial class UpdateService : ObservableObject
         var payloadDir = ValidateExtractedUnixPayload(destinationDirectory, Path.Combine("Filee.app", "Contents", "MacOS", "Filee"), null);
         var bundleId = ReadBundleIdentifier(Path.Combine(payloadDir, "Filee.app", "Contents", "Info.plist"));
         if (bundleId != "com.filee.app")
-            throw new InvalidDataException("Archive Filee.app does not have the com.filee.app bundle identifier.");
+            throw new InvalidDataException("Archive app bundle does not have the com.filee.app bundle identifier.");
         return payloadDir;
     }
 
@@ -1370,7 +1372,7 @@ public sealed partial class UpdateService : ObservableObject
             }
             else
             {
-                throw new InvalidDataException("Archive does not contain a single valid Filee payload with install.sh");
+                throw new InvalidDataException("Archive does not contain a single valid RSS Project payload with install.sh");
             }
         }
 
@@ -1378,7 +1380,7 @@ public sealed partial class UpdateService : ObservableObject
         var fileeExe = Path.Combine(payloadDir, executablePath);
         if (!File.Exists(installSh) || !File.Exists(fileeExe))
         {
-            throw new InvalidDataException("Archive is missing install.sh or Filee executable in the payload directory.");
+            throw new InvalidDataException("Archive is missing install.sh or RSS Project executable in the payload directory.");
         }
 
         if (!OperatingSystem.IsWindows())
@@ -1477,7 +1479,7 @@ public sealed partial class UpdateService : ObservableObject
             }
             else
             {
-                throw new InvalidDataException("Archive does not contain a single valid Filee payload with Filee.exe.");
+                throw new InvalidDataException("Archive does not contain a valid RSS Project payload with Filee.exe.");
             }
         }
 
@@ -1830,7 +1832,7 @@ public sealed partial class UpdateService : ObservableObject
     internal static string GetMacInstallDirectory()
     {
         if (!IsMacInstalled(AppContext.BaseDirectory))
-            throw new InvalidOperationException("Filee is not installed in a supported macOS Applications folder.");
+            throw new InvalidOperationException("RSS Project is not installed in a supported macOS Applications folder.");
         return Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", ".."));
     }
 

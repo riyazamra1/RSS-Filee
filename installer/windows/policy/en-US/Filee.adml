@@ -2,14 +2,14 @@
 <policyDefinitionResources xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                            revision="1.0" schemaVersion="1.0"
                            xmlns="http://schemas.microsoft.com/GroupPolicy/2006/07/PolicyDefinitions">
-  <displayName>Filee</displayName>
-  <description>Group Policy settings for Filee.</description>
+  <displayName>RSS Project</displayName>
+  <description>Group Policy settings for RSS Project.</description>
   <resources>
     <stringTable>
-      <string id="Filee">Filee</string>
-      <string id="SUPPORTED_Filee_2_7">Filee 2.7 or later on Windows</string>
-      <string id="DisableAiFeatures">Turn off Filee's AI features</string>
-      <string id="DisableAiFeatures_Explain">Turns off Filee's AI features: Whisper (subtitles from speech), the upscaler (Upscayl) and Translate.
+      <string id="Filee">RSS Project</string>
+      <string id="SUPPORTED_Filee_2_7">RSS Project 2.7 or later on Windows</string>
+      <string id="DisableAiFeatures">Turn off RSS Project's AI features</string>
+      <string id="DisableAiFeatures_Explain">Turns off RSS Project's AI features: Whisper (subtitles from speech), the upscaler (Upscayl) and Translate.
 
 If you enable this setting:
 - Whisper and the upscaler can't be downloaded, and a copy that is already installed doesn't run.
@@ -22,7 +22,7 @@ If you disable this setting, the AI features stay available. A machine setting (
 
 If you don't configure it, nothing changes.
 
-Filee reads the setting when it starts, so restart Filee after a change.</string>
+RSS Project reads the setting when it starts, so restart RSS Project after a change.</string>
     </stringTable>
   </resources>
 </policyDefinitionResources>

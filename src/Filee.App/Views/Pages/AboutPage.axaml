@@ -68,17 +68,17 @@
   </UserControl.Styles>
   <StackPanel Spacing="18">
     <TextBlock Classes="h1" Text="{DynamicResource about.title}" />
-    <!-- Filee information and Updates sit side by side with equal widths. Below StackBelowWidth (see the code-behind)
+    <!-- RSS Project information and Updates sit side by side with equal widths. Below StackBelowWidth (see the code-behind)
          the grid gets the "stacked" class and the cards go back to one above the other. -->
     <Grid x:Name="InfoUpdateGrid" ColumnDefinitions="*,*" RowDefinitions="Auto,Auto">
       <Border Classes="card info-card">
         <Grid ColumnDefinitions="Auto,*" ColumnSpacing="18">
           <!-- Centered next to the text. Side by side, this card is stretched to the height of the Updates card, so a
                top-aligned logo would sit above the middle of the text. -->
-          <Image Source="avares://Filee/Assets/Icons/filee.png" Width="72" Height="72" VerticalAlignment="Center" />
+          <Image Source="avares://Filee/Assets/Icons/rss-project.png" Width="72" Height="72" VerticalAlignment="Center" />
           <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
             <StackPanel Orientation="Horizontal" Spacing="10">
-              <TextBlock Text="Filee" FontSize="24" FontWeight="Bold" VerticalAlignment="Center" />
+              <TextBlock Text="RSS Project" FontSize="24" FontWeight="Bold" VerticalAlignment="Center" />
               <!-- The version as a small pill, tinted with the accent (it follows the accent the user picked). The text colour
                    is set in the code-behind: the accent itself on dark, the deeper accent on light. -->
               <Border Classes="badge" Padding="10,3" Background="{DynamicResource AccentSoftBrush}" VerticalAlignment="Center"
@@ -128,7 +128,7 @@
         </StackPanel>
       </Border>
     </Grid>
-    <!-- The sponsors right below Filee itself and the updates, while there are any -->
+    <!-- The sponsors right below RSS Project and the updates, while there are any -->
     <Border Classes="card" IsVisible="{Binding #Supporters.IsVisible}">
       <StackPanel Spacing="12">
         <TextBlock Classes="h2" Text="{DynamicResource sponsor.thanks}" />

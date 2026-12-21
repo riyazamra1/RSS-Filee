@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 # A newer push cancels the run it replaces, on pull requests and on main. Main cancels too because macOS runners are
 # few and queue: when several PRs are merged in a row, the older main runs would keep them busy for hours. Only the

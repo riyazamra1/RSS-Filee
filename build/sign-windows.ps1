@@ -1,14 +1,13 @@
 <#
 .SYNOPSIS
-  Signs Windows programs with Filee's code signing certificate: Authenticode, SHA-256, with a timestamp from Certum.
+  Signs Windows programs with RSS Project's code signing certificate: Authenticode, SHA-256, with a timestamp from Certum.
 
 .DESCRIPTION
-  Signs every .exe and .dll under -Path (files or folders) that has no valid signature yet: Filee's own programs, and
+  Signs every .exe and .dll under -Path (files or folders) that has no valid signature yet: RSS Project's own programs, and
   the bundled ones that come unsigned (rhwp, 7-Zip, most NuGet libraries). Files their makers signed (.NET, Microsoft,
   ImageMagick …) keep their signature. Afterwards every program under -Path must have a valid signature.
 
-  The certificate's key is in Certum's SimplySign cloud: sign in to SimplySign Desktop (with the token from the
-  SimplySign phone app) before running this. signtool comes from the Microsoft.Windows.SDK.BuildTools NuGet package,
+  The RSS-owned Authenticode certificate must be installed in the current Windows user's certificate store and its private key must be accessible before running this. signtool comes from the Microsoft.Windows.SDK.BuildTools NuGet package,
   downloaded once into build/.cache.
 
 .PARAMETER CertificateThumbprint
@@ -32,7 +31,7 @@ $CertificateThumbprint = $CertificateThumbprint -replace '\s', ''
 
 $certificate = Get-Item "Cert:\CurrentUser\My\$CertificateThumbprint" -ErrorAction SilentlyContinue
 if (-not $certificate) {
-    throw "Certificate $CertificateThumbprint is not in the current user's store. Sign in to SimplySign Desktop first."
+    throw "Certificate $CertificateThumbprint is not in the current user's store. Install the RSS-owned Authenticode certificate first."
 }
 if ($certificate.NotAfter -lt (Get-Date)) { throw "Certificate $CertificateThumbprint expired on $($certificate.NotAfter)." }
 
@@ -80,7 +79,7 @@ Write-Host "sign $($unsigned.Count) of $($programs.Count) programs (the others a
 # Several files per signtool run: each one is still signed in the cloud, but the session is opened once.
 $batch = 40
 $options = @('sign', '/sha1', $CertificateThumbprint, '/fd', 'sha256', '/tr', 'http://time.certum.pl', '/td', 'sha256',
-    '/d', 'Filee', '/du', 'https://filee.sh', '/q')
+    '/d', 'RSS Project', '/du', 'https://www.rsscctvsolution.eu.cc', '/q')
 for ($i = 0; $i -lt $unsigned.Count; $i += $batch) {
     $files = @($unsigned[$i..([Math]::Min($i + $batch, $unsigned.Count) - 1)])
     & $signtool @options @files

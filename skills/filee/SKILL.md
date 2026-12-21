@@ -1,25 +1,25 @@
 ---
 name: filee
-description: Convert files offline with the Filee command-line tool (images, documents, PDF, audio, video, ebooks). Use when the user asks to convert a file to another format, check whether Filee can convert a format, or read Filee's JSON result. Not for editing file contents.
+description: Convert files offline with the RSS Project command-line tool (images, documents, PDF, audio, video, ebooks). Use when the user asks to convert a file to another format, check whether RSS Project can convert a format, or read RSS Project's JSON result. Not for editing file contents.
 ---
 
-# Filee
+# RSS Project
 
-Filee converts files offline. The `filee` command shares formats, presets and engines with the Filee app.
+RSS Project converts files offline. The `filee` command shares formats, presets and engines with the RSS Project app.
 
-The command is `filee` on every OS. If the shell can't find it, Filee may be installed but not on PATH. On Linux and macOS the installer links it as `$HOME/.local/bin/filee`, so that folder has to be on PATH. On Windows, run `cli\filee.cmd` (or `filee-cli.exe`) from the Filee folder by its full path.
+The command is `filee` on every OS. If the shell can't find it, RSS Project may be installed but not on PATH. On Linux and macOS the installer links it as `$HOME/.local/bin/filee`, so that folder has to be on PATH. On Windows, run `cli\filee.cmd` (or `filee-cli.exe`) from the Filee folder by its full path.
 
-## 1. Check that Filee is installed
+## 1. Check that RSS Project is installed
 
 ```sh
 filee version
 ```
 
-It prints something like `filee 2.2.0` and exits with 0. If the command doesn't exist and you can't find the install, tell the user to download Filee from https://filee.sh and stop.
+It prints something like `filee 2.2.0` and exits with 0. If the command doesn't exist and you can't find the install, tell the user to download RSS Project from https://github.com/riyazamra1/RSS-Filee and stop.
 
 ## 2. Check the conversion first
 
-Ask Filee what a format can become before you convert:
+Ask RSS Project what a format can become before you convert:
 
 ```sh
 filee formats md --json
@@ -27,11 +27,11 @@ filee formats md --json
 
 Look at two lists in the result:
 
-- `targets`: formats Filee can make right now.
-- `withEngines`: formats Filee can make once the user gets an extra engine in the app.
+- `targets`: formats RSS Project can make right now.
+- `withEngines`: formats RSS Project can make once the user gets an extra engine in the app.
 - `needsEngines`: for each target in `withEngines`, the engines it needs, for example `{ "pptx": [ "pandoc" ] }`. If the user wants one of those targets, tell them which engine to get in Settings → Engines.
 
-If the target is in neither list, Filee can't do this conversion. Say so instead of trying.
+If the target is in neither list, RSS Project can't do this conversion. Say so instead of trying.
 
 ## 3. Convert
 
@@ -45,7 +45,7 @@ Why `--quiet`: without it `--json` also writes progress events to stderr, one ob
 
 Why `-o`: results land in one folder you chose instead of wherever the app's output settings put them (usually next to the originals), so you can find them.
 
-Other useful flags: `--preset <preset>` instead of `--to` (see `filee presets --json`), `-r` for sub folders, `--sort <name|name-desc|modified|modified-desc|created|created-desc>` for the order files merge in, `--skip` to leave existing outputs alone, `--overwrite` to replace them. By default Filee adds a number rather than overwriting.
+Other useful flags: `--preset <preset>` instead of `--to` (see `filee presets --json`), `-r` for sub folders, `--sort <name|name-desc|modified|modified-desc|created|created-desc>` for the order files merge in, `--skip` to leave existing outputs alone, `--overwrite` to replace them. By default RSS Project adds a number rather than overwriting.
 
 ## 4. Read the result
 
@@ -76,7 +76,7 @@ A file is converted only when its `state` is `done` and `outputs` isn't empty.
 
 ## 5. When a file fails
 
-- If the failed file has `needsEngines`, Filee is missing an engine for this conversion. Tell the user which engine it names and ask them to open Filee, go to Settings → Engines, and get it. Then run the same command again.
+- If the failed file has `needsEngines`, RSS Project is missing an engine for this conversion. Tell the user which engine it names and ask them to open RSS Project, go to Settings → Engines, and get it. Then run the same command again.
 - If the file's `state` is `cancelled`, the run was stopped before it finished. Tell the user it wasn't converted.
 - Otherwise pass the file's `error` text on to the user. Don't retry blindly.
 
@@ -112,4 +112,4 @@ Output, trimmed:
                "errorKey": "error.no_route", "needsEngines": [ "pandoc" ] } ] }
 ```
 
-Exit code 1. Tell the user something like: "Filee needs the pandoc engine for this. Open Filee, go to Settings → Engines, get it, then I'll try again."
+Exit code 1. Tell the user something like: "RSS Project needs the pandoc engine for this. Open RSS Project, go to Settings → Engines, get it, then I'll try again."

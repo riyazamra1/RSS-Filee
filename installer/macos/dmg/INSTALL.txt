@@ -1,5 +1,5 @@
-Install or update Filee
-Drag Filee onto Applications. To update, drag the new version onto Applications
+Install or update RSS Project
+Drag RSS Project onto Applications. To update, drag the new version onto Applications
 and replace the old one; there is no need to remove it first.
 
 First launch
@@ -8,9 +8,9 @@ System Settings > Privacy & Security and click Open Anyway. Only open a build
 whose source and checksum you trust.
 
 Permissions
-Allow Filee in System Settings > Privacy & Security > Accessibility for global
-gestures. After an update, macOS may still list Filee switched on while gestures
-wait for the permission: select Filee there, remove it with the - button, then
+Allow RSS Project in System Settings > Privacy & Security > Accessibility for global
+gestures. After an update, macOS may still list RSS Project switched on while gestures
+wait for the permission: select RSS Project there, remove it with the - button, then
 add Filee.app again with + and switch it on.
 Allow Finder under Automation when using a selection shortcut.
 

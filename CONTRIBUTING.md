@@ -1,6 +1,6 @@
-# Contributing to Filee
+# Contributing to RSS Project
 
-Thanks for helping! Filee is built to be easy to extend: most contributions touch one file plus a test.
+Thanks for helping! RSS Project is built to be easy to extend: most contributions touch one file plus a test.
 
 ## Setup
 
@@ -11,13 +11,13 @@ Thanks for helping! Filee is built to be easy to extend: most contributions touc
    DOCX. XLSX ↔ CSV and anything → HWPX work without either). Without `-Only` it also downloads LibreOffice with
    H2Orestart and Java (~420 MB), which only older formats such as DOC, XLS and PPT need. Engines in the
    repository's `engines/` folder are picked up by debug builds; users download the large ones from the app.
-   Filee can also discover supported engines on `PATH` and in their standard installation folders. Settings >
+   RSS Project can also discover supported engines on `PATH` and in their standard installation folders. Settings >
    Engines lets you choose a specific copy. Microsoft Office is not used.
 4. `dotnet run --project src/Filee.App`, `dotnet test`.
 
-To try a build next to the Filee you use every day (testing, measuring memory), set `FILEE_DATA_DIR` to an empty
+To try an RSS Project build next to your installed copy (testing, measuring memory), set `FILEE_DATA_DIR` to an empty
 folder first. Settings, logs and downloaded engines then live there, the copy is its own single instance (later
-launches with the same variable, `--quit` included, reach it and never your installed Filee), and it registers no
+launches with the same variable, `--quit` included, reach it and never your installed RSS Project), and it registers no
 startup entry, context menu or Explorer menu.
 
 Any IDE works (Visual Studio 2022+, Rider, VS Code with C# Dev Kit).
@@ -46,7 +46,7 @@ python3 -m pip install -r installer/macos/dmg/requirements.txt
 
 `build-portable.ps1` checks for it with `python3 -c 'import dmgbuild'`, so a pipx install isn't found.
 Magick.NET has no ImageMagick library for Intel Macs: there,
-put Filee's own next to each build after building, e.g.
+put RSS Project's own next to each build after building, e.g.
 `pwsh build/fetch-magick-native.ps1 -Runtime osx-x64 -Destination src/Filee.App/bin/Debug/net10.0`. Packaging runs on Linux/macOS so archives retain
 executable permissions. Each archive contains the app, CLI, rhwp, 7-Zip, installation instructions and per-user
 install/uninstall scripts. `Filee-<version>-<rid>-SHA256SUMS.txt` verifies the archive. macOS bundles use
@@ -69,7 +69,7 @@ local package without it needs the glibc of the machine that built it. Check a p
   as an opt-in via `FILEE_USE_WAYLAND=1`. See `installer/linux/INSTALL.txt`.
   On GNOME Wayland, the bundled Shell extension supplies pointer state through a private Unix socket; no input
   group is required. See [docs/GNOME-WAYLAND.md](docs/GNOME-WAYLAND.md) for setup, limits and troubleshooting.
-- **macOS:** grant Filee Accessibility permission for gestures and Finder Automation permission for selection.
+- **macOS:** grant RSS Project Accessibility permission for gestures and Finder Automation permission for selection.
   Keep the development `.app` at a stable path while testing these permissions. Finder integration is a Quick
   Action under Services; auto-start uses a per-user LaunchAgent.
 - **Engines:** packages are selected by OS and architecture. Linux LibreOffice/Ghostscript and macOS
@@ -83,8 +83,7 @@ Before releasing a port's packages, verify the installed package, CLI conversion
 and spaced paths, drag and keyboard gestures, permissions denied/granted, Retina/scaling, tray, login startup,
 engine downloads, watch folders, and uninstall. CI GUI startup alone does not validate these interactions.
 
-The website lives in the adjacent `../filee-web` repository. Its downloads must match real release assets and
-keep macOS marked as a preview until it is notarized.
+The public website is [rsscctvsolution.eu.cc](https://www.rsscctvsolution.eu.cc). Keep its download links aligned with published RSS Project releases and keep macOS marked as a preview until it is notarized.
 
 ## Where things live
 
@@ -131,13 +130,12 @@ Write the PR title and description in English so reviewers and future contributo
 Bump `<Version>` in `Directory.Build.props`, merge, then push a tag `vX.Y.Z`. `.github/workflows/release.yml` runs the
 tests and `build/build-installer.ps1 -Portable`: it publishes the app (`-p:FileeRelease=true`, which lets it register
 Explorer and startup entries), adds the Explorer menu extension and the bundled rhwp and 7-Zip, compiles
-`src/Filee.Setup` (Filee's own installer) and appends the app to it, for x64 and, on a Windows 11 ARM64 runner, for
+`src/Filee.Setup` (RSS Project's installer) and appends the app to it, for x64 and, on a Windows 11 ARM64 runner, for
 Windows on ARM64 (`-Runtime win-arm64`). It keeps both tested Windows builds unsigned (the artifacts
 `windows-unsigned` and `windows-arm64-unsigned`) and then drafts the release with the Linux and macOS packages and
 release notes generated from the merged pull requests.
 
-Then, on a PC signed in to SimplySign Desktop (Certum's cloud certificate; its key needs the phone app's token), sign
-the Windows files and add them to the draft:
+Then, on a trusted Windows PC with the RSS-owned Authenticode certificate installed, sign the Windows files and add them to the draft:
 
 ```
 pwsh build/sign-release.ps1 -Version X.Y.Z -CertificateThumbprint <sha1> -UpdateKey <private key file>
@@ -148,12 +146,8 @@ and `Filee-X.Y.Z-win-arm64-Setup.exe`, zips the portable copies, checks the sign
 the ARM64 one too on an ARM64 PC; on an x64 PC it checks the ARM64 signatures without running it) and uploads the
 files with their SHA-256 sums, all in one `Filee-X.Y.Z-SHA256SUMS.txt` (Filee 2.4.0 and older would take a separate
 ARM64 sums file for theirs, and fail to update; the script refuses to publish a draft that has one). It signs
-every `SHA256SUMS` file of the release (Windows, Linux and macOS) with Filee's update key and uploads the `.sig` files
-next to them (`build/sign-checksums.ps1`; it asks for the key's passphrase once). It also copies the Windows files to
-the download mirror `https://dl.filee.sh/X.Y.Z/` (Cloudflare R2; needs `npx wrangler login` once), which the
-Microsoft Store listing points at because GitHub's download links redirect, and which the in-app updater falls back to
-when GitHub doesn't hand out a file (#1593): keep the file names as they are on the release. Look over the draft and publish it (or pass
-`-Publish`). `build/sign-windows.ps1` signs any folder or file on its own.
+every `SHA256SUMS` file of the release (Windows, Linux and macOS) with RSS Project's update key and uploads the `.sig` files
+next to them (`build/sign-checksums.ps1`; it asks for the key's passphrase once). It uploads release files to GitHub Releases only. The inherited upstream download mirror is disabled; do not publish to it. Configure an RSS-owned mirror separately before enabling mirror support. Review the draft and publish it (or pass `-Publish`). `build/sign-windows.ps1` signs any folder or file on its own.
 
 The update key is made once with `pwsh build/new-update-key.ps1 -PrivateKeyPath <file outside the repository>`. Its
 public half goes into `FileeUpdatePublicKey` in `Directory.Build.props`; official builds (`-p:FileeRelease=true`)
@@ -166,7 +160,7 @@ issuers.
 
 ### "What's new" slides for a release
 
-A release with features worth showing gets slides, which Filee shows once after updating to it (see
+A release with features worth showing gets slides, which RSS Project shows once after updating to it (see
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#whats-new-slides)). A release without slides shows nothing.
 
 1. Write the CHANGELOG section with its `<!-- update -->` lines first: the slides are the visual version of it.
@@ -202,6 +196,6 @@ engines, the C++ runtime and the Zig toolchain for the Explorer menu into `build
 first). `pwsh build/build-installer.ps1 -CheckOnly` builds Setup around a stub app and installs, updates and
 uninstalls it in a sandbox. To run the real Setup without touching your PC, give it a scratch folder:
 `Filee-X.Y.Z-win-Setup.exe /SANDBOX=D:\scratch` (registry, Program Files, Start menu, desktop, PATH and `%APPDATA%`
-all go into that folder; no administrator rights are asked for and Filee is not started). Setup's texts are the
+all go into that folder; no administrator rights are asked for and RSS Project is not started). Setup's texts are the
 `installer.*` keys of the app's translation files; its engine page uses the app's engine names. See
 [Architecture](docs/ARCHITECTURE.md#windows-installer).
