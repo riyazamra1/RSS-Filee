@@ -128,8 +128,8 @@ jobs:
 
   # Windows on ARM64 (#236), built and tested natively: the Explorer menu DLL, Setup, 7-Zip, rhwp and Unhwp's library
   # are ARM64 builds, the downloaded engines (Pandoc here) x64 ones under emulation. rhwp and Unhwp come from pinned
-  # builds of .github/workflows/windows-arm64-native.yml (build/fetch-engines.ps1). Until both are pinned, their tests
-  # skip and no package is built; once they are, the job also builds the win-arm64 Setup and portable zip to try out.
+  # builds of .github/workflows/windows-arm64-native.yml (build/fetch-engines.ps1). Until the same-commit native workflow artifact is available, their tests
+  # skip and no package is built; once it is, the job also builds the win-arm64 Setup and portable zip to try out.
   build-arm64:
     name: build (win-arm64)
     runs-on: windows-11-arm
